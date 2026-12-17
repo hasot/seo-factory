@@ -73,6 +73,7 @@ function fromBlocks(page) {
     images,
     tables,
     jsonLd: page.jsonLd || [],
+    blocks: page.blocks || [],
     cta,
     fullText,
   };

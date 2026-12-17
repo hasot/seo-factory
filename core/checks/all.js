@@ -8,4 +8,5 @@ module.exports = [
   ...require('./geo').checks,
   ...require('./links').checks,
   ...require('./typo').checks,
+  ...require('./readability').checks,
 ];
