@@ -238,6 +238,7 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
   };
   try {
     const query = topic.mainQuery || topic.query || topic.topic || topic.id;
+    fs.writeFileSync(path.join(workDir, 'topic.json'), JSON.stringify(topic, null, 2));
     const base = await app.prepare(topic, workDir);
     // Карта проекта: при первом запуске (и раз в 14 дней) завод разбирает сайт и знает, с чем связывать тему.
     const project = await (d.ensureProject || ((a, w) => require('./project').ensure(a, w)))(app, workDir);

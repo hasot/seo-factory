@@ -7,8 +7,14 @@ function plain(s) {
   return String(s ?? '').replace(LINK_RE, '$1').replace(/\*\*/g, '').replace(/<[^>]+>/g, '');
 }
 
+const A_RE = /<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+
 function linksIn(s) {
-  return [...String(s ?? '').matchAll(LINK_RE)].map((m) => ({ text: m[1], href: m[2] }));
+  const src = String(s ?? '');
+  return [
+    ...[...src.matchAll(LINK_RE)].map((m) => ({ text: m[1], href: m[2] })),
+    ...[...src.matchAll(A_RE)].map((m) => ({ text: m[2].replace(/<[^>]+>/g, ''), href: m[1] })),
+  ];
 }
 
 // Блоки: h2, h3, p (text|html), note, ul/ol (items), img, table (head, rows), tool, cta.

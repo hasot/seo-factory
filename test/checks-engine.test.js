@@ -52,3 +52,9 @@ test('runChecks counts passed checks and turns a crash into a block', () => {
   assert.equal(r.ok, false);
   assert.match(formatReport(r), /boom/);
 });
+
+test('fromBlocks also extracts HTML <a href> links (Bordy pages)', () => {
+  const a = fromBlocks({ title: 't', lede: 'x', blocks: [{ t: 'p', html: 'См. <a href="/ru/instrukcii/zaderzhka/">гайд</a> и <strong>важное</strong>.' }, { t: 'ul', items: ['<a href="https://apps.apple.com/app/x">App Store</a>'] }] });
+  assert.deepEqual(a.links.map((l) => l.href), ['/ru/instrukcii/zaderzhka/', 'https://apps.apple.com/app/x']);
+  assert.ok(!a.fullText.includes('<a'), 'tags stripped from text');
+});

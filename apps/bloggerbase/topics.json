@@ -351,6 +351,13 @@
         "prevAvg": 297,
         "changePct": 51,
         "peakMonth": "2026-11"
+      },
+      "priority": 5,
+      "strategy": {
+        "action": "new",
+        "value": "читатели — владельцы каналов в MAX, то есть сторона предложения; косвенная польза: рост площадки MAX для рекламодателей после 2027 года и приток блогеров в базу",
+        "difficulty": 4,
+        "why": "537 запросов, +51%, площадка новая и конкуренция пока низкая; по аналогии с нашими статьями про монетизацию Telegram и VK"
       }
     },
     {
@@ -372,6 +379,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 4,
+      "strategy": {
+        "action": "update:/blog/kak-poisk-youtube-blogerov-dlya-reklamy",
+        "value": "поиск YouTube-блогеров — интент рекламодателя",
+        "difficulty": 4,
+        "why": "17 запросов, дублирует нашу статью про поиск YouTube-блогеров"
       }
     },
     {
@@ -393,6 +407,13 @@
         "prevAvg": 89,
         "changePct": 46,
         "peakMonth": "2026-04"
+      },
+      "priority": 8,
+      "strategy": {
+        "action": "new",
+        "value": "продавцы Ozon и WB, которые хотят продвигать товар у блогеров, — массовый платящий сегмент: им нужны контакты и прикидка бюджета",
+        "difficulty": 5,
+        "why": "196 запросов, +46%; у нас есть общая статья для малого бизнеса, но про продвижение товаров на маркетплейсах — нет"
       }
     },
     {
@@ -416,6 +437,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "Instagram в продукте ещё не подключён — продать подписку под этот запрос нечем",
+        "difficulty": 4,
+        "why": "частота нулевая (12 по Вордстату, последние месяцы — 0), площадки нет в каталоге, реклама в Instagram в РФ юридически рискованна (Meta признана экстремистской)"
       }
     },
     {
@@ -437,6 +465,13 @@
         "prevAvg": 27,
         "changePct": 52,
         "peakMonth": "2026-01"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "человек хочет узнать, кто на фото, — не рекламодатель",
+        "difficulty": 5,
+        "why": "ищут конкретного человека по фото"
       }
     },
     {
@@ -458,6 +493,13 @@
         "prevAvg": 20,
         "changePct": -5,
         "peakMonth": "2025-12"
+      },
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "рекламодатель считает бюджет на YouTube",
+        "difficulty": 5,
+        "why": "дубль кластера reklama-v-yutube-tsena-u-blogerov — фразы взять туда, отдельная статья каннибализирует"
       }
     },
     {
@@ -479,6 +521,13 @@
         "prevAvg": 639,
         "changePct": 27,
         "peakMonth": "2026-11"
+      },
+      "priority": 3,
+      "strategy": {
+        "action": "new",
+        "value": "читатели — авторы YouTube-каналов, а не покупатели подписки; польза только косвенная",
+        "difficulty": 7,
+        "why": "923 запроса, +27%, но интент блогерский и сильная конкуренция; писать честно о статусе YouTube с 2027 года по ledger.json, в очереди после коммерческих тем"
       }
     },
     {
@@ -499,6 +548,13 @@
         "prevAvg": 43,
         "changePct": -23,
         "peakMonth": "2026-06"
+      },
+      "priority": 3,
+      "strategy": {
+        "action": "update:/blog/platformy-influens-marketinga",
+        "value": "верх воронки: новички в маркетинге, отдача в подписки небольшая",
+        "difficulty": 3,
+        "why": "27 запросов и падение спроса; хватит блока-определения в статье о платформах инфлюенс-маркетинга"
       }
     },
     {
@@ -518,6 +574,13 @@
         "prevAvg": 68,
         "changePct": 29,
         "peakMonth": "2026-03"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "человек хочет узнать, кто на видео, — не рекламодатель",
+        "difficulty": 5,
+        "why": "ищут конкретного блогера по ролику, хоть частота и 130"
       }
     },
     {
@@ -538,6 +601,13 @@
         "prevAvg": 7,
         "changePct": 57,
         "peakMonth": "2026-04"
+      },
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "крупный бюджет, но 7 запросов",
+        "difficulty": 4,
+        "why": "раздел «блогеры-миллионники» внутри ценового хаба reklama-v-telegramme-tsena-u-bloggerov, отдельная статья не нужна"
       }
     },
     {
@@ -560,6 +630,13 @@
         "prevAvg": 5,
         "changePct": -100,
         "peakMonth": "2025-12"
+      },
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "цена рекламы в Telegram — рекламодатель",
+        "difficulty": 5,
+        "why": "дубль ценового кластера reklama-v-telegramme-tsena-u-bloggerov, частота упала до 0 — фразы в хаб"
       }
     },
     {
@@ -579,6 +656,13 @@
         "prevAvg": 3,
         "changePct": -100,
         "peakMonth": "2026-08"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет ценности для бизнеса",
+        "difficulty": 1,
+        "why": "ищут конкретного блогера по названию канала"
       }
     },
     {
@@ -598,6 +682,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 3,
+      "strategy": {
+        "action": "new",
+        "value": "новичок, который скоро будет заказывать интеграции; отдача в подписку низкая",
+        "difficulty": 2,
+        "why": "9 запросов; короткая статья-глоссарий с перелинковкой на цены и поиск"
       }
     },
     {
@@ -617,6 +708,13 @@
         "prevAvg": 12,
         "changePct": 67,
         "peakMonth": "2026-09"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "соискатели работы, подписку не купят",
+        "difficulty": 3,
+        "why": "поиск работы"
       }
     },
     {
@@ -636,6 +734,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/markirovka-reklamy-u-blogerov-ord",
+        "value": "маркировку изучают те, кто готовится размещать рекламу легально, — горячая аудитория, тема особенно важна на фоне изменений 2027 года",
+        "difficulty": 4,
+        "why": "тема уже раскрыта в статье про ОРД и erid — добавить раздел про закон и штрафы по ledger.json"
       }
     },
     {
@@ -655,6 +760,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-e-commerce",
+        "value": "селлеры WB — платящий сегмент, им нужны блогеры с аудиторией покупателей",
+        "difficulty": 3,
+        "why": "частота нулевая, но смысл совпадает со страницей блогеров о маркетплейсах — добавить фразы и подборку под WB"
       }
     },
     {
@@ -674,6 +786,13 @@
         "prevAvg": 2,
         "changePct": -100,
         "peakMonth": "2026-05"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет ценности для бизнеса",
+        "difficulty": 1,
+        "why": "ищут конкретного блогера по имени"
       }
     },
     {
@@ -693,6 +812,13 @@
         "prevAvg": 19,
         "changePct": -42,
         "peakMonth": "2026-06"
+      },
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "рекламодатель считает бюджет интеграции",
+        "difficulty": 5,
+        "why": "покрывается ценовым хабом reklama-v-telegramme-tsena-u-bloggerov, спрос −42% — фразы взять туда"
       }
     },
     {
@@ -712,6 +838,13 @@
         "prevAvg": 21,
         "changePct": -10,
         "peakMonth": "2026-06"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "ищут забытого блогера по приметам — не покупатель",
+        "difficulty": 4,
+        "why": "ищут конкретного человека"
       }
     },
     {
@@ -731,6 +864,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2026-11"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет ценности для бизнеса",
+        "difficulty": 1,
+        "why": "ищут конкретного блогера по имени"
       }
     },
     {
@@ -750,6 +890,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "продвижение своего канала у блогеров — покупатель, но 4 запроса",
+        "difficulty": 4,
+        "why": "слишком мало спроса, фразы добавить в YouTube-кластер kak-poisk-youtube-blogerov-dlya-reklamy"
       }
     },
     {
@@ -769,6 +916,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/servisy-poiska-blogerov",
+        "value": "ищущие бесплатно — тёплая аудитория: показываем пределы бесплатных способов и пробную неделю за 999 ₽ как дешёвый шаг",
+        "difficulty": 4,
+        "why": "34 запроса; добавить в обзор сервисов блок «бесплатные варианты и их ограничения»"
       }
     },
     {
@@ -789,6 +943,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2026-01"
+      },
+      "priority": 3,
+      "strategy": {
+        "action": "update:/blog/posevy-v-telegram-servisy",
+        "value": "новички в закупке рекламы в Telegram",
+        "difficulty": 2,
+        "why": "2 запроса, тему покрывает статья о посевах — добавить определение и актуальный статус"
       }
     },
     {
@@ -808,6 +969,13 @@
         "prevAvg": 1,
         "changePct": 0,
         "peakMonth": "2026-06"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет ценности для бизнеса",
+        "difficulty": 1,
+        "why": "ищут конкретного блогера по названию канала"
       }
     },
     {
@@ -827,6 +995,13 @@
         "prevAvg": 5,
         "changePct": 100,
         "peakMonth": "2026-09"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "региональный мусорный запрос, не рекламодатели",
+        "difficulty": 2,
+        "why": "14 запросов без понятного интента, похоже на локальный бренд или опечатку"
       }
     },
     {
@@ -868,6 +1043,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 8,
+      "strategy": {
+        "action": "new",
+        "value": "кластер «сколько стоит реклама у блогера» — рекламодатель уже считает бюджет; хаб с ценами по Telegram, VK, MAX и Rutube и честным статусом Telegram с 2027 года приводит к оценке стоимости по CPM в сервисе",
+        "difficulty": 6,
+        "why": "296 показов на 16-м месте при широких ценовых фразах; страница skolko-brat-za-reklamu-v-kanale написана для блогера, а не для рекламодателя; факты о запрете брать только из ledger.json"
       }
     },
     {
@@ -909,6 +1091,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 7,
+      "strategy": {
+        "action": "new",
+        "value": "рекламодатель считает бюджет на ролики; честный разбор: что меняется для YouTube с 2027 года, штрафы рекламодателю и блогеру, цены на Rutube и VK Видео как законные варианты — и оценка стоимости в сервисе",
+        "difficulty": 5,
+        "why": "225 показов на 8,2 месте в Яндексе — ближе всего к топу из ценовых тем; отдельной страницы с ценами на YouTube нет; факты о запрете только из ledger.json"
       }
     },
     {
@@ -942,6 +1131,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 7,
+      "strategy": {
+        "action": "update:/blog/kak-poisk-youtube-blogerov-dlya-reklamy",
+        "value": "транзакционный запрос «купить рекламу у ютуберов» — человек уже готов покупать; закрываем его законными вариантами и ведём в каталог YouTube и VK-каналов",
+        "difficulty": 5,
+        "why": "71 показ на 13-м месте; дописать в статью про YouTube-блогеров блок «купить/заказать рекламу» и статус с 2027 года без инструкций по обходу"
       }
     },
     {
@@ -972,6 +1168,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/kak-poisk-youtube-blogerov-dlya-reklamy",
+        "value": "покупка рекламы у YouTube-блогеров — закупщик с бюджетом",
+        "difficulty": 5,
+        "why": "60 показов на 15-м месте; тот же кластер, что kupit-reklamu-u-bloggerov-yutub, — фразы в ту же статью"
       }
     },
     {
@@ -995,6 +1198,13 @@
         "prevAvg": 145,
         "changePct": 120,
         "peakMonth": "2026-02"
+      },
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "запрос со смыслом «подобрать блогеров под задачу» прямо совпадает с AI-подбором по нише и бюджету: читатель — маркетолог перед закупкой",
+        "difficulty": 4,
+        "why": "581 запрос, +120%, в Яндексе 5,2 место; сервисной страницы про подбор у нас нет, «как найти» и «как выбрать» отвечают на другие вопросы"
       }
     },
     {
@@ -1018,6 +1228,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/proverka-blogera-na-nakrutku",
+        "value": "кто боится накруток, тот готов платить за проверенную базу",
+        "difficulty": 3,
+        "why": "5,8 место в Яндексе; добавить в статью о проверке на накрутку блок «как подбирать без накруток», а запрос «подбор блогеров» заберёт podobrat-blogerov"
       }
     },
     {
@@ -1049,6 +1266,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/kak-nayti-blogera-dlya-reklamy",
+        "value": "фразы «поиск блоггеров», «блоггеры где найти» — смешанный интент, но в нём есть рекламодатели, которые ищут блогеров",
+        "difficulty": 4,
+        "why": "6,3 место в Яндексе; добавить в «Как найти блогера» написание «блоггер», главную фразу «найти автора блога» не продвигаем"
       }
     },
     {
@@ -1078,6 +1302,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/kak-poisk-youtube-blogerov-dlya-reklamy",
+        "value": "«заказать рекламу у ютубера» — готовность платить, нужен контакт блогера",
+        "difficulty": 5,
+        "why": "31 показ на 9-м месте; это дубль YouTube-кластера, усиливаем ту же страницу"
       }
     },
     {
@@ -1100,6 +1331,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/birzhi-reklamy-v-telegram",
+        "value": "рекламодатель ищет каналы под размещение; честно описываем статус Telegram с 2027 года и законные площадки (VK, MAX), ведём в каталог",
+        "difficulty": 4,
+        "why": "7,2 место в Яндексе; статья про биржи Telegram покрывает поиск каналов — дописать раздел и обновить статус по ledger.json"
       }
     },
     {
@@ -1130,6 +1368,13 @@
         "prevAvg": 1054,
         "changePct": -23,
         "peakMonth": "2026-08"
+      },
+      "priority": 4,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-mototsikly",
+        "value": "основной поток — фанаты (в фразах имена каналов), но страница ниши мото приводит и брендов мотоэкипировки и техники",
+        "difficulty": 4,
+        "why": "9,3 место в Google, 594 запроса; поправить заголовок страницы о мотоблогерах под запрос, имена блогеров не продвигаем"
       }
     },
     {
@@ -1155,6 +1400,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2026-03"
+      },
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/kontakty-blogerov-dlya-reklamy",
+        "value": "человек ищет именно контакты блогеров — ровно то, за что платят в BloggerBase",
+        "difficulty": 3,
+        "why": "6-е место в Яндексе при почти нулевой частоте; добавить фразы «база контактов» в страницу про контакты, основной трафик заберёт новая страница baza-blogerov"
       }
     },
     {
@@ -1183,6 +1435,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/servisy-poiska-blogerov",
+        "value": "фразы «сайт по подбору блогеров» и «сайт, где искать блогеров» — это поиск сервиса, то есть нашего продукта",
+        "difficulty": 5,
+        "why": "6-е место в Яндексе, но частота 2 915 раздута широким соответствием (последние месяцы — 0), часть фраз мусорная — лучше усилить страницу сервисов, чем делать новую"
       }
     },
     {
@@ -1208,6 +1467,13 @@
         "prevAvg": 665,
         "changePct": 15,
         "peakMonth": "2025-12"
+      },
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "«база блогеров» и «база блогеров купить» — это буквально наш продукт: человек готов платить за доступ к контактам, страница ведёт прямо на тариф 999 ₽/неделя",
+        "difficulty": 5,
+        "why": "1 103 запроса в месяц, +15%, в Яндексе уже 5,9 место без отдельной страницы, а страницы про «базу блогеров» у нас нет"
       }
     },
     {
@@ -1232,6 +1498,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 4,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-igry",
+        "value": "в основном зрители, но игровые и гейминговые бренды ищут именно так; ниша «Игры» есть в каталоге",
+        "difficulty": 5,
+        "why": "722 запроса, 15 показов; страница игровых блогеров уже есть — дописать «игровые блогеры России»"
       }
     },
     {
@@ -1256,6 +1529,13 @@
         "prevAvg": 0,
         "changePct": null,
         "peakMonth": "2025-12"
+      },
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "детский мультик про блогеров — не наша аудитория",
+        "difficulty": 3,
+        "why": "зрительский запрос про мультфильм, к рекламе у блогеров отношения не имеет"
       }
     },
     {
@@ -1273,7 +1553,14 @@
       "impressions": 14,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "фанаты конкретной блогерской группы — не рекламодатели",
+        "difficulty": 3,
+        "why": "«Хозяева» — название конкретного блогерского коллектива, запрос по имени"
+      }
     },
     {
       "id": "detskie-blogery-dlya-detey",
@@ -1289,7 +1576,14 @@
       "impressions": 13,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-semya-i-deti",
+        "value": "запрос в основном от родителей-зрителей, покупателей мало",
+        "difficulty": 3,
+        "why": "65 запросов, 13 показов; хватит фраз в странице семейных блогеров, новая статья не окупится"
+      }
     },
     {
       "id": "platforma-dlya-poiska-blogerov",
@@ -1307,7 +1601,14 @@
       "impressions": 6,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/blog/servisy-poiska-blogerov",
+        "value": "человек выбирает сервис для поиска блогеров — прямое сравнение с конкурентами, где BloggerBase выигрывает за счёт проверенных контактов и цены",
+        "difficulty": 4,
+        "why": "7,5 место в Яндексе; тему полностью покрывает «Сервисы для поиска блогеров», добавить фразы «платформа» и блок сравнения"
+      }
     },
     {
       "id": "bloggery-raspakovschiki",
@@ -1325,7 +1626,14 @@
       "impressions": 4,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-e-commerce",
+        "value": "«список блогеров по распаковкам» ищут продавцы товаров для обзоров — прямой покупатель базы",
+        "difficulty": 3,
+        "why": "10-е место в Яндексе, 31 запрос; распаковки — часть ниши товаров с маркетплейсов, отдельная страница не нужна"
+      }
     },
     {
       "id": "agregator-bloggerov",
@@ -1343,7 +1651,14 @@
       "impressions": 8,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/servisy-poiska-blogerov",
+        "value": "«агрегатор блогеров» — поиск сервиса-каталога, то есть нас",
+        "difficulty": 3,
+        "why": "9,2 место в Яндексе, 23 запроса; синоним «сервиса поиска», добавить в ту же страницу"
+      }
     },
     {
       "id": "ischem-bloggerov-dlya-sotrudnichestva",
@@ -1361,7 +1676,14 @@
       "impressions": 9,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/blog/kak-nayti-blogera-dlya-reklamy",
+        "value": "часть ищущих — бренды, которые ищут блогеров под сотрудничество; их ведём в каталог",
+        "difficulty": 3,
+        "why": "8,2 место в Яндексе, 22 запроса; смешанный интент (бренды и блогеры), отдельная статья не окупится"
+      }
     },
     {
       "id": "kupit-reklamu-u-bloggerov-instagram",
@@ -1379,7 +1701,14 @@
       "impressions": 14,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "покупатель рекламы, но Instagram в продукте ещё не подключён — привести к подписке нечем",
+        "difficulty": 4,
+        "why": "13-е место, 16 запросов; площадки нет в каталоге, реклама в Instagram в РФ юридически рискованна для читателя и издателя"
+      }
     },
     {
       "id": "blogery-po-hokkeyu",
@@ -1398,7 +1727,14 @@
       "impressions": 8,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/blog/top-blogerov-hokkey",
+        "value": "спортивные бренды ищут нишевых блогеров, но объём крошечный",
+        "difficulty": 2,
+        "why": "11-е место в Яндексе, 10 запросов; страница о хоккейных блогерах уже есть"
+      }
     },
     {
       "id": "agentstva-po-podboru-bloggerov",
@@ -1416,7 +1752,14 @@
       "impressions": 3,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/blog/agentstvo-ili-servis-reklama-u-blogerov",
+        "value": "те, кто выбирает агентство, — уже с бюджетом; сравнение «агентство или сервис за 2 999 ₽/мес» переводит их в подписку",
+        "difficulty": 4,
+        "why": "тему покрывает статья «Агентство или сервис» — добавить фразы «агентство по подбору блогеров»"
+      }
     },
     {
       "id": "skolko-platyat-bloggeram-za-reklamu-v",
@@ -1433,7 +1776,14 @@
       "impressions": 17,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "интент блогера (сколько заработать), к тому же про Instagram, которого нет в каталоге",
+        "difficulty": 4,
+        "why": "18-е место, 7 запросов, не наша аудитория и не наша площадка"
+      }
     },
     {
       "id": "izvestnye-bloggery-intervyuery",
@@ -1449,7 +1799,14 @@
       "impressions": 14,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "new",
+        "value": "интервью-шоу и подкасты — живой формат интеграций, но запрос в основном зрительский",
+        "difficulty": 3,
+        "why": "7 запросов и 14 показов; нишевая подборка интервью-шоу для рекламы, низкий приоритет"
+      }
     },
     {
       "id": "bloger-kotoryy-reklamiruet-chay",
@@ -1468,7 +1825,14 @@
       "impressions": 4,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "ищут конкретного новостного блогера — не покупатель",
+        "difficulty": 2,
+        "why": "поиск конкретного блогера по описанию"
+      }
     }
   ]
 }

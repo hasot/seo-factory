@@ -1,0 +1,912 @@
+{
+  "id": "airplane-mode",
+  "kind": "guide",
+  "hub": "guides",
+  "published": "2026-11-28",
+  "updated": "2026-11-28",
+  "related": [
+    "power-bank-on-a-plane",
+    "cruising-altitude",
+    "flight-tracker-how-it-works",
+    "where-is-my-plane-now",
+    "turbulence-explained"
+  ],
+  "cover": {
+    "src": "/assets/articles/airplane-mode/cover.webp"
+  },
+  "locales": {
+    "en": {
+      "slug": "airplane-mode",
+      "crumb": "Airplane mode",
+      "title": "Airplane mode on a plane: do you really need it? (2026 rules)",
+      "description": "The FCC still bans cellular use in US airspace; EU planes may offer 5G above 3,000 m. What airplane mode does, plus Wi-Fi, Bluetooth and crew rules.",
+      "eyebrow": "Travel rules",
+      "updatedLabel": "November 2026",
+      "h1": "Airplane mode:<br>do you really need it?",
+      "lede": "Every flight starts with the same announcement, and on every flight somebody's phone keeps searching for a signal at 11,000 metres. Is airplane mode about safety, about mobile networks on the ground, or is it a leftover from the 1990s? It depends on where you fly and on your airline. Here is what the FCC, the FAA, EASA and the EU actually say, and what that means for Wi-Fi and Bluetooth headphones.",
+      "coverAlt": "A passenger at a window seat looking out at a sea of clouds at sunset, a phone resting on the tray table",
+      "blocks": [
+        { "t": "h2", "text": "In brief" },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>In US airspace it is a federal rule.</strong> FCC rule 47 CFR 22.925 bans operating a cellular phone once the aircraft is off the ground, whichever airline you fly.",
+            "<strong>In the EU it depends on the aircraft.</strong> Since 2023, planes fitted with an onboard mobile system may offer 5G, but only above 3,000 metres and only where the airline has installed the system and allows its use.",
+            "<strong>Wi-Fi and Bluetooth are allowed if the airline allows them.</strong> On an iPhone, airplane mode leaves Bluetooth on anyway.",
+            "<strong>The crew has the last word.</strong> The airline decides which devices may be used and when, and the crew can ask you to switch off completely: EASA's example is a landing in low visibility.",
+            "<strong>The 5G and radio altimeter story is about towers on the ground,</strong> not about the phone in your pocket."
+          ]
+        },
+        {
+          "t": "note",
+          "html": "Bordy has nothing to do with airplane-mode rules; the nearest thing it does is let whoever meets you follow your flight by number and get its delay pushes while you're offline."
+        },
+        { "t": "h2", "text": "What airplane mode actually switches off" },
+        {
+          "t": "p",
+          "html": "Airplane mode turns off your phone's transmitters: the cellular radio that keeps shouting for the nearest tower, and usually Wi-Fi too. Downloaded films, music, games and the camera keep working. Regulators call a phone with its radios on a transmitting portable electronic device. EASA's wording is nicely dry: once flight mode is on, the phone is left with only \"non-intentional emissions\", like a calculator."
+        },
+        {
+          "t": "p",
+          "html": "On an iPhone, Apple's help page says airplane mode turns off all radios except Bluetooth, and that you can still use Wi-Fi and Bluetooth in airplane mode if the airline allows it. One quirk worth knowing: if you switch Bluetooth off while in airplane mode, the iPhone keeps it off the next time you turn airplane mode on."
+        },
+        { "t": "h2", "text": "United States: the FCC bans it, the FAA lets the airline decide" },
+        {
+          "t": "p",
+          "html": "Two agencies are involved, and they care about different things. The FCC rule, 47 CFR 22.925, is blunt: cellular phones carried aboard any aircraft must not be operated while it is airborne, and must be turned off when it leaves the ground. It protects networks on the ground more than the cockpit. The FAA's advisory circular on portable devices says so: the restriction exists to prevent interference between ground-based cellular stations and airborne phones."
+        },
+        {
+          "t": "p",
+          "html": "The FAA's own rule, 14 CFR 91.21, works the other way round. On an airline, no portable electronic device may be used unless the operator has determined it will not interfere with the aircraft's navigation or communication systems. Since 2013 the FAA has given airlines a method to allow devices in more phases of flight, on one condition: passengers keep them in airplane mode, cellular off, from takeoff until landing. On the ground, the FAA allows phones."
+        },
+        {
+          "t": "note",
+          "html": "Flying into the US on a plane with an onboard mobile network? The FAA's guidance says passengers should be told to switch back to airplane mode when the aircraft enters US airspace. As of November 2026, the FCC rule still bans airborne cellular use by passengers, so headlines about America \"dropping airplane mode\" deserve a careful look at the date."
+        },
+        { "t": "h2", "text": "Europe: 5G on board is legal, but only on equipped planes" },
+        {
+          "t": "p",
+          "html": "The EU went further. Commission Implementing Decision (EU) 2022/2324 of 23 November 2022 added 5G to the technologies an onboard mobile system may use, and Member States had to open the frequencies by 30 June 2023. The Commission promised passengers could use their phones \"just like with a ground-based 5G mobile network\"."
+        },
+        {
+          "t": "p",
+          "html": "The catch is in the details. Your phone does not talk to towers on the ground: it connects to a small base station inside the cabin, a pico-cell, which relays traffic, typically over satellite. That system may only transmit from 3,000 metres above the ground, so never during takeoff or landing (airliners <a href=\"/cruising-altitude/\">cruise far higher</a> than that). And it exists only where the airline has installed it. No pico-cell, no signal: airplane mode is still the rule."
+        },
+        {
+          "t": "p",
+          "html": "EASA leaves the decision to the airline. Its passenger FAQ says an airline may allow devices once it has shown its aircraft can safely handle their interference, may be stricter than EASA, and decides whether you may make calls. These provisions apply to EU airlines; a non-EU airline follows its own authority's rules. Lufthansa, for example, says in its February 2026 conditions of carriage that voice telephony should be prevented in any case."
+        },
+        {
+          "t": "table",
+          "caption": "Phones on board: who decides what, November 2026",
+          "head": ["Situation", "Cellular in flight", "Wi-Fi and Bluetooth", "Who decides"],
+          "rows": [
+            ["US airspace", { "v": "Banned by the FCC", "mark": "no" }, "If the airline allows", "FCC, then the airline"],
+            ["EU airline, plane with onboard mobile system", { "v": "Allowed above 3,000 m", "mark": "yes" }, "If the airline allows", "The airline, under EASA rules"],
+            ["EU airline, plane without one", { "v": "No network to use", "mark": "no" }, "If the airline allows", "The airline, under EASA rules"],
+            ["Taxi, takeoff and landing, anywhere", { "v": "No", "mark": "no" }, "Small devices usually yes; laptops stowed", "The crew"]
+          ]
+        },
+        { "t": "h2", "text": "Wi-Fi on board" },
+        {
+          "t": "p",
+          "html": "In-flight Wi-Fi is a network the airline installed on the aircraft and tested against its avionics. The FAA's guidance to airlines says exactly that, and leaves it to the airline to say when passengers may connect. So the routine is: airplane mode on, then Wi-Fi back on when the crew or the seatback screen says the network is up."
+        },
+        {
+          "t": "p",
+          "html": "Calls over Wi-Fi apps are a different question. EASA says the airline decides on calls, so read the onboard rules before you dial. If you plan to work or stream on a long flight, charge everything at the gate: if you carry a battery, check the <a href=\"/power-bank-on-a-plane/\">power bank rules</a> first."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/night-wifi.webp",
+          "alt": "A passenger working on a laptop on a dimly lit night flight while others sleep",
+          "caption": "Onboard Wi-Fi is tested against the aircraft's systems before passengers may use it. Turn airplane mode on first, then switch Wi-Fi back on."
+        },
+        { "t": "h2", "text": "Bluetooth headphones" },
+        {
+          "t": "p",
+          "html": "To a regulator, Bluetooth is a transmitter, just like Wi-Fi. That does not mean it is banned: it means the airline has to have assessed it. Since an iPhone in airplane mode keeps Bluetooth on, your earbuds will usually just keep playing."
+        },
+        {
+          "t": "p",
+          "html": "My advice: treat Bluetooth like Wi-Fi. Assume it is fine unless the safety card, the announcement or the crew says otherwise, and if they do, switch it off by hand in Control Center, because airplane mode will not do it for you."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/earbuds.webp",
+          "alt": "A passenger putting wireless earbuds into their case on a tray table during a night flight",
+          "caption": "On an iPhone, airplane mode leaves Bluetooth on. If your airline does not allow it, turn Bluetooth off yourself."
+        },
+        { "t": "h2", "text": "When the crew says \"switch off\", they mean it" },
+        {
+          "t": "p",
+          "html": "EASA keeps a back door open. Its FAQ gives the example of a landing in reduced visibility: the crew may tell passengers to turn devices off to make absolutely sure nothing interferes with the aircraft's navigation equipment. It also says the crew may restrict devices at any time under the airline's policy, and passengers must follow crew instructions."
+        },
+        {
+          "t": "p",
+          "html": "Laptops and other bulky items are a separate rule. They have to be stowed for taxi, takeoff and landing, not because of radio waves but because in a hard stop they become projectiles and can block the way out."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/fog-landing.webp",
+          "alt": "Rain-streaked aircraft window during a foggy approach, runway lights barely visible below",
+          "caption": "A landing in fog is the classic case where the crew may ask for devices to be switched off completely, not just put in airplane mode."
+        },
+        { "t": "h2", "text": "What about 5G and radio altimeters?" },
+        {
+          "t": "p",
+          "html": "The scary 5G headlines were about something else: new C-band 5G towers on the ground near US airports, transmitting close to the frequencies radio altimeters use. The FAA answered with airworthiness directives and, on 31 July 2026, a final rule: airliners must have interference-tolerant radio altimeters by 30 December 2030, before more of the upper C-band goes to mobile networks."
+        },
+        {
+          "t": "p",
+          "html": "In Europe, EASA said in January 2024 that no confirmed case of 5G interference with radio altimeters had been reported to it, and that the old limits on phones in the air were not about aviation safety but about ground networks coping with phones jumping between towers at speed. Planes offering 5G on board still have to block the 3.4–3.8 GHz band. None of it changes what you do in seat 23C: follow your airline's rule."
+        },
+        { "t": "h2", "text": "Airplane mode, and the person waiting for you" },
+        {
+          "t": "p",
+          "html": "The real cost of airplane mode is not yours. It is the person meeting you, who cannot reach you for hours and keeps refreshing the airport website. That is where <strong>Bordy</strong> helps. They add your flight by its number, and Bordy keeps its status current from FlightAware's data: the card shows the expected arrival time and counts down to landing, and they get a push if the flight is delayed, with the old and new time, or cancelled. It works for flights they are not on."
+        },
+        {
+          "t": "p",
+          "html": "For you, the useful part comes before the doors close, while your phone is still online: delays and cancellations arrive as free pushes, and with Pro, gate changes too. Pro also shows where the aircraft for your flight is right now, so you can see whether it has even left its previous airport. In the air Bordy needs a connection like any app; on onboard Wi-Fi you can open your flight and see how long is left until landing."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/arrivals.webp",
+          "alt": "A woman checking her phone in an airport arrivals hall as passengers walk out with suitcases",
+          "caption": "Whoever meets you can track your flight by number and get a delay push, while your phone is still in airplane mode."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is it illegal not to use airplane mode on a plane?",
+          "a": "In US airspace, operating a cellular phone in the air breaks FCC rule 47 CFR 22.925. In Europe the airline sets the rule under EASA provisions, and passengers must follow crew instructions. On any flight, the crew's instruction is the rule on board."
+        },
+        {
+          "q": "Can I use Wi-Fi and Bluetooth in airplane mode?",
+          "a": "Yes, if the airline allows it. Apple says you can still use Wi-Fi and Bluetooth in airplane mode where the airline permits, and on an iPhone airplane mode leaves Bluetooth on. Connect to onboard Wi-Fi when the crew says it is available."
+        },
+        {
+          "q": "Can a phone really interfere with the plane?",
+          "a": "Regulators do not rule it out, which is why airlines must show their aircraft tolerate devices before allowing them, and why the crew may ask for devices off in a low-visibility landing. EASA says the old airborne phone limits were mainly about protecting ground networks."
+        },
+        {
+          "q": "Can I make phone calls on a flight in Europe?",
+          "a": "Only on aircraft with an onboard mobile system, above 3,000 metres, and only if the airline allows it. Many keep voice blocked: Lufthansa's conditions of carriage say voice telephony should be prevented in any case."
+        }
+      ],
+      "cta": {
+        "title": "Your phone is in airplane mode. Your family isn't.",
+        "body": "Anyone can follow your flight in Bordy by its number, see the countdown to landing and get a push if it's delayed or cancelled. No ads.",
+        "button": "Get Bordy free"
+      },
+      "sources": [
+        { "label": "47 CFR 22.925: prohibition on airborne operation of cellular telephones (eCFR)", "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-H/section-22.925", "read": "checked 28 November 2026" },
+        { "label": "14 CFR 91.21: portable electronic devices (eCFR)", "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.21", "read": "checked 28 November 2026" },
+        { "label": "FAA Advisory Circular 91.21-1D: use of portable electronic devices aboard aircraft (PDF)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf", "read": "checked 28 November 2026" },
+        { "label": "FAA InFO 13010: expanding use of passenger portable electronic devices (PDF)", "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/InFO13010.pdf", "read": "checked 28 November 2026" },
+        { "label": "FAA final rule: requirements for interference-tolerant radio altimeter systems (Federal Register, 31 July 2026)", "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15585/requirements-for-interference-tolerant-radio-altimeter-systems", "read": "checked 28 November 2026" },
+        { "label": "Commission Implementing Decision (EU) 2022/2324 (EUR-Lex)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/2324/oj", "read": "checked 28 November 2026" },
+        { "label": "European Commission: 5G in planes and Wi-Fi on the road", "url": "https://digital-strategy.ec.europa.eu/en/news/5g-planes-wi-fi-road-commission-decision-opens-new-opportunities-innovation", "read": "checked 28 November 2026" },
+        { "label": "EASA: portable electronic devices, frequently asked questions (PDF)", "url": "https://www.easa.europa.eu/sites/default/files/dfu/PEDs-FrequentlyAskedQuestions_V1.pdf", "read": "checked 28 November 2026" },
+        { "label": "EASA: 5G update, 4 January 2024 (PDF, hosted by IATA)", "url": "https://www.iata.org/contentassets/047eae4355824577a2060ac745110215/easa-5g_updated_4_jan_2024.pdf", "read": "checked 28 November 2026" },
+        { "label": "Apple Support: use Airplane Mode on your iPhone", "url": "https://support.apple.com/en-us/108785", "read": "checked 28 November 2026" },
+        { "label": "Lufthansa: general conditions of carriage, February 2026 (PDF, in German)", "url": "https://www.lufthansa.com/content/dam/lh/documents/terms-conditions/2026_2602_ABB_dt.pdf", "read": "checked 28 November 2026" }
+      ]
+    },
+    "ru": {
+      "slug": "aviarezhim-v-samolete",
+      "crumb": "Авиарежим в самолёте",
+      "title": "Авиарежим в самолёте: нужен ли он на самом деле (правила 2026)",
+      "description": "Кто решает, можно ли телефон в полёте: авиакомпания, КоАП и командир. Что разрешили в ЕС с 5G, что запрещено в США, как быть с Wi-Fi и Bluetooth.",
+      "eyebrow": "Правила в поездке",
+      "updatedLabel": "ноябрь 2026",
+      "h1": "Авиарежим в самолёте:<br>нужен ли он на самом деле",
+      "lede": "Перед каждым вылетом бортпроводник просит включить авиарежим, и на каждом рейсе чей-то телефон всё равно ищет сеть на высоте десяти километров. Это вопрос безопасности, мобильных сетей на земле или привычка из девяностых? Ответ зависит от страны, авиакомпании и самолёта. Разбираю, что говорят российские правила, EASA, FAA и FCC США и Еврокомиссия, и что из этого следует для Wi-Fi и беспроводных наушников.",
+      "coverAlt": "Пассажирка у иллюминатора смотрит на облака на закате, телефон лежит на откидном столике",
+      "blocks": [
+        { "t": "h2", "text": "Коротко" },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>В России правила пишет авиакомпания.</strong> Так прямо ответил Минтранс: нормы о запрете электронных устройств на борту устанавливают перевозчики в своих правилах перевозок.",
+            "<strong>Нарушение — административное правонарушение.</strong> Часть 4 статьи 11.17 КоАП — за пользование средствами радиосвязи с борта, часть 6 — за невыполнение законных распоряжений командира, и вот там уже до 5000 ₽ или арест.",
+            "<strong>В ЕС с 2023 года можно 5G,</strong> но только на самолётах с бортовой сотовой системой, выше 3000 метров и если авиакомпания это разрешает.",
+            "<strong>В воздушном пространстве США</strong> сотовая связь в полёте запрещена правилом FCC 47 CFR 22.925, какой бы авиакомпанией вы ни летели.",
+            "<strong>Wi-Fi и Bluetooth</strong> в авиарежиме можно, если разрешает авиакомпания. На iPhone авиарежим Bluetooth вообще не выключает."
+          ]
+        },
+        {
+          "t": "note",
+          "html": "Правил про авиарежим Bordy не касается; ближе всего к теме то, что встречающий может следить за вашим рейсом по номеру и получать пуши о задержке, пока вы офлайн."
+        },
+        { "t": "h2", "text": "Что на самом деле выключает авиарежим" },
+        {
+          "t": "p",
+          "html": "Авиарежим глушит передатчики телефона: сотовый модуль, который в полёте без конца ищет вышку, и обычно Wi-Fi. Скачанные фильмы, музыка, игры и камера продолжают работать. Регуляторы называют телефон с включённым радио «передающим портативным электронным устройством». EASA формулирует суховато: после включения режима полёта у телефона остаются только «непреднамеренные излучения», как у калькулятора."
+        },
+        {
+          "t": "p",
+          "html": "На iPhone, по справке Apple, авиарежим выключает все радиомодули, кроме Bluetooth, а Wi-Fi и Bluetooth в авиарежиме можно включить обратно, если авиакомпания разрешает. Одна мелочь: если выключить Bluetooth, находясь в авиарежиме, в следующий раз iPhone сам оставит его выключенным."
+        },
+        { "t": "h2", "text": "Россия: правила перевозчика и слово командира" },
+        {
+          "t": "p",
+          "html": "Конкретные запреты на электронику в полёте в России устанавливают сами авиакомпании. Так в 2016 году ответил Минтранс на обращение гражданина: по пункту 4 Общих правил воздушных перевозок (приказ № 82) перевозчики вправе устанавливать свои правила, и нормы о запрете электронных устройств на борту утверждают сами авиакомпании. Значит, ответ на вопрос «можно ли» ищите в правилах перевозок своей авиакомпании на её сайте."
+        },
+        {
+          "t": "p",
+          "html": "Ответственность при этом государственная. Ространснадзор в памятке пассажирам напоминает про статью 11.17 КоАП. Часть 4 — нарушение правил пользования средствами радиосвязи с борта: предупреждение или штраф 100 рублей «с конфискацией плёнки» (статью явно писали в эпоху фотоаппаратов). Часть 6 серьёзнее: невыполнение законных распоряжений командира воздушного судна — штраф от 2000 до 5000 рублей или административный арест до 15 суток."
+        },
+        {
+          "t": "note",
+          "html": "Практический вывод: сам по себе забытый авиарежим — копеечная история. Дорого обходится спор с экипажем. Если бортпроводник попросил выключить телефон, это уже распоряжение, и с ним не спорят."
+        },
+        { "t": "h2", "text": "США: запрет FCC, а решение — за авиакомпанией" },
+        {
+          "t": "p",
+          "html": "Летите в США — там два ведомства с разными заботами. Правило Федеральной комиссии связи (FCC) 47 CFR 22.925 простое: сотовые телефоны на борту любого воздушного судна нельзя использовать, пока оно в воздухе. Защищает оно прежде всего наземные сети: в рекомендациях FAA прямо сказано, что запрет нужен против помех между наземными базовыми станциями и телефонами в воздухе."
+        },
+        {
+          "t": "p",
+          "html": "Правило Федерального управления гражданской авиации (FAA) 14 CFR 91.21 устроено наоборот: на рейсах авиакомпаний нельзя пользоваться электронными устройствами, пока перевозчик не установит, что они не мешают навигации и связи самолёта. С 2013 года FAA дало авиакомпаниям способ разрешить устройства на большем числе этапов полёта, но при условии авиарежима от взлёта до посадки. Если на самолёте есть бортовая сотовая сеть, при входе в воздушное пространство США пассажиров должны попросить снова включить авиарежим."
+        },
+        { "t": "h2", "text": "Европа: 5G на борту законно, но не везде" },
+        {
+          "t": "p",
+          "html": "Еврокомиссия пошла дальше. Исполнительное решение (EU) 2022/2324 от 23 ноября 2022 года добавило 5G к технологиям бортовой мобильной связи, а страны ЕС должны были открыть частоты до 30 июня 2023 года. Комиссия обещала, что телефоном можно будет пользоваться «как в наземной сети 5G»."
+        },
+        {
+          "t": "p",
+          "html": "Нюанс в деталях. Телефон не подключается к вышкам на земле: он работает через маленькую базовую станцию в салоне, пикосоту, которая передаёт трафик, как правило, через спутник. Передавать она может только выше 3000 метров над землёй, так что на взлёте и посадке связи нет (а <a href=\"/ru/vysota-poleta-samoleta/\">крейсерская высота</a> намного выше). И стоит эта система только там, где её поставила авиакомпания. Нет пикосоты — нет сети, и правило про авиарежим остаётся."
+        },
+        {
+          "t": "p",
+          "html": "EASA оставляет решение перевозчику: по его FAQ авиакомпания может разрешить устройства, когда докажет, что её самолёты выдерживают помехи, может быть строже EASA и сама решает про звонки. Эти нормы касаются авиакомпаний ЕС; иностранный перевозчик подчиняется авиационным властям своей страны."
+        },
+        {
+          "t": "table",
+          "caption": "Телефон на борту: кто что решает, ноябрь 2026",
+          "head": ["Ситуация", "Сотовая связь в полёте", "Wi-Fi и Bluetooth", "Кто решает"],
+          "rows": [
+            ["Российская авиакомпания", "По правилам перевозчика", "По правилам перевозчика", "Авиакомпания и командир"],
+            ["Воздушное пространство США", { "v": "Запрещена FCC", "mark": "no" }, "Если разрешает авиакомпания", "FCC, затем авиакомпания"],
+            ["Авиакомпания ЕС, самолёт с бортовой сотовой системой", { "v": "Можно выше 3000 м", "mark": "yes" }, "Если разрешает авиакомпания", "Авиакомпания по правилам EASA"],
+            ["Руление, взлёт и посадка, везде", { "v": "Нет", "mark": "no" }, "Мелкие устройства обычно да, ноутбуки убрать", "Экипаж"]
+          ]
+        },
+        { "t": "h2", "text": "Wi-Fi на борту" },
+        {
+          "t": "p",
+          "html": "Бортовой Wi-Fi — это сеть, которую авиакомпания установила на самолёт и проверила на совместимость с авионикой. Так и написано в рекомендациях FAA, и там же сказано, что когда подключаться, решает перевозчик. Порядок простой: включили авиарежим, потом вернули Wi-Fi, когда экипаж или экран в кресле сообщил, что сеть доступна."
+        },
+        {
+          "t": "p",
+          "html": "Звонки через мессенджеры — отдельная история: по FAQ EASA звонки тоже решает авиакомпания, так что сначала послушайте объявления. Если собираетесь работать или смотреть сериалы весь перелёт, зарядите всё у гейта, а пауэрбанк берите по <a href=\"/ru/pauerbank-v-samolete/\">актуальным правилам</a>."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/night-wifi.webp",
+          "alt": "Пассажир работает за ноутбуком в затемнённом салоне ночного рейса, остальные спят",
+          "caption": "Бортовой Wi-Fi проверяют на совместимость с системами самолёта до того, как разрешить пассажирам. Сначала авиарежим, потом включайте Wi-Fi обратно."
+        },
+        { "t": "h2", "text": "Беспроводные наушники" },
+        {
+          "t": "p",
+          "html": "Для регулятора Bluetooth — такой же передатчик, как Wi-Fi. Это не значит, что он запрещён: это значит, что его должна была оценить авиакомпания. Поскольку авиарежим на iPhone Bluetooth не трогает, наушники обычно просто продолжают играть."
+        },
+        {
+          "t": "p",
+          "html": "Мой совет: относитесь к Bluetooth как к Wi-Fi. Считайте, что можно, пока памятка безопасности, объявление или бортпроводник не скажут обратное. Если сказали — выключайте вручную в Пункте управления, авиарежим этого за вас не сделает."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/earbuds.webp",
+          "alt": "Пассажир убирает беспроводные наушники в кейс на откидном столике во время ночного рейса",
+          "caption": "На iPhone авиарежим оставляет Bluetooth включённым. Если авиакомпания запрещает, выключите его сами."
+        },
+        { "t": "h2", "text": "Когда экипаж говорит «выключите», это всерьёз" },
+        {
+          "t": "p",
+          "html": "EASA оставляет запасной выход. В его FAQ приведён пример посадки при ограниченной видимости: экипаж может попросить выключить устройства совсем, чтобы точно исключить помехи навигационному оборудованию. Там же сказано, что экипаж вправе в любой момент ограничить использование устройств, а пассажиры обязаны выполнять его указания."
+        },
+        {
+          "t": "p",
+          "html": "Ноутбуки и другие крупные вещи — отдельное правило. Их убирают на руление, взлёт и посадку не из-за радиоволн, а потому что при резком торможении они превращаются в снаряды и мешают эвакуации."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/fog-landing.webp",
+          "alt": "Иллюминатор в каплях дождя при заходе на посадку в тумане, внизу едва видны огни полосы",
+          "caption": "Посадка в тумане — классический случай, когда экипаж может попросить не просто авиарежим, а полностью выключить устройства."
+        },
+        { "t": "h2", "text": "А как же 5G и радиовысотомеры?" },
+        {
+          "t": "p",
+          "html": "Громкие новости про 5G и самолёты были о другом: о наземных вышках 5G в диапазоне C рядом с аэропортами США, которые работают близко к частотам радиовысотомеров. FAA ответило директивами лётной годности, а 31 июля 2026 года — окончательным правилом: самолёты авиакомпаний должны получить устойчивые к помехам радиовысотомеры до 30 декабря 2030 года."
+        },
+        {
+          "t": "p",
+          "html": "В Европе EASA в январе 2024 года сообщило, что ни одного подтверждённого случая помех 5G радиовысотомерам ему не поступало, а старые ограничения на телефоны в воздухе касались не безопасности полётов, а наземных сетей, которым тяжело переключать телефон между вышками на скорости самолёта. Самолёты с 5G на борту всё равно обязаны блокировать диапазон 3,4–3,8 ГГц. На ваше кресло 23C всё это не влияет: делайте, как требует авиакомпания."
+        },
+        { "t": "h2", "text": "Авиарежим и тот, кто вас встречает" },
+        {
+          "t": "p",
+          "html": "Главная цена авиарежима — не ваша. Платит тот, кто вас встречает: несколько часов до вас не дозвониться, остаётся обновлять табло аэропорта. Здесь помогает <strong>Bordy</strong>. Встречающий добавляет ваш рейс по номеру, а Bordy обновляет статус по данным FlightAware: на карточке видно ожидаемое время прилёта и обратный отсчёт до посадки, а если рейс задержат (со старым и новым временем) или отменят, придёт пуш. Это работает и для рейсов, на которых сам человек не летит."
+        },
+        {
+          "t": "p",
+          "html": "Вам самим полезнее всего то, что происходит до закрытия дверей, пока телефон ещё в сети: о задержке и отмене бесплатно приходит пуш, а в Pro — ещё и о смене гейта. В Pro также можно увидеть, где сейчас самолёт, который полетит вашим рейсом, — вылетел ли он вообще из предыдущего аэропорта. В воздухе Bordy, как любому приложению, нужен интернет; через бортовой Wi-Fi можно открыть свой рейс и посмотреть, сколько осталось до посадки."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/arrivals.webp",
+          "alt": "Женщина смотрит в телефон в зале прилёта, мимо идут пассажиры с чемоданами",
+          "caption": "Встречающий может отслеживать ваш рейс по номеру и получить пуш о задержке, пока ваш телефон ещё в авиарежиме."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Какой штраф, если не включить авиарежим в самолёте?",
+          "a": "Часть 4 статьи 11.17 КоАП за нарушение правил пользования средствами радиосвязи с борта предусматривает предупреждение или штраф 100 рублей. Если же вы не выполнили законное распоряжение командира, например просьбу экипажа выключить телефон, по части 6 штраф от 2000 до 5000 рублей или арест до 15 суток."
+        },
+        {
+          "q": "Можно ли пользоваться Wi-Fi и Bluetooth в авиарежиме?",
+          "a": "Да, если это разрешает авиакомпания. Apple прямо пишет, что в авиарежиме можно пользоваться Wi-Fi и Bluetooth там, где авиакомпания это допускает, а на iPhone авиарежим Bluetooth не выключает."
+        },
+        {
+          "q": "Может ли телефон помешать самолёту?",
+          "a": "Регуляторы этого не исключают, поэтому авиакомпания должна доказать, что её самолёты выдерживают помехи, а экипаж может попросить выключить устройства при посадке в плохую видимость. При этом EASA указывает, что старые ограничения на телефоны в воздухе были связаны в основном с наземными сетями."
+        },
+        {
+          "q": "Можно ли звонить из самолёта в Европе?",
+          "a": "Только на самолётах с бортовой сотовой системой, выше 3000 метров и если авиакомпания разрешает. Многие голосовую связь блокируют: в правилах перевозки Lufthansa сказано, что голосовая телефония должна быть исключена в любом случае."
+        }
+      ],
+      "cta": {
+        "title": "Ваш телефон в авиарежиме. Встречающий — нет",
+        "body": "Ваш рейс можно отслеживать в Bordy по номеру: виден обратный отсчёт до посадки, а если рейс задержат или отменят, придёт пуш. Без рекламы.",
+        "button": "Скачать Bordy бесплатно"
+      },
+      "sources": [
+        { "label": "КоАП РФ, статья 11.17 (КонсультантПлюс)", "url": "https://www.consultant.ru/document/cons_doc_LAW_34661/a9b4badb982c96dd301621fb27d324488d28b240/", "read": "проверено 28 ноября 2026" },
+        { "label": "Письмо Минтранса России от 20 июля 2016 г. № 01-694-ПГ об использовании электронных приборов на борту (Гарант)", "url": "https://www.garant.ru/products/ipo/prime/doc/71348910/", "read": "проверено 28 ноября 2026" },
+        { "label": "Ространснадзор: памятка пассажиру воздушного транспорта (DOCX)", "url": "https://rostransnadzor.gov.ru/storage/documents/%D0%93%D0%BE%D1%81%D0%B0%D0%B2%D0%B8%D0%B0%D0%BD%D0%B0%D0%B4%D0%B7%D0%BE%D1%80/%D0%9F%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BD%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D0%B9/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BA%D0%B0_%D0%BF%D0%B0%D1%81%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D1%83_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%BE%D0%B3%D0%BE_%D1%82%D1%80%D0%B0%D1%81%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B0.docx", "read": "проверено 28 ноября 2026" },
+        { "label": "Исполнительное решение Еврокомиссии (EU) 2022/2324 (EUR-Lex, на английском)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/2324/oj", "read": "проверено 28 ноября 2026" },
+        { "label": "EASA: вопросы и ответы о портативных электронных устройствах (PDF, на английском)", "url": "https://www.easa.europa.eu/sites/default/files/dfu/PEDs-FrequentlyAskedQuestions_V1.pdf", "read": "проверено 28 ноября 2026" },
+        { "label": "EASA: 5G update, 4 января 2024 (PDF на сайте IATA, на английском)", "url": "https://www.iata.org/contentassets/047eae4355824577a2060ac745110215/easa-5g_updated_4_jan_2024.pdf", "read": "проверено 28 ноября 2026" },
+        { "label": "Правило FCC 47 CFR 22.925 (eCFR, на английском)", "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-H/section-22.925", "read": "проверено 28 ноября 2026" },
+        { "label": "FAA: рекомендательный циркуляр AC 91.21-1D (PDF, на английском)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf", "read": "проверено 28 ноября 2026" },
+        { "label": "FAA: правило об устойчивых к помехам радиовысотомерах (Federal Register, 31 июля 2026, на английском)", "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15585/requirements-for-interference-tolerant-radio-altimeter-systems", "read": "проверено 28 ноября 2026" },
+        { "label": "Apple: использование авиарежима на iPhone", "url": "https://support.apple.com/ru-ru/108785", "read": "проверено 28 ноября 2026" },
+        { "label": "Lufthansa: условия перевозки, февраль 2026 (PDF, на немецком)", "url": "https://www.lufthansa.com/content/dam/lh/documents/terms-conditions/2026_2602_ABB_dt.pdf", "read": "проверено 28 ноября 2026" }
+      ]
+    },
+    "es": {
+      "slug": "modo-avion",
+      "crumb": "Modo avión",
+      "title": "Modo avión: ¿hay que activarlo de verdad en el vuelo? (2026)",
+      "description": "En EE. UU. el móvil en vuelo sigue prohibido; en la UE hay 5G a bordo por encima de 3.000 m si la aerolínea lo ofrece. Wi-Fi, Bluetooth y qué decide la tripulación.",
+      "eyebrow": "Normas de viaje",
+      "updatedLabel": "noviembre de 2026",
+      "h1": "Modo avión:<br>¿de verdad hace falta?",
+      "lede": "Todos los vuelos empiezan con el mismo aviso, y en todos hay un móvil que sigue buscando cobertura a diez mil metros. ¿Es una cuestión de seguridad, de las redes móviles en tierra o una costumbre de los noventa? Depende de dónde vueles y con qué aerolínea. Esto es lo que dicen la Comisión Europea, EASA, la FAA y la FCC estadounidenses, y lo que significa para el Wi-Fi y los auriculares Bluetooth.",
+      "coverAlt": "Una pasajera junto a la ventanilla mira un mar de nubes al atardecer, con el móvil sobre la mesa plegable",
+      "blocks": [
+        { "t": "h2", "text": "En resumen" },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>En la Unión Europea depende del avión.</strong> Desde 2023 los aviones con un sistema móvil a bordo pueden ofrecer 5G, pero solo por encima de 3.000 metros y solo si la aerolínea lo ha instalado y lo permite.",
+            "<strong>En el espacio aéreo de EE. UU. es norma federal.</strong> La regla 47 CFR 22.925 de la FCC prohíbe usar el móvil en el aire, vueles con la aerolínea que vueles. También en el tramo final de un Madrid–Nueva York.",
+            "<strong>El Wi-Fi y el Bluetooth se pueden usar si la aerolínea lo permite.</strong> En el iPhone, el modo avión ni siquiera apaga el Bluetooth.",
+            "<strong>La última palabra es de la tripulación.</strong> La aerolínea decide qué aparatos se usan y cuándo, y la tripulación puede pedir que se apaguen del todo: el ejemplo de EASA es un aterrizaje con poca visibilidad.",
+            "<strong>La polémica del 5G y los radioaltímetros va de antenas en tierra,</strong> no del móvil que llevas en el bolsillo."
+          ]
+        },
+        {
+          "t": "note",
+          "html": "Bordy no tiene nada que ver con las normas del modo avión; lo más cercano que hace es dejar que quien te recoge siga tu vuelo por su número y reciba los avisos de retraso mientras estás desconectado."
+        },
+        { "t": "h2", "text": "Qué apaga realmente el modo avión" },
+        {
+          "t": "p",
+          "html": "El modo avión desconecta los transmisores del teléfono: la radio móvil, que en vuelo no para de buscar antena, y normalmente el Wi-Fi. Las películas descargadas, la música, los juegos y la cámara siguen funcionando. Los reguladores llaman a un móvil con la radio encendida «dispositivo electrónico portátil transmisor». EASA lo dice con sequedad: con el modo vuelo activado, al teléfono solo le quedan «emisiones no intencionadas», como a una calculadora."
+        },
+        {
+          "t": "p",
+          "html": "En el iPhone, según la página de ayuda de Apple, el modo avión apaga todas las radios excepto el Bluetooth, y puedes seguir usando Wi-Fi y Bluetooth en modo avión si la aerolínea lo permite. Un detalle: si apagas el Bluetooth estando en modo avión, el iPhone lo dejará apagado la próxima vez que lo actives."
+        },
+        { "t": "h2", "text": "Europa: 5G a bordo, pero solo en aviones equipados" },
+        {
+          "t": "p",
+          "html": "La Comisión Europea fue más lejos que nadie. La Decisión de Ejecución (UE) 2022/2324, de 23 de noviembre de 2022, añadió el 5G a las tecnologías que puede usar un sistema móvil a bordo, y los Estados miembros, España incluida, tenían que habilitar las frecuencias antes del 30 de junio de 2023. Bruselas prometió que los pasajeros podrían usar el móvil «como en una red 5G terrestre»."
+        },
+        {
+          "t": "p",
+          "html": "La letra pequeña importa. El teléfono no se conecta a las antenas de tierra: se conecta a una pequeña estación base dentro de la cabina, una picocélula, que envía el tráfico normalmente por satélite. Ese sistema solo puede transmitir a partir de 3.000 metros sobre el suelo, así que nunca en el despegue ni en el aterrizaje (la <a href=\"/es/altitud-de-crucero/\">altitud de crucero</a> es mucho mayor). Y solo existe donde la aerolínea lo ha instalado. Sin picocélula no hay red, y el modo avión sigue siendo la norma."
+        },
+        {
+          "t": "p",
+          "html": "EASA deja la decisión en manos de la aerolínea. Según sus preguntas frecuentes, una aerolínea puede permitir los aparatos cuando ha demostrado que sus aviones toleran las interferencias, puede ser más estricta que EASA y decide si se puede llamar. Estas normas valen para aerolíneas europeas; una extranjera sigue las de su propia autoridad. Lufthansa, por ejemplo, dice en sus condiciones de transporte de febrero de 2026 que la telefonía de voz debe impedirse en cualquier caso."
+        },
+        {
+          "t": "table",
+          "caption": "El móvil a bordo: quién decide qué, noviembre de 2026",
+          "head": ["Situación", "Red móvil en vuelo", "Wi-Fi y Bluetooth", "Quién decide"],
+          "rows": [
+            ["Aerolínea europea, avión con sistema móvil a bordo", { "v": "Sí, por encima de 3.000 m", "mark": "yes" }, "Si la aerolínea lo permite", "La aerolínea, con normas de EASA"],
+            ["Aerolínea europea, avión sin él", { "v": "No hay red", "mark": "no" }, "Si la aerolínea lo permite", "La aerolínea, con normas de EASA"],
+            ["Espacio aéreo de EE. UU.", { "v": "Prohibida por la FCC", "mark": "no" }, "Si la aerolínea lo permite", "La FCC y luego la aerolínea"],
+            ["Rodaje, despegue y aterrizaje, en cualquier sitio", { "v": "No", "mark": "no" }, "Aparatos pequeños, normalmente sí; portátiles guardados", "La tripulación"]
+          ]
+        },
+        { "t": "h2", "text": "Estados Unidos: la FCC lo prohíbe, la FAA deja decidir a la aerolínea" },
+        {
+          "t": "p",
+          "html": "Si vuelas a Estados Unidos, entran en juego dos organismos con preocupaciones distintas. La regla de la FCC, 47 CFR 22.925, es tajante: los teléfonos móviles a bordo de cualquier aeronave no pueden usarse mientras está en el aire. Protege sobre todo las redes de tierra: la circular de la FAA sobre aparatos portátiles lo dice claramente, la restricción existe para evitar interferencias entre las estaciones base terrestres y los móviles en vuelo."
+        },
+        {
+          "t": "p",
+          "html": "La norma de la propia FAA, 14 CFR 91.21, funciona al revés: en una aerolínea no se puede usar ningún aparato hasta que el operador haya comprobado que no interfiere con la navegación ni las comunicaciones del avión. Desde 2013 la FAA da a las aerolíneas un método para permitirlos en más fases del vuelo, con una condición: modo avión desde el despegue hasta el aterrizaje. Y si el avión lleva red móvil a bordo, al entrar en el espacio aéreo de EE. UU. hay que pedir a los pasajeros que vuelvan al modo avión."
+        },
+        { "t": "h2", "text": "Wi-Fi a bordo" },
+        {
+          "t": "p",
+          "html": "El Wi-Fi del avión es una red que la aerolínea instaló y probó frente a la aviónica. Así lo dice la guía de la FAA para aerolíneas, que deja a cada compañía decidir cuándo pueden conectarse los pasajeros. La rutina es sencilla: modo avión activado y, cuando la tripulación o la pantalla del asiento indiquen que hay red, vuelves a encender el Wi-Fi."
+        },
+        {
+          "t": "p",
+          "html": "Las llamadas por aplicaciones son otra cuestión: según EASA, también las decide la aerolínea, así que escucha los avisos antes de marcar. Si piensas trabajar o ver series todo el vuelo, carga todo en la puerta de embarque y revisa las <a href=\"/es/power-bank-en-el-avion/\">normas de las power banks</a> si llevas batería."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/night-wifi.webp",
+          "alt": "Un pasajero trabaja con un portátil en la cabina en penumbra de un vuelo nocturno mientras los demás duermen",
+          "caption": "El Wi-Fi de a bordo se prueba frente a los sistemas del avión antes de abrirlo a los pasajeros. Primero modo avión, luego vuelve a activar el Wi-Fi."
+        },
+        { "t": "h2", "text": "Auriculares Bluetooth" },
+        {
+          "t": "p",
+          "html": "Para un regulador, el Bluetooth es un transmisor, igual que el Wi-Fi. Eso no significa que esté prohibido: significa que la aerolínea tiene que haberlo evaluado. Como el modo avión del iPhone no lo apaga, los auriculares suelen seguir sonando sin más."
+        },
+        {
+          "t": "p",
+          "html": "Mi consejo: trata el Bluetooth como el Wi-Fi. Da por hecho que se puede hasta que la tarjeta de seguridad, un aviso o la tripulación digan lo contrario, y si lo dicen, apágalo a mano en el Centro de control, porque el modo avión no lo hará por ti."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/earbuds.webp",
+          "alt": "Un pasajero guarda unos auriculares inalámbricos en su estuche sobre la mesa plegable en un vuelo nocturno",
+          "caption": "En el iPhone, el modo avión deja el Bluetooth encendido. Si tu aerolínea no lo permite, apágalo tú."
+        },
+        { "t": "h2", "text": "Cuando la tripulación dice «apáguenlo», va en serio" },
+        {
+          "t": "p",
+          "html": "EASA se guarda una salida. Sus preguntas frecuentes ponen el ejemplo de un aterrizaje con visibilidad reducida: la tripulación puede pedir que se apaguen los aparatos para asegurarse por completo de que nada interfiere con los equipos de navegación. También dicen que la tripulación puede restringir su uso en cualquier momento según la política de la aerolínea, y que los pasajeros deben seguir sus instrucciones."
+        },
+        {
+          "t": "p",
+          "html": "Los portátiles y otros objetos voluminosos son otra norma. Se guardan durante el rodaje, el despegue y el aterrizaje no por las ondas, sino porque en un frenazo se convierten en proyectiles y estorban la evacuación."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/fog-landing.webp",
+          "alt": "Ventanilla con gotas de lluvia durante una aproximación con niebla, con las luces de la pista apenas visibles",
+          "caption": "Aterrizar con niebla es el caso típico en que la tripulación puede pedir apagar los aparatos del todo, no solo ponerlos en modo avión."
+        },
+        { "t": "h2", "text": "¿Y el 5G y los radioaltímetros?" },
+        {
+          "t": "p",
+          "html": "Los titulares alarmantes sobre el 5G y los aviones hablaban de otra cosa: de nuevas antenas 5G en banda C cerca de aeropuertos de EE. UU., que emiten cerca de las frecuencias de los radioaltímetros. La FAA respondió con directivas de aeronavegabilidad y, el 31 de julio de 2026, con una norma definitiva: los aviones de las aerolíneas deberán llevar radioaltímetros resistentes a interferencias antes del 30 de diciembre de 2030."
+        },
+        {
+          "t": "p",
+          "html": "En Europa, EASA explicó en enero de 2024 que no le constaba ningún caso confirmado de interferencia del 5G en radioaltímetros, y que los viejos límites al móvil en vuelo no eran por seguridad aérea, sino para proteger las redes de tierra de móviles que saltan de antena en antena a gran velocidad. Aun así, los aviones con 5G a bordo deben bloquear la banda de 3,4–3,8 GHz. Nada de esto cambia lo que haces en el asiento 23C: sigue la norma de tu aerolínea."
+        },
+        { "t": "h2", "text": "El modo avión y quien te espera en llegadas" },
+        {
+          "t": "p",
+          "html": "El verdadero coste del modo avión no lo pagas tú. Lo paga quien te va a recoger, que no puede localizarte durante horas y acaba recargando la web del aeropuerto. Ahí ayuda <strong>Bordy</strong>. Añade tu vuelo por su número y Bordy mantiene el estado al día con datos de FlightAware: la tarjeta muestra la hora prevista de llegada y la cuenta atrás hasta el aterrizaje, y le llega un aviso si el vuelo se retrasa, con la hora antigua y la nueva, o se cancela. Funciona con vuelos en los que esa persona no viaja."
+        },
+        {
+          "t": "p",
+          "html": "A ti te sirve sobre todo antes de que cierren las puertas, mientras el móvil aún tiene conexión: los retrasos y las cancelaciones llegan gratis como notificación, y con Pro también los cambios de puerta. Con Pro ves además dónde está ahora el avión que hará tu vuelo, y si ha salido siquiera de su aeropuerto anterior. En el aire, Bordy necesita conexión como cualquier app; con el Wi-Fi de a bordo puedes abrir tu vuelo y ver cuánto falta para aterrizar."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/arrivals.webp",
+          "alt": "Una mujer mira el móvil en la sala de llegadas de un aeropuerto mientras salen pasajeros con maletas",
+          "caption": "Quien te recoge puede seguir tu vuelo por su número y recibir un aviso si se retrasa, aunque tu móvil siga en modo avión."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Es obligatorio poner el móvil en modo avión?",
+          "a": "En el espacio aéreo de EE. UU., usar la red móvil en vuelo infringe la regla 47 CFR 22.925 de la FCC. En la Unión Europea lo decide la aerolínea según las normas de EASA, y los pasajeros deben seguir las instrucciones de la tripulación. En cualquier vuelo, lo que diga la tripulación es la norma a bordo."
+        },
+        {
+          "q": "¿Se puede usar Wi-Fi y Bluetooth en modo avión?",
+          "a": "Sí, si la aerolínea lo permite. Apple indica que en modo avión puedes seguir usando Wi-Fi y Bluetooth donde la aerolínea lo autorice, y en el iPhone el modo avión no apaga el Bluetooth."
+        },
+        {
+          "q": "¿Puede un móvil interferir de verdad con el avión?",
+          "a": "Los reguladores no lo descartan: por eso la aerolínea debe demostrar que sus aviones toleran los aparatos antes de permitirlos, y la tripulación puede pedir apagarlos en un aterrizaje con poca visibilidad. EASA señala que los antiguos límites al móvil en vuelo eran sobre todo para proteger las redes de tierra."
+        },
+        {
+          "q": "¿Se puede llamar por teléfono en un avión en Europa?",
+          "a": "Solo en aviones con sistema móvil a bordo, por encima de 3.000 metros y si la aerolínea lo permite. Muchas bloquean la voz: las condiciones de transporte de Lufthansa dicen que la telefonía de voz debe impedirse en cualquier caso."
+        }
+      ],
+      "cta": {
+        "title": "Tu móvil está en modo avión. Quien te espera, no",
+        "body": "Cualquiera puede seguir tu vuelo en Bordy por su número, ver la cuenta atrás hasta el aterrizaje y recibir un aviso si se retrasa o se cancela. Sin anuncios.",
+        "button": "Descargar Bordy gratis"
+      },
+      "sources": [
+        { "label": "Decisión de Ejecución (UE) 2022/2324 de la Comisión (EUR-Lex)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/2324/oj", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "Comisión Europea: 5G en los aviones y Wi-Fi en la carretera (en inglés)", "url": "https://digital-strategy.ec.europa.eu/en/news/5g-planes-wi-fi-road-commission-decision-opens-new-opportunities-innovation", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "EASA: preguntas frecuentes sobre dispositivos electrónicos portátiles (PDF, en inglés)", "url": "https://www.easa.europa.eu/sites/default/files/dfu/PEDs-FrequentlyAskedQuestions_V1.pdf", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "EASA: 5G update, 4 de enero de 2024 (PDF alojado por IATA, en inglés)", "url": "https://www.iata.org/contentassets/047eae4355824577a2060ac745110215/easa-5g_updated_4_jan_2024.pdf", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "FCC: regla 47 CFR 22.925 (eCFR, en inglés)", "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-H/section-22.925", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "FAA: regla 14 CFR 91.21 (eCFR, en inglés)", "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.21", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "FAA: circular AC 91.21-1D (PDF, en inglés)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "FAA: norma sobre radioaltímetros resistentes a interferencias (Federal Register, 31 de julio de 2026, en inglés)", "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15585/requirements-for-interference-tolerant-radio-altimeter-systems", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "Soporte de Apple: usar el modo avión en el iPhone", "url": "https://support.apple.com/es-es/108785", "read": "consultado el 28 de noviembre de 2026" },
+        { "label": "Lufthansa: condiciones generales de transporte, febrero de 2026 (PDF, en alemán)", "url": "https://www.lufthansa.com/content/dam/lh/documents/terms-conditions/2026_2602_ABB_dt.pdf", "read": "consultado el 28 de noviembre de 2026" }
+      ]
+    },
+    "de": {
+      "slug": "flugmodus",
+      "crumb": "Flugmodus",
+      "title": "Flugmodus im Flugzeug: Muss das wirklich sein? (Regeln 2026)",
+      "description": "Lufthansa erlaubt Handys nur nach Crew-Anweisung, die EU 5G an Bord ab 3.000 m, die USA verbieten Mobilfunk im Flug. Dazu: WLAN, Bluetooth, Crew.",
+      "eyebrow": "Reiseregeln",
+      "updatedLabel": "November 2026",
+      "h1": "Flugmodus:<br>Muss das wirklich sein?",
+      "lede": "Jeder Flug beginnt mit derselben Durchsage, und auf jedem Flug sucht irgendein Handy in zehn Kilometern Höhe weiter nach Netz. Geht es beim Flugmodus um Sicherheit, um die Mobilfunknetze am Boden oder um eine Gewohnheit aus den Neunzigern? Das hängt davon ab, wo und mit wem man fliegt. Hier steht, was EU-Kommission, EASA, die US-Behörden FAA und FCC und Lufthansa tatsächlich sagen, und was das für WLAN und Bluetooth-Kopfhörer bedeutet.",
+      "coverAlt": "Eine Passagierin am Fensterplatz blickt bei Sonnenuntergang auf ein Wolkenmeer, das Handy liegt auf dem Klapptisch",
+      "blocks": [
+        { "t": "h2", "text": "Kurz gesagt" },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>In der EU entscheidet die Airline – und das Flugzeug.</strong> Seit 2023 dürfen Maschinen mit Bordmobilfunk 5G anbieten, aber erst ab 3.000 Metern und nur, wenn die Airline das System eingebaut hat und erlaubt.",
+            "<strong>Lufthansa ist streng:</strong> Laut ihren Beförderungsbedingungen vom Februar 2026 ist die Benutzung von Mobiltelefonen an Bord nur auf Flugzeugen mit funktionsfähiger Mobilfunktechnik und nach Anweisung der Crew möglich.",
+            "<strong>Im US-Luftraum gilt ein Bundesverbot.</strong> FCC-Regel 47 CFR 22.925 untersagt Mobilfunk im Flug, egal mit welcher Airline. Das gilt auch auf dem letzten Stück von Frankfurt nach New York.",
+            "<strong>WLAN und Bluetooth gehen, wenn die Airline sie erlaubt.</strong> Beim iPhone lässt der Flugmodus Bluetooth ohnehin an.",
+            "<strong>Die 5G-Debatte um Radarhöhenmesser dreht sich um Sendemasten am Boden,</strong> nicht um das Handy in der Tasche."
+          ]
+        },
+        {
+          "t": "note",
+          "html": "Mit den Flugmodus-Regeln hat Bordy nichts zu tun; am nächsten dran ist, dass wer Sie abholt, Ihren Flug per Nummer verfolgen und Verspätungsmeldungen bekommen kann, während Sie offline sind."
+        },
+        { "t": "h2", "text": "Was der Flugmodus wirklich abschaltet" },
+        {
+          "t": "p",
+          "html": "Der Flugmodus schaltet die Sender des Handys ab: das Mobilfunkmodul, das im Flug unermüdlich nach dem nächsten Mast sucht, und meist auch WLAN. Heruntergeladene Filme, Musik, Spiele und die Kamera funktionieren weiter. Behörden nennen ein Handy mit eingeschaltetem Funk ein „sendendes tragbares elektronisches Gerät“. Die EASA formuliert trocken: Im Flugmodus bleiben nur noch „nicht beabsichtigte Aussendungen“ übrig, wie bei einem Taschenrechner."
+        },
+        {
+          "t": "p",
+          "html": "Beim iPhone schaltet der Flugmodus laut Apple-Support alle Funkverbindungen außer Bluetooth aus, und WLAN und Bluetooth lassen sich im Flugmodus weiter nutzen, wenn die Airline es erlaubt. Ein Detail: Wer Bluetooth im Flugmodus ausschaltet, findet es beim nächsten Einschalten des Flugmodus ebenfalls ausgeschaltet vor."
+        },
+        { "t": "h2", "text": "EU: 5G an Bord ist erlaubt, aber nur mit Bordsystem" },
+        {
+          "t": "p",
+          "html": "Die EU-Kommission ist weiter gegangen als alle anderen. Der Durchführungsbeschluss (EU) 2022/2324 vom 23. November 2022 hat 5G zu den Techniken für Mobilfunk an Bord hinzugefügt, die Mitgliedstaaten mussten die Frequenzen bis zum 30. Juni 2023 freigeben. Die Kommission versprach, Passagiere könnten ihr Handy nutzen „wie in einem 5G-Netz am Boden“."
+        },
+        {
+          "t": "p",
+          "html": "Der Haken steckt im Detail. Das Handy verbindet sich nicht mit Masten am Boden, sondern mit einer kleinen Basisstation in der Kabine, einer Pikozelle, die den Verkehr meist über Satellit weiterleitet. Dieses System darf erst ab 3.000 Metern über Grund senden, also nie bei Start und Landung (die <a href=\"/de/reiseflughoehe/\">Reiseflughöhe</a> liegt weit darüber). Und es gibt es nur dort, wo die Airline es eingebaut hat. Ohne Pikozelle kein Netz, und der Flugmodus bleibt Pflicht."
+        },
+        {
+          "t": "p",
+          "html": "Die EASA überlässt die Entscheidung der Airline. Laut ihren FAQ darf eine Fluggesellschaft Geräte erlauben, sobald sie nachgewiesen hat, dass ihre Flugzeuge die Störungen sicher verkraften, sie darf strenger sein als die EASA und entscheidet selbst über Telefonate. Das gilt für Airlines aus der EU; ausländische Gesellschaften folgen ihrer eigenen Behörde."
+        },
+        {
+          "t": "p",
+          "html": "Lufthansa zeigt, wie streng das sein kann. In Artikel 11.2 der Beförderungsbedingungen vom Februar 2026 heißt es: Die Benutzung von Mobiltelefonen ist an Bord nicht gestattet, ausgenommen auf Flugzeugen mit funktionsfähiger Mobilfunktechnik, und dort nach Anweisung der Crew. Sprachtelefonie soll in jedem Fall unterbunden werden. Wer bei Lufthansa also hofft, über den Wolken zu telefonieren: eher nicht."
+        },
+        {
+          "t": "table",
+          "caption": "Handy an Bord: Wer entscheidet was, Stand November 2026",
+          "head": ["Situation", "Mobilfunk im Flug", "WLAN und Bluetooth", "Wer entscheidet"],
+          "rows": [
+            ["EU-Airline, Flugzeug mit Bordmobilfunk", { "v": "Ab 3.000 m möglich", "mark": "yes" }, "Wenn die Airline es erlaubt", "Die Airline nach EASA-Regeln"],
+            ["EU-Airline, Flugzeug ohne", { "v": "Kein Netz", "mark": "no" }, "Wenn die Airline es erlaubt", "Die Airline nach EASA-Regeln"],
+            ["US-Luftraum", { "v": "Von der FCC verboten", "mark": "no" }, "Wenn die Airline es erlaubt", "FCC, dann die Airline"],
+            ["Rollen, Start und Landung, überall", { "v": "Nein", "mark": "no" }, "Kleine Geräte meist ja; Laptops verstauen", "Die Crew"]
+          ]
+        },
+        { "t": "h2", "text": "USA: Die FCC verbietet, die FAA lässt die Airline entscheiden" },
+        {
+          "t": "p",
+          "html": "Wer in die USA fliegt, hat es mit zwei Behörden zu tun, die sich um verschiedene Dinge sorgen. Die Regel der Telekom-Behörde FCC, 47 CFR 22.925, ist eindeutig: Mobiltelefone an Bord eines Luftfahrzeugs dürfen nicht betrieben werden, solange es in der Luft ist. Sie schützt vor allem die Netze am Boden. Das Rundschreiben der Luftfahrtbehörde FAA zu tragbaren Geräten sagt es offen: Es geht um Störungen zwischen Basisstationen am Boden und Handys in der Luft."
+        },
+        {
+          "t": "p",
+          "html": "Die FAA-Regel 14 CFR 91.21 funktioniert umgekehrt: Auf Linienflügen darf kein Gerät benutzt werden, bis die Airline festgestellt hat, dass es Navigation und Funk nicht stört. Seit 2013 gibt die FAA den Airlines einen Weg, Geräte in mehr Flugphasen zu erlauben, unter einer Bedingung: Flugmodus von Start bis Landung. Hat das Flugzeug Bordmobilfunk, sollen Passagiere beim Einflug in den US-Luftraum wieder in den Flugmodus wechseln."
+        },
+        { "t": "h2", "text": "WLAN an Bord" },
+        {
+          "t": "p",
+          "html": "Bord-WLAN ist ein Netz, das die Airline ins Flugzeug eingebaut und gegen die Avionik getestet hat. So steht es in den FAA-Hinweisen für Airlines, und dort steht auch: Wann Passagiere sich verbinden dürfen, legt die Airline fest. Die Routine ist also simpel: Flugmodus an, WLAN wieder einschalten, sobald Crew oder Bildschirm das Netz freigeben."
+        },
+        {
+          "t": "p",
+          "html": "Anrufe über Messenger sind eine eigene Frage: Auch darüber entscheidet laut EASA die Airline, also erst die Durchsage abwarten. Wer den ganzen Flug arbeiten oder streamen will, lädt alles am Gate auf und schaut vorher in die <a href=\"/de/powerbank-im-flugzeug/\">Regeln für Powerbanks</a>."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/night-wifi.webp",
+          "alt": "Ein Passagier arbeitet in der abgedunkelten Kabine eines Nachtflugs am Laptop, die anderen schlafen",
+          "caption": "Bord-WLAN wird gegen die Flugzeugsysteme getestet, bevor Passagiere es nutzen dürfen. Erst Flugmodus, dann WLAN wieder an."
+        },
+        { "t": "h2", "text": "Bluetooth-Kopfhörer" },
+        {
+          "t": "p",
+          "html": "Für Behörden ist Bluetooth ein Sender wie WLAN. Verboten ist es deshalb nicht, aber die Airline muss es bewertet haben. Da der Flugmodus beim iPhone Bluetooth nicht abschaltet, laufen die Kopfhörer meist einfach weiter."
+        },
+        {
+          "t": "p",
+          "html": "Mein Rat: Bluetooth wie WLAN behandeln. Davon ausgehen, dass es erlaubt ist, bis Sicherheitskarte, Durchsage oder Crew etwas anderes sagen. Und wenn doch, im Kontrollzentrum von Hand ausschalten, denn der Flugmodus erledigt das nicht."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/earbuds.webp",
+          "alt": "Ein Passagier legt kabellose Ohrhörer auf dem Klapptisch in ihr Etui, Nachtflug",
+          "caption": "Beim iPhone bleibt Bluetooth im Flugmodus an. Erlaubt die Airline es nicht, muss man es selbst ausschalten."
+        },
+        { "t": "h2", "text": "Wenn die Crew „ausschalten“ sagt, ist es ernst" },
+        {
+          "t": "p",
+          "html": "Die EASA hält sich eine Hintertür offen. Ihre FAQ nennen als Beispiel eine Landung bei schlechter Sicht: Dann kann die Crew verlangen, Geräte ganz auszuschalten, um jede Störung der Navigationsausrüstung auszuschließen. Außerdem darf die Crew die Nutzung jederzeit nach den Regeln der Airline einschränken, und Passagiere müssen ihren Anweisungen folgen."
+        },
+        {
+          "t": "p",
+          "html": "Laptops und andere sperrige Dinge sind eine eigene Regel. Sie werden beim Rollen, Starten und Landen verstaut, nicht wegen der Funkwellen, sondern weil sie bei einer Vollbremsung zu Geschossen werden und den Weg zum Ausgang versperren."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/fog-landing.webp",
+          "alt": "Regennasses Kabinenfenster beim Anflug im Nebel, unten kaum sichtbar die Lichter der Landebahn",
+          "caption": "Eine Landung im Nebel ist der klassische Fall, in dem die Crew verlangen kann, Geräte ganz auszuschalten statt nur in den Flugmodus."
+        },
+        { "t": "h2", "text": "Und 5G und die Radarhöhenmesser?" },
+        {
+          "t": "p",
+          "html": "Die beunruhigenden 5G-Schlagzeilen betrafen etwas anderes: neue 5G-Sendemasten im C-Band nahe US-Flughäfen, die nah an den Frequenzen von Radarhöhenmessern funken. Die FAA reagierte mit Lufttüchtigkeitsanweisungen und am 31. Juli 2026 mit einer endgültigen Regel: Verkehrsflugzeuge müssen bis zum 30. Dezember 2030 störfeste Radarhöhenmesser haben."
+        },
+        {
+          "t": "p",
+          "html": "In Europa teilte die EASA im Januar 2024 mit, dass ihr kein bestätigter Fall von 5G-Störungen an Radarhöhenmessern gemeldet worden sei, und dass die alten Grenzen für Handys in der Luft nicht der Flugsicherheit dienten, sondern den Netzen am Boden, die mit schnell von Mast zu Mast springenden Handys zu kämpfen hatten. Flugzeuge mit 5G an Bord müssen trotzdem das Band 3,4–3,8 GHz blockieren. Für Platz 23C ändert das nichts: Es gilt die Regel der Airline."
+        },
+        { "t": "h2", "text": "Flugmodus und die Person, die am Ankunftsgate wartet" },
+        {
+          "t": "p",
+          "html": "Den eigentlichen Preis des Flugmodus zahlt nicht man selbst, sondern wer einen abholt: stundenlang nicht erreichbar, also lädt man die Flughafenseite neu. Hier hilft <strong>Bordy</strong>. Die abholende Person fügt den Flug per Flugnummer hinzu, und Bordy hält den Status mit Daten von FlightAware aktuell: Die Karte zeigt die erwartete Ankunftszeit und einen Countdown bis zur Landung, und bei einer Verspätung mit alter und neuer Zeit oder einer Annullierung kommt eine Push-Nachricht. Das klappt auch für Flüge, auf denen man nicht selbst sitzt."
+        },
+        {
+          "t": "p",
+          "html": "Für einen selbst zählt vor allem die Zeit vor dem Schließen der Türen, solange das Handy noch online ist: Verspätungen und Annullierungen kommen kostenlos als Push, mit Pro auch Gate-Wechsel. Mit Pro sieht man außerdem, wo das Flugzeug für den eigenen Flug gerade ist, also ob es den vorherigen Flughafen überhaupt schon verlassen hat. In der Luft braucht Bordy wie jede App eine Verbindung; im Bord-WLAN kann man den eigenen Flug öffnen und sehen, wie lange es noch bis zur Landung dauert."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/arrivals.webp",
+          "alt": "Eine Frau schaut in der Ankunftshalle eines Flughafens auf ihr Handy, Reisende mit Koffern kommen heraus",
+          "caption": "Wer abholt, kann den Flug per Nummer verfolgen und bekommt bei einer Verspätung eine Push-Nachricht, während das eigene Handy noch im Flugmodus ist."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist der Flugmodus im Flugzeug Pflicht?",
+          "a": "Im US-Luftraum verstößt Mobilfunk im Flug gegen FCC-Regel 47 CFR 22.925. In der EU legt die Airline die Regel nach EASA-Vorgaben fest, und Passagiere müssen den Anweisungen der Crew folgen. Lufthansa erlaubt Mobiltelefone laut Beförderungsbedingungen nur auf Flugzeugen mit Bordmobilfunk und nach Anweisung der Crew."
+        },
+        {
+          "q": "Darf man im Flugmodus WLAN und Bluetooth nutzen?",
+          "a": "Ja, wenn die Airline es erlaubt. Apple schreibt, dass WLAN und Bluetooth im Flugmodus nutzbar bleiben, wo die Airline es gestattet, und beim iPhone schaltet der Flugmodus Bluetooth gar nicht ab."
+        },
+        {
+          "q": "Kann ein Handy das Flugzeug wirklich stören?",
+          "a": "Die Behörden schließen es nicht aus. Deshalb muss die Airline nachweisen, dass ihre Flugzeuge die Geräte vertragen, und die Crew kann bei einer Landung mit schlechter Sicht das Ausschalten verlangen. Laut EASA dienten die alten Handy-Grenzen in der Luft aber vor allem dem Schutz der Netze am Boden."
+        },
+        {
+          "q": "Kann man im Flugzeug telefonieren?",
+          "a": "In der EU nur auf Flugzeugen mit Bordmobilfunk, ab 3.000 Metern und wenn die Airline es erlaubt. Viele sperren Sprachanrufe: Bei Lufthansa soll Sprachtelefonie laut Beförderungsbedingungen in jedem Fall unterbunden werden."
+        }
+      ],
+      "cta": {
+        "title": "Ihr Handy ist im Flugmodus. Wer Sie abholt, nicht",
+        "body": "Jeder kann Ihren Flug in Bordy per Flugnummer verfolgen, sieht den Countdown bis zur Landung und bekommt eine Push-Nachricht bei Verspätung oder Annullierung. Ohne Werbung.",
+        "button": "Bordy kostenlos laden"
+      },
+      "sources": [
+        { "label": "Lufthansa: Allgemeine Beförderungsbedingungen (ABB Flugpassage), Februar 2026 (PDF)", "url": "https://www.lufthansa.com/content/dam/lh/documents/terms-conditions/2026_2602_ABB_dt.pdf", "read": "geprüft am 28. November 2026" },
+        { "label": "Durchführungsbeschluss (EU) 2022/2324 der Kommission (EUR-Lex)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/2324/oj", "read": "geprüft am 28. November 2026" },
+        { "label": "EU-Kommission: 5G in Flugzeugen und WLAN auf der Straße (englisch)", "url": "https://digital-strategy.ec.europa.eu/en/news/5g-planes-wi-fi-road-commission-decision-opens-new-opportunities-innovation", "read": "geprüft am 28. November 2026" },
+        { "label": "EASA: FAQ zu tragbaren elektronischen Geräten (PDF, englisch)", "url": "https://www.easa.europa.eu/sites/default/files/dfu/PEDs-FrequentlyAskedQuestions_V1.pdf", "read": "geprüft am 28. November 2026" },
+        { "label": "EASA: 5G update, 4. Januar 2024 (PDF bei IATA, englisch)", "url": "https://www.iata.org/contentassets/047eae4355824577a2060ac745110215/easa-5g_updated_4_jan_2024.pdf", "read": "geprüft am 28. November 2026" },
+        { "label": "FCC-Regel 47 CFR 22.925 (eCFR, englisch)", "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-H/section-22.925", "read": "geprüft am 28. November 2026" },
+        { "label": "FAA-Regel 14 CFR 91.21 (eCFR, englisch)", "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.21", "read": "geprüft am 28. November 2026" },
+        { "label": "FAA: Advisory Circular 91.21-1D (PDF, englisch)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf", "read": "geprüft am 28. November 2026" },
+        { "label": "FAA: Regel zu störfesten Radarhöhenmessern (Federal Register, 31. Juli 2026, englisch)", "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15585/requirements-for-interference-tolerant-radio-altimeter-systems", "read": "geprüft am 28. November 2026" },
+        { "label": "Apple Support: Flugmodus auf dem iPhone verwenden", "url": "https://support.apple.com/de-de/108785", "read": "geprüft am 28. November 2026" }
+      ]
+    },
+    "fr": {
+      "slug": "mode-avion",
+      "crumb": "Mode avion",
+      "title": "Mode avion : faut-il vraiment l'activer en vol ? (règles 2026)",
+      "description": "La 5G à bord est permise dans l'UE au-dessus de 3 000 m, interdite dans l'espace aérien américain. L'avis de la DGAC, ce que coupe le mode avion, Wi-Fi et Bluetooth.",
+      "eyebrow": "Règles de voyage",
+      "updatedLabel": "novembre 2026",
+      "h1": "Mode avion :<br>faut-il vraiment l'activer ?",
+      "lede": "Chaque vol commence par la même annonce, et sur chaque vol un téléphone continue de chercher du réseau à dix mille mètres. Le mode avion, c'est une question de sécurité, de réseaux mobiles au sol, ou une habitude des années 1990 ? Tout dépend d'où vous volez et avec qui. Voici ce que disent vraiment la Commission européenne, l'AESA, la DGAC, la FAA et la FCC américaines, et ce que cela change pour le Wi-Fi et les écouteurs Bluetooth.",
+      "coverAlt": "Une passagère côté hublot regarde une mer de nuages au coucher du soleil, son téléphone posé sur la tablette",
+      "blocks": [
+        { "t": "h2", "text": "En bref" },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Dans l'UE, tout dépend de l'avion.</strong> Depuis 2023, un appareil équipé d'un système mobile embarqué peut proposer la 5G, mais seulement au-dessus de 3 000 mètres, et seulement si la compagnie l'a installé et l'autorise.",
+            "<strong>C'est la compagnie qui décide,</strong> dans le cadre fixé par l'AESA, et l'équipage a toujours le dernier mot, par exemple pour un atterrissage par faible visibilité.",
+            "<strong>Dans l'espace aérien américain, c'est une règle fédérale.</strong> La règle 47 CFR 22.925 de la FCC interdit le téléphone mobile en vol, quelle que soit la compagnie. Sur un Paris–New York, dès l'entrée dans cet espace aérien.",
+            "<strong>Wi-Fi et Bluetooth sont permis si la compagnie les autorise.</strong> Sur iPhone, le mode avion laisse de toute façon le Bluetooth allumé.",
+            "<strong>L'affaire de la 5G et des radioaltimètres concerne les antennes au sol,</strong> pas le téléphone dans votre poche."
+          ]
+        },
+        {
+          "t": "note",
+          "html": "Bordy ne touche pas aux règles du mode avion ; ce qu'il fait de plus proche, c'est permettre à la personne qui vous attend de suivre votre vol par son numéro et de recevoir les alertes de retard pendant que vous êtes hors ligne."
+        },
+        { "t": "h2", "text": "Ce que le mode avion coupe vraiment" },
+        {
+          "t": "p",
+          "html": "Le mode avion coupe les émetteurs du téléphone : la radio cellulaire, qui en vol cherche sans relâche une antenne, et en général le Wi-Fi. Les films téléchargés, la musique, les jeux et l'appareil photo continuent de fonctionner. Les autorités appellent un téléphone dont la radio est active un « appareil électronique portable émetteur ». L'AESA le dit sobrement : une fois le mode vol activé, il ne reste au téléphone que des « émissions non intentionnelles », comme une calculatrice."
+        },
+        {
+          "t": "p",
+          "html": "Sur iPhone, d'après l'assistance Apple, le mode avion désactive toutes les radios sauf le Bluetooth, et l'on peut continuer à utiliser le Wi-Fi et le Bluetooth en mode avion si la compagnie le permet. Petite subtilité : si vous coupez le Bluetooth alors que le mode avion est actif, l'iPhone le laissera coupé la prochaine fois que vous activerez le mode avion."
+        },
+        { "t": "h2", "text": "Europe : la 5G à bord est légale, mais pas partout" },
+        {
+          "t": "p",
+          "html": "La Commission européenne est allée plus loin que tout le monde. La décision d'exécution (UE) 2022/2324 du 23 novembre 2022 a ajouté la 5G aux technologies des communications mobiles à bord, et les États membres, France comprise, devaient ouvrir les fréquences au plus tard le 30 juin 2023. Bruxelles promettait aux passagers un téléphone utilisable « comme sur un réseau 5G terrestre »."
+        },
+        {
+          "t": "p",
+          "html": "Le diable est dans les détails. Votre téléphone ne se connecte pas aux antennes au sol, mais à une petite station de base dans la cabine, une picocellule, qui achemine le trafic, en général par satellite. Ce système ne peut émettre qu'à partir de 3 000 mètres au-dessus du sol, donc jamais au décollage ni à l'atterrissage (l'<a href=\"/fr/altitude-de-croisiere/\">altitude de croisière</a> est bien plus haute). Et il n'existe que là où la compagnie l'a installé. Pas de picocellule, pas de réseau : le mode avion reste la règle."
+        },
+        {
+          "t": "p",
+          "html": "L'AESA laisse la décision à la compagnie. Selon sa foire aux questions, une compagnie peut autoriser les appareils une fois qu'elle a démontré que ses avions supportent leurs interférences, peut être plus stricte que l'AESA et décide si l'on peut téléphoner. Ces règles visent les compagnies européennes ; une compagnie étrangère suit celles de sa propre autorité. Lufthansa, par exemple, écrit dans ses conditions de transport de février 2026 que la téléphonie vocale doit être empêchée dans tous les cas."
+        },
+        {
+          "t": "table",
+          "caption": "Le téléphone à bord : qui décide quoi, novembre 2026",
+          "head": ["Situation", "Réseau mobile en vol", "Wi-Fi et Bluetooth", "Qui décide"],
+          "rows": [
+            ["Compagnie européenne, avion avec système mobile embarqué", { "v": "Oui, au-dessus de 3 000 m", "mark": "yes" }, "Si la compagnie l'autorise", "La compagnie, selon les règles de l'AESA"],
+            ["Compagnie européenne, avion sans système", { "v": "Pas de réseau", "mark": "no" }, "Si la compagnie l'autorise", "La compagnie, selon les règles de l'AESA"],
+            ["Espace aérien américain", { "v": "Interdit par la FCC", "mark": "no" }, "Si la compagnie l'autorise", "La FCC, puis la compagnie"],
+            ["Roulage, décollage et atterrissage, partout", { "v": "Non", "mark": "no" }, "Petits appareils en général oui ; ordinateurs rangés", "L'équipage"]
+          ]
+        },
+        { "t": "h2", "text": "Ce qu'a dit la DGAC sur la 5G" },
+        {
+          "t": "p",
+          "html": "En France, la DGAC a publié dès le 8 février 2021 une « Info sécurité » sur le risque d'interférence de la 5G avec les radioaltimètres, qui mesurent la hauteur de l'avion et travaillent entre 4,2 et 4,4 GHz, tout près des bandes 5G (3,4 à 3,8 GHz en Europe). Par précaution, elle recommandait aux exploitants que les téléphones et tablettes 5G en cabine ou dans le poste soient réglés pour ne pas émettre sur les réseaux cellulaires, « mode avion par exemple », ou éteints."
+        },
+        {
+          "t": "p",
+          "html": "Trois ans plus tard, l'AESA a fait le point : en janvier 2024, aucun cas confirmé d'interférence de la 5G sur des radioaltimètres ne lui avait été signalé. Elle précisait que les anciennes limites au téléphone en vol ne relevaient pas de la sécurité aérienne, mais de la protection des réseaux au sol, qui supportent mal des téléphones sautant d'antenne en antenne à grande vitesse. Les avions qui proposent la 5G à bord doivent néanmoins bloquer la bande 3,4–3,8 GHz."
+        },
+        { "t": "h2", "text": "États-Unis : la FCC interdit, la FAA laisse la compagnie décider" },
+        {
+          "t": "p",
+          "html": "Pour un vol vers les États-Unis, deux agences entrent en jeu. La règle de la FCC, 47 CFR 22.925, est nette : les téléphones mobiles à bord d'un aéronef ne doivent pas être utilisés tant qu'il est en l'air. Elle protège d'abord les réseaux au sol, ce que la circulaire de la FAA sur les appareils portables dit en toutes lettres."
+        },
+        {
+          "t": "p",
+          "html": "La règle de la FAA, 14 CFR 91.21, fonctionne à l'inverse : sur une compagnie aérienne, aucun appareil ne peut être utilisé tant que l'exploitant n'a pas vérifié qu'il ne perturbe ni la navigation ni les communications. Depuis 2013, la FAA donne aux compagnies une méthode pour autoriser les appareils pendant davantage de phases du vol, à condition de rester en mode avion du décollage à l'atterrissage. Et si l'avion dispose d'un réseau mobile embarqué, les passagers doivent repasser en mode avion à l'entrée dans l'espace aérien américain. Côté radioaltimètres, la FAA a publié le 31 juillet 2026 une règle imposant aux avions de ligne des radioaltimètres résistants aux interférences d'ici au 30 décembre 2030."
+        },
+        { "t": "h2", "text": "Le Wi-Fi à bord" },
+        {
+          "t": "p",
+          "html": "Le Wi-Fi de bord est un réseau que la compagnie a installé dans l'avion et testé face à l'avionique. C'est ce qu'indiquent les recommandations de la FAA, qui laissent la compagnie fixer le moment où les passagers peuvent se connecter. La routine est simple : mode avion activé, puis Wi-Fi rallumé quand l'équipage ou l'écran annonce que le réseau est disponible."
+        },
+        {
+          "t": "p",
+          "html": "Les appels par messagerie, c'est une autre affaire : là aussi, selon l'AESA, c'est la compagnie qui décide, donc écoutez les annonces avant de composer. Si vous comptez travailler ou regarder des séries pendant tout le vol, rechargez tout à la porte d'embarquement et vérifiez les <a href=\"/fr/batterie-externe-avion/\">règles des batteries externes</a>."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/night-wifi.webp",
+          "alt": "Un passager travaille sur son ordinateur dans la cabine plongée dans la pénombre d'un vol de nuit",
+          "caption": "Le Wi-Fi de bord est testé face aux systèmes de l'avion avant d'être ouvert aux passagers. D'abord le mode avion, ensuite on rallume le Wi-Fi."
+        },
+        { "t": "h2", "text": "Les écouteurs Bluetooth" },
+        {
+          "t": "p",
+          "html": "Pour un régulateur, le Bluetooth est un émetteur, comme le Wi-Fi. Cela ne veut pas dire qu'il est interdit, mais que la compagnie doit l'avoir évalué. Comme le mode avion de l'iPhone ne le coupe pas, vos écouteurs continuent en général de jouer."
+        },
+        {
+          "t": "p",
+          "html": "Mon conseil : traitez le Bluetooth comme le Wi-Fi. Considérez qu'il est permis tant que la consigne de sécurité, une annonce ou l'équipage ne dit pas le contraire, et si c'est le cas, coupez-le à la main dans le Centre de contrôle, car le mode avion ne le fera pas pour vous."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/earbuds.webp",
+          "alt": "Un passager range des écouteurs sans fil dans leur boîtier sur la tablette pendant un vol de nuit",
+          "caption": "Sur iPhone, le mode avion laisse le Bluetooth allumé. Si votre compagnie ne l'autorise pas, coupez-le vous-même."
+        },
+        { "t": "h2", "text": "Quand l'équipage dit « éteignez », c'est sérieux" },
+        {
+          "t": "p",
+          "html": "L'AESA se garde une porte de sortie. Sa FAQ cite l'exemple d'un atterrissage par visibilité réduite : l'équipage peut demander d'éteindre complètement les appareils pour écarter toute interférence avec les équipements de navigation. Elle précise aussi que l'équipage peut restreindre leur usage à tout moment selon la politique de la compagnie, et que les passagers doivent suivre ses instructions."
+        },
+        {
+          "t": "p",
+          "html": "Les ordinateurs portables et autres objets encombrants relèvent d'une autre règle. On les range pendant le roulage, le décollage et l'atterrissage non pas à cause des ondes, mais parce qu'en cas de freinage brutal ils deviennent des projectiles et gênent l'évacuation."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/fog-landing.webp",
+          "alt": "Hublot couvert de pluie pendant une approche dans le brouillard, les feux de piste à peine visibles",
+          "caption": "Un atterrissage dans le brouillard est le cas typique où l'équipage peut demander d'éteindre les appareils, pas seulement de passer en mode avion."
+        },
+        { "t": "h2", "text": "Le mode avion, et la personne qui vous attend" },
+        {
+          "t": "p",
+          "html": "Le vrai prix du mode avion, ce n'est pas vous qui le payez. C'est la personne qui vient vous chercher : injoignable pendant des heures, elle rafraîchit le site de l'aéroport. C'est là que <strong>Bordy</strong> aide. Elle ajoute votre vol par son numéro, et Bordy tient le statut à jour avec les données de FlightAware : la carte affiche l'heure d'arrivée prévue et le compte à rebours jusqu'à l'atterrissage, et une notification arrive en cas de retard, avec l'ancienne et la nouvelle heure, ou d'annulation. Cela marche pour des vols où l'on ne voyage pas soi-même."
+        },
+        {
+          "t": "p",
+          "html": "Pour vous, l'utile se passe avant la fermeture des portes, tant que le téléphone est encore en ligne : retards et annulations arrivent gratuitement en notification, et avec Pro, les changements de porte aussi. Pro montre aussi où se trouve en ce moment l'avion qui assurera votre vol, et s'il a seulement quitté son aéroport précédent. En vol, Bordy a besoin d'une connexion comme toute app ; avec le Wi-Fi de bord, vous pouvez ouvrir votre vol et voir combien de temps il reste avant l'atterrissage."
+        },
+        {
+          "t": "img",
+          "src": "/assets/articles/airplane-mode/arrivals.webp",
+          "alt": "Une femme regarde son téléphone dans le hall des arrivées pendant que des voyageurs sortent avec leurs valises",
+          "caption": "La personne qui vous attend peut suivre votre vol par son numéro et recevoir une notification en cas de retard, alors que votre téléphone est encore en mode avion."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Le mode avion est-il obligatoire en vol ?",
+          "a": "Dans l'espace aérien américain, utiliser le réseau mobile en vol enfreint la règle 47 CFR 22.925 de la FCC. Dans l'UE, la compagnie fixe la règle dans le cadre de l'AESA, et les passagers doivent suivre les instructions de l'équipage. Sur tout vol, ce que dit l'équipage fait loi à bord."
+        },
+        {
+          "q": "Peut-on utiliser le Wi-Fi et le Bluetooth en mode avion ?",
+          "a": "Oui, si la compagnie l'autorise. Apple indique qu'on peut continuer à utiliser le Wi-Fi et le Bluetooth en mode avion là où la compagnie le permet, et sur iPhone le mode avion ne coupe pas le Bluetooth."
+        },
+        {
+          "q": "La 5G est-elle dangereuse pour les avions ?",
+          "a": "Le risque étudié concerne les antennes 5G au sol, proches des fréquences des radioaltimètres. La DGAC recommandait en 2021, par précaution, de mettre les appareils 5G en mode avion ou de les éteindre ; l'AESA indiquait en janvier 2024 n'avoir reçu aucun signalement d'interférence confirmée."
+        },
+        {
+          "q": "Peut-on téléphoner dans l'avion en Europe ?",
+          "a": "Seulement à bord d'avions équipés d'un système mobile embarqué, au-dessus de 3 000 mètres et si la compagnie l'autorise. Beaucoup bloquent la voix : les conditions de transport de Lufthansa prévoient que la téléphonie vocale soit empêchée dans tous les cas."
+        }
+      ],
+      "cta": {
+        "title": "Votre téléphone est en mode avion. Pas vos proches",
+        "body": "N'importe qui peut suivre votre vol dans Bordy par son numéro, voir le compte à rebours jusqu'à l'atterrissage et recevoir une notification en cas de retard ou d'annulation. Sans publicité.",
+        "button": "Télécharger Bordy gratuitement"
+      },
+      "sources": [
+        { "label": "DGAC : Info sécurité n° 2021/01, interférences de la 5G sur les radioaltimètres (PDF)", "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/info_securite_2021_01_IS_Brouillage_5G.pdf", "read": "vérifié le 28 novembre 2026" },
+        { "label": "Décision d'exécution (UE) 2022/2324 de la Commission (EUR-Lex)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2022/2324/oj", "read": "vérifié le 28 novembre 2026" },
+        { "label": "Commission européenne : la 5G dans les avions et le Wi-Fi sur la route (en anglais)", "url": "https://digital-strategy.ec.europa.eu/en/news/5g-planes-wi-fi-road-commission-decision-opens-new-opportunities-innovation", "read": "vérifié le 28 novembre 2026" },
+        { "label": "AESA : foire aux questions sur les appareils électroniques portables (PDF, en anglais)", "url": "https://www.easa.europa.eu/sites/default/files/dfu/PEDs-FrequentlyAskedQuestions_V1.pdf", "read": "vérifié le 28 novembre 2026" },
+        { "label": "AESA : 5G update, 4 janvier 2024 (PDF hébergé par l'IATA, en anglais)", "url": "https://www.iata.org/contentassets/047eae4355824577a2060ac745110215/easa-5g_updated_4_jan_2024.pdf", "read": "vérifié le 28 novembre 2026" },
+        { "label": "FCC : règle 47 CFR 22.925 (eCFR, en anglais)", "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-H/section-22.925", "read": "vérifié le 28 novembre 2026" },
+        { "label": "FAA : circulaire AC 91.21-1D (PDF, en anglais)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf", "read": "vérifié le 28 novembre 2026" },
+        { "label": "FAA : règle sur les radioaltimètres résistants aux interférences (Federal Register, 31 juillet 2026, en anglais)", "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15585/requirements-for-interference-tolerant-radio-altimeter-systems", "read": "vérifié le 28 novembre 2026" },
+        { "label": "Assistance Apple : utiliser le mode Avion sur iPhone", "url": "https://support.apple.com/fr-fr/108785", "read": "vérifié le 28 novembre 2026" },
+        { "label": "Lufthansa : conditions générales de transport, février 2026 (PDF, en allemand)", "url": "https://www.lufthansa.com/content/dam/lh/documents/terms-conditions/2026_2602_ABB_dt.pdf", "read": "vérifié le 28 novembre 2026" }
+      ]
+    }
+  }
+}
