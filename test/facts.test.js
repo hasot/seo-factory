@@ -56,6 +56,6 @@ test('forbidden claim → block', () => {
 });
 
 test('forbidden may be a RegExp', () => {
-  const ctx = { facts: { numbers: [], forbidden: [/\d[\d\s]*\s*(блогер|канал)\w*\s+в\s+базе/i] } };
+  const ctx = { facts: { numbers: [], forbidden: [/\d[\d\s]*\s*(блогер|канал)[а-яё]*\s+в\s+базе/i] } };
   assert.equal(run('facts-forbidden', art('У нас 120 000 каналов в базе.'), ctx).length, 1);
 });
