@@ -1,0 +1,9 @@
+{
+  "name": "content-factory",
+  "private": true,
+  "type": "commonjs",
+  "bin": { "factory": "bin/factory.js" },
+  "scripts": { "test": "node --test test/*.test.js apps/*/test/*.test.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "playwright-core": "^1.49.0" }
+}
