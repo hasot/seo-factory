@@ -5,6 +5,8 @@ const { NeedHuman } = require('../browser');
 const { coverage } = require('../checks/util');
 
 // Мусор из выгрузок: телефоны, почты, длинные числа — это не темы.
+// Не больше 60 фраз Вордстата за прогон — чтобы не ловить капчу.
+const WORDSTAT_MAX = 60;
 const JUNK = /@|\d{5,}|\+7|https?:/;
 
 async function collect(app, seeds, { wordstat = null, gsc = null, imported = [] } = {}) {
@@ -24,14 +26,20 @@ async function collect(app, seeds, { wordstat = null, gsc = null, imported = [] 
     console.error(`keywords: Search Console недоступна — ${e.message}`);
     return [];
   }) : [];
+  let calls = 0;
+  let emptyInRow = 0;
   for (const c of clusters) {
     c.wordstat = null;
-    if (wordstat) {
+    if (wordstat && calls < WORDSTAT_MAX) {
+      calls += 1;
       try {
         c.wordstat = (await wordstat(c.main)).total;
+        emptyInRow = 0;
       } catch (e) {
         if (e instanceof NeedHuman) throw e;
         console.error(`keywords: Wordstat «${c.main}» — ${e.message}`);
+        // Разлогин без редиректа выглядит как пустые таблицы подряд.
+        if ((emptyInRow += 1) >= 3) throw new NeedHuman('login', 'Вордстат три раза подряд пустой');
       }
     }
     const hit = gscRows

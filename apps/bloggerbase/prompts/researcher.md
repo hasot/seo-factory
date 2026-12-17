@@ -50,7 +50,7 @@ Write `{{WORK}}/ledger.json` — an array:
 [{ "claim": "что утверждаем", "value": 10, "unit": "percent", "url": "https://официальный-источник", "quote": "дословная цитата со страницы, где есть это число", "checked": "{{TODAY}}" }]
 ```
 
-`unit` is one of `year|day|month|hour|rub|percent|thousand|million|subscribers|views` or `null`; `value` is a number or `null` for a fact without a number. The factory downloads every `url` and checks that `quote` is on the page and contains `value` — a paraphrased quote fails.
+`unit` is one of `year|day|month|hour|rub|percent|subscribers|views|count` or `null`; `value` is the full number — «42 тыс. просмотров» → `42000`, unit `views`; «850 тыс.» without a noun → `850000`, unit `count`; `null` for a fact without a number. The quote must be at least 5 words long. The factory downloads every `url` and checks that `quote` is on the page and contains `value` — a paraphrased quote fails.
 
 ## Finish
 

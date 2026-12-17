@@ -48,10 +48,11 @@ const UNITS = [
 ];
 const MULT = [[/^(тыс|тысяч|тысячи|тысяча)$/, 1000], [/^(млн|миллион|миллиона|миллионов)$/, 1e6], [/^(млрд|миллиард|миллиарда|миллиардов)$/, 1e9]];
 
-const NUM_RE = /(\d{1,3}(?:[\s  ]\d{3})+|\d+)(?:[.,](\d+))?|(?<![а-яёa-z])(один|одна|одного|два|две|двух|три|тр[её]х|четыре|четыр[её]х|пять|пяти|шесть|шести|семь|семи|восемь|восьми|девять|девяти|десять|десяти|двадцать|тридцать|сорок|пятьдесят|сто)(?![а-яёa-z])/giu;
+const NUM_RE = /(\d{1,3}(?:[   ]\d{3})+|\d+)(?:[.,](\d+))?|(?<![а-яёa-z])(один|одна|одного|два|две|двух|три|тр[её]х|четыре|четыр[её]х|пять|пяти|шесть|шести|семь|семи|восемь|восьми|девять|девяти|десять|десяти|двадцать|тридцать|сорок|пятьдесят|сто)(?![а-яёa-z])/giu;
 
+// Слова сразу после числа — до следующей цифры: «Шаг 2: 5000 ₽» не даёт двойке рубли.
 function tokensAfter(text, from, n) {
-  return (text.slice(from, from + 60).match(/₽|%|[a-zа-яё]+/giu) || []).slice(0, n).map((t) => t.toLowerCase());
+  return (text.slice(from, from + 60).split(/\d/)[0].match(/₽|%|[a-zа-яё]+/giu) || []).slice(0, n).map((t) => t.toLowerCase());
 }
 
 function contextAround(text, start, end) {
@@ -63,12 +64,22 @@ function contextAround(text, start, end) {
 function extractNumbers(text) {
   const src = String(text);
   const out = [];
+  let skipUntil = -1;
   for (const m of src.matchAll(NUM_RE)) {
+    if (m.index < skipUntil) continue;
     let value;
-    if (m[3]) value = WORD_NUM[m[3].toLowerCase().replace('ё', 'е')] ?? WORD_NUM[m[3].toLowerCase()];
-    else value = Number(m[1].replace(/[\s  ]/g, '') + (m[2] ? `.${m[2]}` : ''));
+    let end = m.index + m[0].length;
+    if (m[3]) {
+      value = WORD_NUM[m[3].toLowerCase().replace('ё', 'е')] ?? WORD_NUM[m[3].toLowerCase()];
+      // «двадцать пять» — одно число.
+      const tail = value >= 20 && value < 100 ? src.slice(end).match(/^\s+(один|одна|два|две|три|четыре|пять|шесть|семь|восемь|девять)(?![а-яё])/i) : null;
+      if (tail) {
+        value += WORD_NUM[tail[1].toLowerCase()];
+        end += tail[0].length;
+        skipUntil = end;
+      }
+    } else value = Number(m[1].replace(/[   ]/g, '') + (m[2] ? `.${m[2]}` : ''));
     if (value === undefined || Number.isNaN(value)) continue;
-    const end = m.index + m[0].length;
     const after = tokensAfter(src, end, 3);
     let unit = null;
     let i = 0;
@@ -79,9 +90,10 @@ function extractNumbers(text) {
     }
     const u = UNITS.find(([re]) => re.test(after[i] || ''));
     if (u) unit = u[1];
+    else if (mult) unit = 'count'; // «охват 850 тыс.» — тоже проверяемое число
     // Год (1900–2100) без единицы — это дата, а не количество.
-    if (!unit && !mult && !m[3] && value >= 1900 && value <= 2100 && !m[2]) continue;
-    if (!unit && !mult && /^(год|году|года)$/.test(after[0] || '') && value >= 1900) continue;
+    if (!unit && !m[3] && value >= 1900 && value <= 2100 && !m[2]) continue;
+    if (!unit && /^(год|году|года)$/.test(after[0] || '') && value >= 1900) continue;
     if (unit === 'year' && value >= 1900 && value <= 2100) continue;
     out.push({ value, unit, raw: src.slice(m.index, end), context: contextAround(src, m.index, end), index: m.index });
   }

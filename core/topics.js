@@ -35,6 +35,21 @@ function setStatus(file, id, status) {
   return t;
 }
 
-const nextApproved = (file) => load(file).topics.find((t) => t.status === 'approved') || null;
+// Следующая тема: утверждённая, у которой меньше неудачных попыток (свежие — раньше проваленных).
+const nextApproved = (file) => load(file).topics.filter((t) => t.status === 'approved').sort((a, b) => (a.attempts || 0) - (b.attempts || 0))[0] || null;
 
-module.exports = { load, addProposed, setStatus, nextApproved, slugify };
+// После запуска: черновик → drafted (больше не берём); отбраковка → попытка, после двух — failed.
+function afterRun(file, id, status) {
+  const data = load(file);
+  const t = data.topics.find((x) => x.id === id);
+  if (!t) return null;
+  if (status === 'draft') t.status = 'drafted';
+  if (status === 'rejected') {
+    t.attempts = (t.attempts || 0) + 1;
+    if (t.attempts >= 2) t.status = 'failed';
+  }
+  save(file, data);
+  return t;
+}
+
+module.exports = { load, addProposed, setStatus, nextApproved, afterRun, slugify };

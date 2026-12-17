@@ -83,9 +83,17 @@ async function prepare(topic, workDir, { api = apiDefault() } = {}) {
 
 const TOOLS = {
   researcher: ['Read', 'Write', 'Glob', 'Grep', 'WebFetch', 'WebSearch', `Bash(${FACTORY} serp:*)`],
-  writer: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', 'Bash(curl:*)', 'Bash(cwebp:*)', 'Bash(mkdir:*)', 'Bash(ls:*)', 'mcp__higgsfield__generate_image_batch', 'mcp__higgsfield__generate_image', 'mcp__higgsfield__jobs_wait'],
+  writer: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', 'Bash(curl -s -o /tmp/bb-:*)', 'Bash(cwebp:*)', 'Bash(mkdir:*)', 'Bash(ls:*)', 'mcp__higgsfield__generate_image_batch', 'mcp__higgsfield__generate_image', 'mcp__higgsfield__jobs_wait'],
   editor: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', `Bash(${FACTORY} check:*)`],
 };
+
+// Секреты BloggerBase и любые запросы curl, кроме скачивания картинок, ролям недоступны:
+// страница из выдачи может попытаться уговорить роль опубликовать что-то в обход approve.
+const disallowedTools = () => [
+  `Read(/${require('os').homedir()}/.bloggerbase-autopublish/**)`,
+  `Read(/${require('os').homedir()}/.content-factory/chrome-profile/**)`,
+  'Bash(curl -X:*)', 'Bash(curl --request:*)', 'Bash(curl -d:*)', 'Bash(curl -F:*)',
+];
 
 async function validate(workDir, { api = apiDefault() } = {}) {
   return api.publish(workDir, { dryRun: true });
@@ -138,6 +146,7 @@ module.exports = {
   seeds: () => require('./seeds.json').seeds,
   prompts: { researcher: P('researcher.md'), writer: (kind) => P(kind === 'niche' ? 'writer-niche.md' : 'writer-list.md'), editor: P('editor.md') },
   allowedTools: (role) => TOOLS[role],
+  disallowedTools,
   factsFrom,
   prepare,
   toArticle,

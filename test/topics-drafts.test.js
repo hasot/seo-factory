@@ -99,3 +99,23 @@ test('addProposed drops service suggestions like «алиса ai ⋅ …»', () 
   const added = topics.addProposed(f, [{ main: 'алиса ai ⋅ поиск блогеров', queries: [] }, { main: 'поиск блогеров бесплатно', queries: [] }], []);
   assert.deepEqual(added.map((t) => t.mainQuery), ['поиск блогеров бесплатно']);
 });
+
+test('review I-2: afterRun marks drafted / counts failures; nextApproved skips them', () => {
+  const f = topicsFile([{ id: 'a', status: 'approved' }, { id: 'b', status: 'approved' }, { id: 'c', status: 'approved' }]);
+  topics.afterRun(f, 'a', 'draft');
+  assert.equal(topics.load(f).topics[0].status, 'drafted');
+  topics.afterRun(f, 'b', 'rejected');
+  assert.equal(topics.load(f).topics[1].status, 'approved');
+  assert.equal(topics.nextApproved(f).id, 'c', 'a failed topic waits behind fresh ones');
+  topics.afterRun(f, 'b', 'rejected');
+  assert.equal(topics.load(f).topics[1].status, 'failed');
+});
+test('review I-2: rejecting a draft returns its topic to approved', async () => {
+  const f = topicsFile([{ id: 't9', status: 'drafted' }]);
+  const d = path.join(process.env.CF_STATE, 'drafts', 'fake2', '2026-12-17-t9');
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'page.json'), '{}');
+  fs.writeFileSync(path.join(d, 'topic.json'), JSON.stringify({ id: 't9' }));
+  drafts.reject({ name: 'fake2', topicsFile: f }, '2026-12-17-t9', 'вода');
+  assert.equal(topics.load(f).topics[0].status, 'approved');
+});

@@ -47,3 +47,11 @@ test('unfilled placeholder throws before launch', async () => {
   const dir = work();
   await assert.rejects(runRole({ role: 'w', promptPath: prompt(dir, '{{TOPIC}} {{MISSING}}'), vars: { TOPIC: 'x' }, workDir: dir, allowedTools: [] }), /MISSING/);
 });
+
+test('review I-8: disallowedTools are passed to claude', async () => {
+  const dir = work();
+  process.env.FAKE_OUT = 'RESULT: OK';
+  const r = await runRole({ role: 'w', promptPath: prompt(dir), vars: { TOPIC: 'x' }, workDir: dir, allowedTools: ['Read'], disallowedTools: ['Read(//secret/**)'], echoArgs: true });
+  assert.ok(r.args.includes('--disallowedTools'));
+  assert.ok(r.args.includes('Read(//secret/**)'));
+});

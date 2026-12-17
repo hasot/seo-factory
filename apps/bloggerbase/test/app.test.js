@@ -115,3 +115,17 @@ test('keywords.relevant keeps business and niche queries, drops single-person na
   for (const q of ok) assert.ok(app.keywords.relevant(q), q);
   for (const q of no) assert.ok(!app.keywords.relevant(q), q);
 });
+
+test('review I-10: validate always asks the server for a dry run', async () => {
+  let opts = null;
+  await app.validate('/tmp', { api: { publish: async (d, o) => ((opts = o), { ok: true, errors: [] }) } });
+  assert.equal(opts.dryRun, true);
+});
+
+test('review I-8: roles cannot read BloggerBase secrets or curl arbitrary URLs', () => {
+  for (const role of ['researcher', 'writer', 'editor']) {
+    const tools = app.allowedTools(role);
+    assert.ok(!tools.includes('Bash(curl:*)'), role);
+  }
+  assert.ok(app.disallowedTools().some((t) => t.includes('.bloggerbase-autopublish')));
+});

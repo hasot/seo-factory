@@ -20,10 +20,11 @@ function verdict(output) {
   return { ok: false, reason: 'no RESULT line' };
 }
 
-async function runRole({ role, promptPath, vars, workDir, allowedTools, timeoutMin = 40, model = process.env.CF_MODEL }) {
+async function runRole({ role, promptPath, vars, workDir, allowedTools, disallowedTools = [], timeoutMin = 40, model = process.env.CF_MODEL, echoArgs = false }) {
   const prompt = fill(fs.readFileSync(promptPath, 'utf8'), vars);
   const transcriptPath = path.join(workDir, `${role}.log`);
   const args = ['-p', prompt, '--allowedTools', allowedTools.join(','), '--output-format', 'text'];
+  if (disallowedTools.length) args.push('--disallowedTools', disallowedTools.join(','));
   if (model) args.push('--model', model);
   return new Promise((resolve) => {
     const child = spawn(process.env.CLAUDE_BIN || 'claude', args, {
@@ -42,7 +43,7 @@ async function runRole({ role, promptPath, vars, workDir, allowedTools, timeoutM
     child.on('close', () => {
       clearTimeout(timer);
       fs.writeFileSync(transcriptPath, out);
-      resolve({ ...(timedOut ? { ok: false, reason: 'timeout' } : verdict(out)), transcriptPath });
+      resolve({ ...(timedOut ? { ok: false, reason: 'timeout' } : verdict(out)), transcriptPath, ...(echoArgs ? { args } : {}) });
     });
   });
 }

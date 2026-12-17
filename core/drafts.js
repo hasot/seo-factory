@@ -43,6 +43,14 @@ async function approve(app, id) {
 function reject(app, id, why) {
   const d = dirOf(app.name, id);
   if (!fs.existsSync(d)) throw new Error(`нет черновика ${id}`);
+  const topic = readJson(path.join(d, 'topic.json'), null);
+  if (topic && topic.id) {
+    try {
+      topics.setStatus(topicsFileOf(app), topic.id, 'approved'); // тему можно написать заново
+    } catch (e) {
+      console.error(`темы: ${e.message}`);
+    }
+  }
   const to = path.join(state.dir('rejected', app.name), id);
   fs.rmSync(to, { recursive: true, force: true });
   fs.renameSync(d, to);

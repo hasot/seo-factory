@@ -110,3 +110,17 @@ test('a second run while the lock is held exits as busy', async () => {
   assert.equal(r.status, 'busy');
   fs.unlinkSync(lock);
 });
+
+test('review I-5: a broken page.json from the editor is a block, not a crash', async () => {
+  const log = [];
+  const d = deps(log);
+  const orig = d.runRole;
+  d.runRole = async (o) => {
+    const r = await orig(o);
+    if (o.role === 'writer') fs.writeFileSync(path.join(o.workDir, 'page.json'), '{"title": "обрезан');
+    return r;
+  };
+  const r = await runArticle(fakeApp(log), { ...TOPIC, id: 't7' }, { deps: d });
+  assert.equal(r.status, 'draft', 'editor rewrote a valid page in round 1');
+  assert.equal(r.rounds, 1);
+});

@@ -68,7 +68,8 @@ const commands = {
     } catch (e) {
       if (e.reason !== 'login' && e.reason !== 'captcha') throw e;
       console.error(`Вордстат: ${e.message} — собираю без частоты`);
-      await require('../core/notify').tg(`✋ ${name}: Вордстат требует вход в Яндекс в Chrome завода — темы собраны без частоты`);
+      const why = e.reason === 'captcha' ? 'Вордстат показал капчу — пройди её в Chrome завода' : 'Вордстат требует вход в Яндекс в Chrome завода';
+      await require('../core/notify').tg(`✋ ${name}: ${why}. Темы собраны без частоты (подсказки, импорт, Search Console).`);
       clusters = await collect(app, app.seeds(), { imported, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
     const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), await app.existing());
@@ -97,7 +98,12 @@ const commands = {
       if (!id) await require('../core/notify').tg(`✋ ${name}: ${msg} — запусти /bb-topics и утверди несколько`);
       return id ? 1 : 0;
     }
+    if (['published', 'drafted'].includes(topic.status)) {
+      console.log(`${name}: тема ${topic.id} уже ${topic.status === 'published' ? 'опубликована' : 'в черновиках'}`);
+      return 1;
+    }
     const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry') });
+    if (r.status === 'draft' || r.status === 'rejected') lazy.topics().afterRun(file, topic.id, r.status);
     console.log(`${name}: ${r.status}${r.draftId ? ` — черновик ${r.draftId}` : ''}${r.reason ? ` — ${r.reason}` : ''}${r.rounds != null ? `, кругов правки: ${r.rounds}` : ''}\n${r.dir || ''}`);
     if (r.report) console.log(`\n${require('../core/checks').formatReport(r.report)}`);
     return r.status === 'draft' || r.status === 'busy' || r.status === 'dry' ? 0 : 3;

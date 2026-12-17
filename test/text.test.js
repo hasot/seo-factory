@@ -44,3 +44,18 @@ test('words and stem', () => {
   assert.deepEqual(words('Реклама у блогеров!'), ['реклама', 'у', 'блогеров']);
   assert.equal(stem('блогеров'), stem('блогеры'));
 });
+
+test('review I-7: a step number does not borrow the next number\'s unit', () => {
+  const ns = extractNumbers('Шаг 2: 5000 ₽');
+  assert.equal(ns.find((n) => n.value === 2).unit, null);
+  assert.equal(ns.find((n) => n.value === 5000).unit, 'rub');
+});
+test('review I-7: multiplier without a noun is a count, not skipped', () => {
+  assert.deepEqual([one('охват 850 тыс.').value, one('охват 850 тыс.').unit], [850000, 'count']);
+});
+test('review I-7: thousands separator does not cross a newline', () => {
+  assert.equal(one('до 15\n200 блогеров').value, 15);
+});
+test('review I-7: compound number words', () => {
+  assert.deepEqual([one('двадцать пять лет').value, one('двадцать пять лет').unit], [25, 'year']);
+});

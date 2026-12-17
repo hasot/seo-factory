@@ -13,7 +13,24 @@ const MAX_ROUNDS = 3;
 
 function readJson(dir, name, fallback) {
   const f = path.join(dir, name);
-  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback;
+  if (!fs.existsSync(f)) return fallback;
+  try {
+    return JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
+
+// Битый JSON от роли — не падение запуска, а замечание редактору.
+function parseError(dir, name) {
+  const f = path.join(dir, name);
+  if (!fs.existsSync(f)) return `${name} нет`;
+  try {
+    JSON.parse(fs.readFileSync(f, 'utf8'));
+    return null;
+  } catch (e) {
+    return `${name} не парсится (${e.message}) — переписать файл целиком валидным JSON`;
+  }
 }
 
 function lock(appName) {
@@ -91,13 +108,15 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     const base = await app.prepare(topic, workDir);
     const serp = await gatherSerp(query, workDir, d);
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
-    const role = (name, promptPath) => d.runRole({ role: name, promptPath, vars, workDir, allowedTools: app.allowedTools(name) });
+    const role = (name, promptPath) => d.runRole({ role: name, promptPath, vars, workDir, allowedTools: app.allowedTools(name), disallowedTools: app.disallowedTools ? app.disallowedTools() : [] });
 
     const research = await role('researcher', app.prompts.researcher);
     if (!research.ok) {
       await d.notify(`❌ ${app.name}: «${query}» — исследователь: ${research.reason}`);
       return finish('rejected', { reason: `исследователь: ${research.reason}`, rounds: 0 });
     }
+    // Снимок реестра после исследователя: факты, которые потом добавили автор или редактор, помечаются.
+    fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
     const writer = await role('writer', app.prompts.writer(topic.kind));
     if (!writer.ok) {
       await d.notify(`❌ ${app.name}: «${query}» — автор: ${writer.reason}`);
@@ -111,12 +130,24 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
       const brief = readJson(workDir, 'brief.json', {});
       const ledger = readJson(workDir, 'ledger.json', []);
       const sources = await verifyLedger(ledger, d.fetchText);
-      const ctx = { ...base, app, brief, ledger, sources, serp, input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
-      report = runChecks(app.toArticle(workDir), ctx, checks);
-      const server = await app.validate(workDir);
-      if (!server.ok) {
-        report.blocks.push(...server.errors.map((e) => ({ id: 'server', severity: 'block', where: 'сервер', message: e })));
-        report.ok = false;
+      const ctx = { ...base, app, brief, ledger, sources, serp, ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
+      const broken = parseError(workDir, 'page.json');
+      let article = null;
+      try {
+        article = broken ? null : app.toArticle(workDir);
+      } catch (e) {
+        article = null;
+      }
+      if (!article) {
+        report = { total: checks.length, passed: 0, blocks: [{ id: 'page-json', severity: 'block', where: 'page.json', message: broken || 'страницу не удалось разобрать' }], warns: [], ok: false };
+      } else {
+        report = runChecks(article, ctx, checks);
+        const server = await app.validate(workDir);
+        if (!server.ok) {
+          report.blocks.push(...server.errors.map((e) => ({ id: 'server', severity: 'block', where: 'сервер', message: e })));
+          report.ok = false;
+          report.passed = Math.max(0, report.passed - 1);
+        }
       }
       fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(report));
       fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));

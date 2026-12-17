@@ -3,10 +3,17 @@
 // Код сам скачивает источник и проверяет, что цитата там есть.
 const { extractNumbers } = require('./text');
 
-const norm = (s) => String(s ?? '')
+const ENT = { nbsp: ' ', laquo: '«', raquo: '»', mdash: '—', ndash: '–', quot: '"', amp: '&', lt: '<', gt: '>', apos: "'", rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', bdquo: '„', hellip: '…', thinsp: ' ', ensp: ' ', emsp: ' ' };
+const decode = (s) => s
+  .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(Number(d)))
+  .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
+const norm = (s) => decode(String(s ?? '')
   .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&nbsp;|&#160;/g, ' ')
+  .replace(/<[^>]+>/g, ' '))
+  .replace(/[‐‑‒–—―−]/g, '-')
+  .replace(/[«»“”„"]/g, '"')
+  .replace(/[‘’']/g, "'")
   .toLowerCase()
   .replace(/ё/g, 'е')
   .replace(/[\s  ]+/g, ' ')
@@ -34,12 +41,17 @@ async function verifyLedger(ledger, fetchText = defaultFetchText) {
   return out;
 }
 
-// Запись подтверждена: источник открылся, цитата на странице, число есть в цитате.
+const squash = (s) => s.replace(/\s+/g, '');
+const { words } = require('./text');
+
+// Запись подтверждена: цитата не короче 5 слов, источник открылся, цитата на странице
+// (без учёта пробелов, тегов, сущностей), в цитате то же число с той же единицей.
 function confirmed(entry, sources) {
+  if (words(entry.quote || '').length < 5) return 'short';
   const src = sources && sources.get(entry.url);
   if (!src || !src.ok) return 'unreachable';
-  if (!src.text.includes(norm(entry.quote))) return 'no-quote';
-  if (entry.value != null && !extractNumbers(entry.quote).some((n) => n.value === entry.value)) return 'no-number';
+  if (!squash(src.text).includes(squash(norm(entry.quote)))) return 'no-quote';
+  if (entry.value != null && !extractNumbers(entry.quote).some((n) => n.value === entry.value && n.unit === (entry.unit ?? null))) return 'no-number';
   return 'ok';
 }
 
