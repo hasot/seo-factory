@@ -142,7 +142,7 @@ test('bb-price-tool-link: a price article must link the free price estimator ear
   const pageEarly = { ...pageNo, blocks: blocks(true, 1) };
   assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(pageEarly)), ctx(pageEarly)), []);
   const pageLate = { ...pageNo, blocks: blocks(true, 7) };
-  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(pageLate)), ctx(pageLate))[0].severity, 'warn');
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(pageLate)), ctx(pageLate))[0].severity, 'block');
   const other = { title: 'Как найти блогера', lead: 'x', blocks: [{ t: 'h2', text: 'Поиск' }, { t: 'p', text: 'Ищите по нише и смотрите свежие ролики.' }] };
   assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(other)), { page: other, brief: { mainQuery: 'как найти блогера' } }), []);
 });
@@ -187,4 +187,22 @@ test('discard hides the site draft', async () => {
   const calls = [];
   await app.discard(dir, { api: { setStatus: async (id, st) => calls.push([id, st]) } });
   assert.deepEqual(calls, [['post42', 'hidden']]);
+});
+
+test('bb-price-tool-link (higher): in a price article the link must be in the lead or the first 3 paragraphs', () => {
+  const ps = (at) => [{ t: 'h2', text: 'Цены' }, ...Array.from({ length: 8 }, (_, i) => ({ t: 'p', text: i === at ? 'Проверьте цену в [бесплатной оценке](/skolko-stoit-bloger).' : `Абзац ${i}.` }))];
+  const ctx = (page) => ({ page, brief: { mainQuery: 'сколько стоит реклама у блогера' } });
+  const p3 = { title: 'Сколько стоит реклама у блогера', lead: 'x', blocks: ps(2) };
+  assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(p3)), ctx(p3)), []);
+  const p4 = { ...p3, blocks: ps(3) };
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(p4)), ctx(p4))[0].severity, 'block');
+  const lead = { ...p3, lead: 'Ответ: [оцените цену блогера](/skolko-stoit-bloger).', blocks: ps(-1) };
+  assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(lead)), ctx(lead)), []);
+});
+
+test('bb-price-tool-link (higher): elsewhere the link must sit at the first price mention or right after it', () => {
+  const page = (linkAt) => ({ title: 'Как найти блогера', lead: 'x', blocks: [{ t: 'p', text: 'Ищите по нише.' }, { t: 'p', text: 'Цена рекламы у блогера зависит от просмотров.' }, { t: 'p', text: linkAt === 2 ? 'Узнать её — [оценка](/skolko-stoit-bloger).' : 'Дальше о контактах.' }, { t: 'p', text: 'Ещё абзац.' }, { t: 'p', text: linkAt === 4 ? 'Внизу [оценка](/skolko-stoit-bloger).' : 'Конец.' }] });
+  const c = (p) => ({ page: p, brief: { mainQuery: 'как найти блогера' } });
+  assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(page(2))), c(page(2))), []);
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(page(4))), c(page(4)))[0].severity, 'block');
 });

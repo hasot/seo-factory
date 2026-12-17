@@ -69,13 +69,27 @@ const priceTool = {
   group: 'app',
   run(a, ctx) {
     const q = `${(ctx.brief && ctx.brief.mainQuery) || ''} ${a.title}`;
-    if (!PRICE.test(q) && !PRICE_TEXT.test(a.fullText)) return [];
-    const blocks = (ctx.page && (ctx.page.blocks || (ctx.page.items || []).map((i) => ({ t: 'p', text: i.text })))) || [];
-    const at = blocks.findIndex((b) => JSON.stringify(b).includes(TOOL));
-    const inLead = String((ctx.page && ctx.page.lead) || '').includes(TOOL);
-    if (at < 0 && !inLead) return [{ severity: 'block', where: 'ссылки', message: `статья про цены без ссылки на бесплатную оценку цены блогера ${TOOL} — поставить в первой половине, где читатель хочет узнать цену своего блогера` }];
-    if (!inLead && at > blocks.length / 2) return [{ severity: 'warn', where: 'ссылки', message: `ссылка на ${TOOL} только во второй половине — поднять туда, где впервые говорится о цене` }];
-    return [];
+    const priceTopic = PRICE.test(q);
+    if (!priceTopic && !PRICE_TEXT.test(a.fullText)) return [];
+    const page = ctx.page || {};
+    const lead = String(page.lead || '');
+    // Текстовые блоки по порядку: абзацы, заметки, списки, элементы подборки.
+    const texts = (page.blocks || []).filter((b) => ['p', 'note', 'ul', 'ol'].includes(b.t)).map((b) => (b.items ? b.items.join(' ') : b.text || b.html || ''));
+    (page.items || []).forEach((i) => texts.push(i.text || ''));
+    const has = (t) => String(t).includes(TOOL);
+    if (has(lead)) return [];
+    const at = texts.findIndex(has);
+    if (priceTopic) {
+      if (at >= 0 && at < 3) return [];
+      return [{ severity: 'block', where: 'ссылки', message: at < 0
+        ? `статья про цены без ссылки на бесплатную оценку цены блогера ${TOOL} — поставить во вступление или в первые 3 абзаца`
+        : `ссылка на ${TOOL} только в ${at + 1}-м абзаце — поднять во вступление или в первые 3 абзаца` }];
+    }
+    const first = PRICE_TEXT.test(lead) ? -1 : texts.findIndex((t) => PRICE_TEXT.test(t));
+    if (at >= 0 && at <= first + 1) return [];
+    return [{ severity: 'block', where: 'ссылки', message: at < 0
+      ? `в статье говорится о цене рекламы, но нет ссылки на ${TOOL} — поставить там, где впервые зашла речь о цене`
+      : `ссылка на ${TOOL} далеко от первого упоминания цены — поставить в тот же абзац, где впервые говорится о цене` }];
   },
 };
 
