@@ -174,6 +174,11 @@ module.exports = {
     maxAgeDays: 14,
   },
   projectFiles: { 'services.md': path.join(__dirname, 'services.md') },
+  // Автопостинг: вышла статья → пост-анонс в Obsidian posts/ (draft) → по «да» Дмитрия — в Threads @yunkovv.
+  social: {
+    postsDir: path.join(require('os').homedir(), 'Library', 'Mobile Documents', 'iCloud~md~obsidian', 'Documents', 'posts'),
+    langs: ['ru'],
+  },
   seeds: () => require('./seeds.json').seeds,
   // Отдел агентов: прогоняется для каждой статьи (см. docs/design.md, «Отдел агентов»).
   agentsDir: path.join(__dirname, 'agents'),

@@ -12,7 +12,8 @@ const USAGE = `usage: factory <command> [args]
   topic <app> approve|reject <id>...    утвердить / отклонить темы
   article <app> [--topic <id>] [--dry]  написать статью по следующей утверждённой теме → черновик
   drafts [app]                          черновики с итогами проверок; открыть превью
-  approve <draftId>                     опубликовать черновик
+  approve <draftId> [--announce]        опубликовать черновик (+ пост-анонс в Threads: draft или сразу с --announce)
+  announce <файл поста>                 одобрить и опубликовать пост-анонс (status → ready → poster.py)
   reject <draftId> <почему>             отклонить черновик (тема остаётся утверждённой)
   check <папка|page.json> [app]         прогнать проверки по странице и напечатать отчёт
   status                                что вышло, что ждёт человека
@@ -189,11 +190,36 @@ const commands = {
     if (!n) console.log('Черновиков нет.');
   },
 
-  async approve([id]) {
+  async approve([id, ...rest]) {
     const app = findDraft(id);
     const url = await lazy.drafts().approve(app, id);
     console.log(`Опубликовано: ${url}`);
     await require('../core/notify').tg(`✅ ${app.name}: вышла статья ${url}`);
+    if (!app.social) return 0;
+    // Автопостинг: пост-анонс в Obsidian posts/ (draft). Публикация — по «да» (announce) или сразу с --announce.
+    const social = require('../core/social');
+    const done = path.join(lazy.state().dir('published', app.name), id);
+    try {
+      const file = await social.createAnnouncement(app, done, url);
+      const post = social.sections(require('fs').readFileSync(file, 'utf8'));
+      const text = Object.entries(post).map(([l, t]) => `## ${l.toUpperCase()}\n${t}`).join('\n\n');
+      console.log(`\nПост-анонс (draft): ${file}\n\n${text}`);
+      if (rest.includes('--announce')) {
+        console.log(await social.announce(file));
+        await require('../core/notify').tg(`📣 ${app.name}: анонс статьи опубликован в Threads`);
+      } else {
+        console.log(`\nОпубликовать пост: factory announce "${file}"`);
+        await require('../core/notify').tg(`📝 ${app.name}: пост-анонс готов (draft)\n\n${text}\n\nОпубликовать: factory announce "${file}"`);
+      }
+    } catch (e) {
+      console.error(`автопостинг: ${e.message}`);
+      await require('../core/notify').tg(`⚠️ ${app.name}: статья вышла, но пост-анонс не готов — ${e.message}`);
+    }
+    return 0;
+  },
+
+  async announce([file]) {
+    console.log(await require('../core/social').announce(path.resolve(file)));
   },
 
   async reject([id, ...why]) {
