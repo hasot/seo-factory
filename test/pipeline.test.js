@@ -1,0 +1,112 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { NeedHuman } = require('../core/browser');
+
+process.env.CF_STATE = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-pipe-'));
+const { runArticle } = require('../core/pipeline');
+
+const PAGE = {
+  title: 'Реклама у блогеров: как выбрать канал',
+  seoTitle: 'Реклама у блогеров — как выбрать',
+  seoDescription: 'Как выбрать блогера для рекламы: где искать каналы, как проверить охват и на что смотреть перед оплатой интеграции.',
+  lead: 'Рекламу у блогеров выбирают по охвату и аудитории.',
+  blocks: [{ t: 'h2', text: 'Где искать' }, { t: 'p', text: 'В каталоге.' }],
+  faq: [],
+};
+
+function fakeApp(log, { checkFails = 0 } = {}) {
+  let left = checkFails;
+  return {
+    name: 'fake',
+    limits: { seoTitle: 60, descMin: 10, descMax: 300, minWords: 1 },
+    prepare: async () => ({ existing: [], existingUrls: new Set(), facts: { numbers: [], forbidden: [] }, slug: 'new' }),
+    prompts: { researcher: 'r', writer: () => 'w', editor: 'e' },
+    allowedTools: () => ['Read'],
+    toArticle: (dir) => require('../core/article').fromBlocks(JSON.parse(fs.readFileSync(path.join(dir, 'page.json'), 'utf8'))),
+    checks: [{ id: 'fake-check', group: 'app', run: () => (left-- > 0 ? [{ severity: 'block', where: 'x', message: 'плохо' }] : []) }],
+    coreChecks: [],
+    validate: async () => ({ ok: true, errors: [] }),
+    saveDraft: async (dir) => {
+      log.push('draft');
+      return 'd1';
+    },
+  };
+}
+
+function deps(log, { researchFails = false, serpThrows = null } = {}) {
+  return {
+    serpTop: async () => {
+      if (serpThrows) throw serpThrows;
+      return { results: [], questions: [] };
+    },
+    fetchText: async () => '',
+    notify: async (t) => log.push(`tg:${t.split('\n')[0]}`),
+    runRole: async ({ role, workDir }) => {
+      log.push(role);
+      if (role === 'researcher') {
+        if (researchFails) return { ok: false, reason: 'нет данных' };
+        fs.writeFileSync(path.join(workDir, 'brief.json'), JSON.stringify({ mainQuery: 'реклама у блогеров', groups: [], gaps: [] }));
+        fs.writeFileSync(path.join(workDir, 'ledger.json'), '[]');
+      }
+      if (role === 'writer' || role === 'editor') fs.writeFileSync(path.join(workDir, 'page.json'), JSON.stringify(PAGE));
+      return { ok: true, reason: null };
+    },
+  };
+}
+
+const TOPIC = { id: 't1', kind: 'list', mainQuery: 'реклама у блогеров' };
+
+test('all checks pass first time → draft, no editor', async () => {
+  const log = [];
+  const r = await runArticle(fakeApp(log), TOPIC, { deps: deps(log) });
+  assert.equal(r.status, 'draft');
+  assert.equal(r.rounds, 0);
+  assert.ok(!log.includes('editor'));
+  assert.ok(log.includes('draft'));
+});
+
+test('checks keep failing → rejected after 3 editor rounds with a report', async () => {
+  const log = [];
+  const r = await runArticle(fakeApp(log, { checkFails: 99 }), { ...TOPIC, id: 't2' }, { deps: deps(log) });
+  assert.equal(r.status, 'rejected');
+  assert.equal(r.rounds, 3);
+  assert.equal(log.filter((x) => x === 'editor').length, 3);
+  assert.ok(fs.existsSync(path.join(r.dir, 'report.md')));
+  assert.match(r.dir, /rejected/);
+  assert.ok(!log.includes('draft'));
+});
+
+test('editor fixes on round 1 → draft after one round', async () => {
+  const log = [];
+  const r = await runArticle(fakeApp(log, { checkFails: 1 }), { ...TOPIC, id: 't3' }, { deps: deps(log) });
+  assert.deepEqual([r.status, r.rounds], ['draft', 1]);
+});
+
+test('researcher FAIL → rejected, writer never runs', async () => {
+  const log = [];
+  const r = await runArticle(fakeApp(log), { ...TOPIC, id: 't4' }, { deps: deps(log, { researchFails: true }) });
+  assert.equal(r.status, 'rejected');
+  assert.ok(!log.includes('writer'));
+});
+
+test('NeedHuman from search → needs-human, no draft, Telegram told', async () => {
+  const log = [];
+  const r = await runArticle(fakeApp(log), { ...TOPIC, id: 't5' }, { deps: deps(log, { serpThrows: new NeedHuman('captcha') }) });
+  assert.equal(r.status, 'needs-human');
+  assert.ok(!log.includes('draft'));
+  assert.ok(log.some((x) => /нужен человек/.test(x)));
+});
+
+test('a second run while the lock is held exits as busy', async () => {
+  const lock = path.join(process.env.CF_STATE, 'locks', 'fake.lock');
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  fs.writeFileSync(lock, String(process.pid));
+  const log = [];
+  const r = await runArticle(fakeApp(log), { ...TOPIC, id: 't6' }, { deps: deps(log) });
+  assert.equal(r.status, 'busy');
+  fs.unlinkSync(lock);
+});
