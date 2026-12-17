@@ -46,3 +46,10 @@ test('flat pages (niche cards) skip wall, subheading and scannable checks', () =
   const a = fromBlocks({ title: 't', lead: '', blocks: [p, p, p, p, p] });
   for (const id of ['wall-of-text', 'subheading-gap', 'scannable-sections']) assert.deepEqual(r.checks.find((c) => c.id === id).run(a, { flat: true }), [], id);
 });
+
+test('tool cards are not paragraphs for paragraph-length and subheading-gap', () => {
+  const tool = { t: 'tool', name: 'Сервис', text: long(60), pros: [long(30)], cons: [long(30)], price: 'от 500 ₽' };
+  const page = { blocks: [{ t: 'h2', text: 'Сервисы' }, tool, tool, tool, tool, tool, { t: 'p', text: 'Итого коротко.' }] };
+  assert.deepEqual(run('paragraph-length', page), []);
+  assert.deepEqual(run('subheading-gap', page), []);
+});

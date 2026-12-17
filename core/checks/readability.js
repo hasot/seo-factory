@@ -4,6 +4,17 @@ const { sentences, words } = require('../text');
 
 const T = { sentenceAvg: 18, paragraph: 90, wallWords: 60, wallRun: 3, subheadingGap: 300, sectionWords: 400, longWord: 13, longWordShare: 0.12 };
 const paras = (a) => [a.lead, ...a.sections.flatMap((s) => s.paragraphs)].filter(Boolean);
+// Обычный текст по разделам, без карточек сервисов (tool) — у них своя вёрстка с заголовком.
+function textSections(a) {
+  if (!a.blocks || !a.blocks.length) return a.sections.map((s) => ({ h: s.h2 || 'вступление', paragraphs: s.paragraphs }));
+  const out = [{ h: 'вступление', paragraphs: [] }];
+  for (const b of a.blocks) {
+    if (b.t === 'h2') out.push({ h: b.text, paragraphs: [] });
+    else if (b.t === 'h3') out.push({ h: b.text, paragraphs: [] });
+    else if (b.t === 'p' || b.t === 'note') out[out.length - 1].paragraphs.push(b.text || b.html || '');
+  }
+  return out;
+}
 
 const sentenceLength = {
   id: 'sentence-length',
@@ -24,7 +35,7 @@ const paragraphLength = {
   id: 'paragraph-length',
   group: 'readability',
   run(a) {
-    return paras(a)
+    return [a.lead, ...textSections(a).flatMap((x) => x.paragraphs)].filter(Boolean)
       .map((p) => ({ p, n: words(p).length }))
       .filter(({ n }) => n > T.paragraph)
       .map(({ p, n }) => ({ severity: 'warn', where: `абзац «${p.slice(0, 40)}…»`, message: `${n} слов — разбить на 2–3 абзаца` }));
@@ -55,8 +66,8 @@ const subheadingGap = {
   group: 'readability',
   run(a, ctx) {
     if (ctx && ctx.flat) return [];
-    return a.sections
-      .map((s) => ({ h: s.h2 || 'вступление', n: words(s.paragraphs.join(' ')).length }))
+    return textSections(a)
+      .map((x) => ({ h: x.h, n: words(x.paragraphs.join(' ')).length }))
       .filter(({ n }) => n > T.subheadingGap)
       .map(({ h, n }) => ({ severity: 'warn', where: `раздел «${h}»`, message: `${n} слов без подзаголовка — добавить H3 или разбить` }));
   },
