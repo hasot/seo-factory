@@ -24,6 +24,7 @@ Today is {{TODAY}}. Your working folder is `{{WORK}}` (it is also the current di
 ## Mode: {{MODE}}
 
 - `точечно` — rewrite only the fragments the report points to.
+- `только проверки кода` — your last edit broke code checks. `report.md` now holds only the code report: fix every item under «Исправить обязательно» with the smallest change that keeps the meaning and the facts, touch nothing else, and do not rewrite `responses.json` answers to the panel (only add a line if a fix changes something the panel asked for). Re-run `{{FACTORY}} check {{WORK}}` until it is clean.
 - `переписать разделы` — the same issues survived several rounds: point fixes do not work. Rewrite every section that has an open block issue **from scratch**, following `architecture.json` (its question, must-haves, visual) and the confirmed facts; keep the rest of the page as is. Then answer each issue in `responses.json`.
 
 ## How to fix

@@ -88,7 +88,7 @@ test('checks keep failing → after maxRounds the draft goes to a human, not rej
   const r = await runArticle(fakeApp(log, { checkFails: 99 }), { ...TOPIC, id: 't2' }, { deps: deps(log) });
   assert.equal(r.status, 'needs-human');
   assert.equal(r.rounds, 3);
-  assert.equal(log.filter((x) => x === 'editor').length, 3);
+  assert.equal(log.filter((x) => x === 'editor').length, 9, 'each round: one edit + two code-fix passes');
   assert.ok(fs.existsSync(path.join(r.dir, 'report.md')));
   assert.ok(log.includes('draft'), 'saved as a draft for review');
   assert.ok(log.some((x) => /нужен|ждёт/.test(x)), 'Dmitry is told');

@@ -218,7 +218,8 @@ const commands = {
       if (!id) await require('../core/notify').tg(`✋ ${name}: ${msg}${locale ? ` (${locale})` : ''} — запусти /bb-topics и утверди несколько`);
       return id ? 1 : 0;
     }
-    if (['published', 'drafted'].includes(topic.status)) {
+    // --resume дожимает черновик «нужен человек» — его тема уже помечена drafted.
+    if (topic.status === 'published' || (topic.status === 'drafted' && !rest.includes('--resume'))) {
       console.log(`${name}: тема ${topic.id} уже ${topic.status === 'published' ? 'опубликована' : 'в черновиках'}`);
       return 1;
     }

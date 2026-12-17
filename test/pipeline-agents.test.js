@@ -206,3 +206,34 @@ test('Claude limit pauses the article: no wasted rounds, work folder kept for --
   assert.match(r.dir, /work/);
   assert.ok(log.some((x) => /лимит/.test(x)));
 });
+
+test('a code-check error the editor introduced is fixed by the editor before the panel sees it', async () => {
+  const log = [];
+  const modes = [];
+  const app = fakeApp(agentsDir());
+  // Сервер не принимает страницу с длинной подписью — как blocks[52].caption > 200 у BloggerBase.
+  app.validate = async (dir) => (JSON.parse(fs.readFileSync(path.join(dir, 'page.json'), 'utf8')).title.includes('ДЛИННО') ? { ok: false, errors: ['caption: длиннее 200 символов'] } : { ok: true, errors: [] });
+  const seenByCritic = [];
+  const scenario = {
+    critic: ({ w, vars }) => {
+      seenByCritic.push(fs.readFileSync(path.join(vars.WORK, 'report.md'), 'utf8'));
+      fs.mkdirSync(path.join(vars.WORK, 'reviews'), { recursive: true });
+      const n = Number(vars.ROUND);
+      w(`reviews/critic.r${n}.json`, n === 1 ? { score: 6, verdict: 'block', issues: [{ where: 'всё', problem: 'скучно', severity: 'block' }] } : { score: 9, verdict: 'pass', issues: [{ id: 'critic-1', severity: 'block', status: 'resolved' }] });
+      return { ok: true, reason: null };
+    },
+    editor: ({ w, vars }) => {
+      modes.push(vars.MODE);
+      const page = JSON.parse(fs.readFileSync(path.join(vars.WORK, 'page.json'), 'utf8'));
+      // Обычная правка ломает проверку сервера, правка «только проверки кода» её чинит.
+      page.title = vars.MODE === 'только проверки кода' ? 'Короткий' : 'ДЛИННО';
+      w('page.json', page);
+      w('responses.json', {});
+      return { ok: true, reason: null };
+    },
+  };
+  const r = await runArticle(app, { ...TOPIC, id: 'a-fix' }, { deps: deps(log, scenario) });
+  assert.deepEqual(modes, ['точечно', 'только проверки кода']);
+  assert.doesNotMatch(seenByCritic[1], /длиннее 200/, 'panel round 2 sees a clean code report');
+  assert.equal(r.status, 'draft');
+});

@@ -243,6 +243,14 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
       const [e] = await run([P.editor], { ROUND: String(round), MODE: mode });
       if (!e.ok) notes.push(`редактор, круг ${rounds}: ${e.reason}`);
       responses = { ...responses, ...readJson(workDir, 'responses.json', {}) };
+      // Правка сломала проверки кода (например, подпись длиннее лимита сервера) — редактор чинит сразу, панель не тратит на это круг.
+      for (let fix = 0; fix < (P.codeFixPasses ?? 2); fix += 1) {
+        const r = await codeReport(app, workDir, base, serp, d);
+        if (r.ok) break;
+        fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(r));
+        const [f] = await run([P.editor], { ROUND: String(round), MODE: 'только проверки кода' });
+        if (!f.ok) notes.push(`редактор, починка проверок: ${f.reason}`);
+      }
     }
     return { status: 'ok', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
   } catch (e) {
