@@ -143,7 +143,7 @@ const commands = {
       await require('../core/notify').tg(`✋ ${name}: ${why}. Темы собраны без частоты (подсказки, импорт, Search Console).`);
       clusters = await collect(app, app.seeds(locale || undefined), { imported: locale && locale !== 'ru' ? [] : imported, locale: locale || undefined, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
-    const existingPages = await app.existing();
+    const existingPages = await app.existing(locale || undefined);
     const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), existingPages, { locale });
     // Динамика спроса за год — по главным запросам новых и ещё не утверждённых тем.
     const proposed = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed' && (!locale || (t.locale || 'ru') === locale));

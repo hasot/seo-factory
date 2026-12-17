@@ -30,3 +30,11 @@ test('addProposed stores the locale of new topics', () => {
   assert.equal(topics.load(f).topics[0].locale, 'en');
   assert.equal(topics.load(f).topics[0].id, 'en-flight-delay-compensation');
 });
+
+test('slugify folds diacritics instead of breaking words', () => {
+  const { slugify } = require('../core/topics');
+  assert.equal(slugify('aplicación para seguir vuelos'), 'aplicacion-para-seguir-vuelos');
+  assert.equal(slugify('flugverspätung entschädigung'), 'flugverspaetung-entschaedigung');
+  assert.equal(slugify('où est mon avion'), 'ou-est-mon-avion');
+  assert.equal(slugify('Straße'), 'strasse');
+});

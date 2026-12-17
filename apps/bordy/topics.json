@@ -1042,7 +1042,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: человек прямо выбирает приложение-трекер для iPhone, Bordy — ответ на запрос",
+        "difficulty": 7,
+        "why": "Самый коммерческий запрос пачки (iphone/ios/free/without ads/reddit), а подборки «лучшие трекеры» у нас нет — только сравнения с отдельными конкурентами; выдачу держат TechRadar, Reddit и сами Flighty/FR24, но честный обзор с плюсами конкурентов реально пробиться; android-фразы закрывать оговоркой, что Bordy только iPhone."
+      }
     },
     {
       "id": "en-flight-delay-compensation",
@@ -1068,7 +1075,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: пассажир с задержкой — ровно тот, кому нужны пуши о задержке и фактическое время для заявки",
+        "difficulty": 9,
+        "why": "Главный запрос пачки по объёму, фразы в основном про США (american/delta/united/southwest, calculator); у нас только EU, UK (не опубликован) и страны СНГ — нужен US-хаб: федеральной компенсации за задержку нет, но есть обязательства авиакомпаний на DOT dashboard и авторефанд за значительную задержку, со ссылками на EU261 и UK261; выдачу держат DOT, AirHelp, gov.uk — сложно."
+      }
     },
     {
       "id": "en-flight-cancelled-what-to-do",
@@ -1094,7 +1108,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/otmenili-reys-chto-delat/",
+        "value": "высокая: отмена — повод поставить пуши об отмене и следить за перебронированием",
+        "difficulty": 6,
+        "why": "EN-версия flight-cancelled-what-to-do уже есть; дописать правила рынка (авторефанд DOT 2024, UK261/EU261) и блоки по Delta/easyJet/KLM, а индийские IndiGo/SpiceJet — одной строкой про правила DGCA."
+      }
     },
     {
       "id": "en-flight-status",
@@ -1120,7 +1141,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 9,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: ядро продукта — статус, задержка и отмена по номеру рейса",
+        "difficulty": 9,
+        "why": "Огромный продуктовый запрос (delta/united/american/southwest), отдельной страницы нет; топ держат сайты авиакомпаний и FlightAware, поэтому брать его можно только полным гайдом «как проверить статус рейса и не пропустить изменения» с разбором источников."
+      }
     },
     {
       "id": "en-track-a-flight",
@@ -1146,7 +1174,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/kak-rabotaet-otslezhivanie-reysov/",
+        "value": "высокая: отслеживание конкретного рейса, в том числе чужого, — суть Bordy",
+        "difficulty": 9,
+        "why": "Отдельная страница каннибализировала бы новую flight-status; усилить flight-tracker-how-it-works практичным блоком «как отследить рейс по номеру/в воздухе/в реальном времени» и трекингом рейса родственника."
+      }
     },
     {
       "id": "en-where-is-my-plane",
@@ -1172,7 +1207,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая: Pro показывает, где сейчас самолёт вашего рейса (inbound) — ранний признак задержки",
+        "difficulty": 5,
+        "why": "Гайд where-is-my-plane-now уже закрывает тему; дописать «where is my plane coming from» и инструменты Delta/American/Southwest (Delta Fly Delta «Where's my plane», inbound flight на сайтах AA и Southwest)."
+      }
     },
     {
       "id": "en-when-does-boarding-start-for-a",
@@ -1198,7 +1240,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "new",
+        "value": "средняя: на карточке есть отсчёт до посадки (оценка −40 мин) и плитка посадки в Pro, но пуша о посадке нет",
+        "difficulty": 5,
+        "why": "Страницы про посадку у нас нет (есть только «за сколько приезжать» и регистрация); запрос массовый с хвостами по Delta/Southwest/American и международным рейсам, выдача из сайтов авиакомпаний и форумов — таблица по авиакомпаниям плюс время закрытия гейта реально в топ; Amtrak пропустить."
+      }
     },
     {
       "id": "en-carry-on-size",
@@ -1224,7 +1273,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "низкая: размеры ручной клади, связи с трекером нет",
+        "difficulty": 8,
+        "why": "Выдачу держат авиакомпании и магазины чемоданов, читатель выбирает сумку, а не трекер."
+      }
     },
     {
       "id": "en-airplane-mode-on-a-plane",
@@ -1249,7 +1305,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/aviarezhim-v-samolete/",
+        "value": "низкая: тема не про трекер, только одна строка про офлайн-доступ карточки рейса",
+        "difficulty": 5,
+        "why": "EN-версия airplane-mode уже есть и отвечает на те же вопросы (обязателен ли, что делает); добавить формулировки FAQ."
+      }
     },
     {
       "id": "en-how-to-find-my-gateway-ip",
@@ -1270,7 +1333,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: настройка роутера",
+        "difficulty": 9,
+        "why": "Сетевой IP шлюза, совпадение по слову gate/gateway."
+      }
     },
     {
       "id": "en-flight-log-app",
@@ -1290,7 +1360,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 9,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: «журнал перелётов» — вторая половина продукта и имя приложения в App Store",
+        "difficulty": 4,
+        "why": "Коммерческий запрос «flight log app» для пассажиров слабо закрыт (в выдаче смешаны пилотские логбуки), наш гайд flight-log-diary информационный — нужна отдельная подборка приложений с картой и статистикой, со ссылкой на гайд и на замену App in the Air."
+      }
     },
     {
       "id": "en-lost-luggage-store",
@@ -1309,7 +1386,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: магазин Unclaimed Baggage в Алабаме",
+        "difficulty": 8,
+        "why": "Шопинг-запрос про конкретный магазин, к трекеру отношения нет."
+      }
     },
     {
       "id": "en-online-check-in-alaska-airlines",
@@ -1330,7 +1414,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос на сайт авиакомпании; пуш «регистрация открыта» — слабый мостик",
+        "difficulty": 8,
+        "why": "Свои сайты авиакомпаний держат топ; в гайд online-check-in добавить таблицу «когда открывается регистрация» по Alaska, United, American, Turkish, Singapore."
+      }
     },
     {
       "id": "en-online-check-in-mexicana",
@@ -1348,7 +1439,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос на сайт Mexicana",
+        "difficulty": 7,
+        "why": "Только строка в таблице авиакомпаний гайда online-check-in; общая фраза «online check-in» уже закрыта этим гайдом."
+      }
     },
     {
       "id": "en-flight-log-apple",
@@ -1366,7 +1464,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/dnevnik-poletov/",
+        "value": "средняя: человек ищет журнал перелётов на iPhone",
+        "difficulty": 4,
+        "why": "Малый объём и размытая интенция (часть про Apple Maps); в гайд flight-log-diary добавить блок «журнал перелётов на iPhone» — Wallet и Apple Maps историю рейсов не хранят."
+      }
     },
     {
       "id": "en-lost-luggage-delivery",
@@ -1384,7 +1489,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая: Bordy не ищет багаж, только лента выдачи в Pro",
+        "difficulty": 4,
+        "why": "Пассажирская часть (как авиакомпания привозит задержанный багаж и сроки) — раздел в гайде lost-luggage; фразу «delivery driver» (вакансии) не брать."
+      }
     },
     {
       "id": "en-tight-layover-time",
@@ -1401,7 +1513,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя: обе ноги в одной поездке с временем стыковки, пуши о задержке первого рейса",
+        "difficulty": 5,
+        "why": "Тема закрыта гайдом minimum-connection-time; добавить US-формулировку «tight layover», сколько минут считается тесным (внутренние/международные, таможня в США) и что делать при задержке."
+      }
     },
     {
       "id": "en-turbulence-forecast",
@@ -1418,7 +1537,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "средняя: нервные пассажиры перед конкретным рейсом; Bordy турбулентность не показывает, только упоминание пушей",
+        "difficulty": 7,
+        "why": "Отдельная страница-инструмент проиграет Turbli и aviationweather.gov; в гайд turbulence-explained добавить раздел «как посмотреть прогноз турбулентности на свой рейс» с этими источниками."
+      }
     },
     {
       "id": "en-tight-layover-meaning",
@@ -1435,7 +1561,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "низкая: определение термина, но читатель — пассажир со стыковкой",
+        "difficulty": 3,
+        "why": "Короткое определение «tight layover» в начале гайда minimum-connection-time закроет запрос без отдельной страницы."
+      }
     },
     {
       "id": "en-online-check-in-for-great-clips",
@@ -1452,7 +1585,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: запись в парикмахерскую",
+        "difficulty": 9,
+        "why": "Great Clips — сеть парикмахерских, к авиаперелётам не относится."
+      }
     },
     {
       "id": "en-american-airlines-tight-layover",
@@ -1469,7 +1609,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя: пассажир American со стыковкой — пуши о задержке первого рейса",
+        "difficulty": 6,
+        "why": "Узкий хвост; в гайд minimum-connection-time добавить абзац про хабы American (DFW, CLT, ORD) и автоматическое перебронирование при едином билете."
+      }
     },
     {
       "id": "en-turbulence-tracker",
@@ -1486,7 +1633,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: интерес к турбулентности, в Bordy такой функции нет",
+        "difficulty": 7,
+        "why": "Та же интенция, что turbulence forecast — фразу добавить в раздел про прогноз в turbulence-explained, отдельная страница не нужна."
+      }
     },
     {
       "id": "en-tight-layover",
@@ -1503,7 +1657,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: перевод на тайский",
+        "difficulty": 9,
+        "why": "Запрос-перевод «แปล», чужой язык и интенция словаря."
+      }
     },
     {
       "id": "en-turbulence-map",
@@ -1520,7 +1681,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: интерес к турбулентности, в Bordy такой функции нет",
+        "difficulty": 7,
+        "why": "Дубль интенции forecast/tracker — карты G-AIRMET и PIREP в том же разделе гайда turbulence-explained."
+      }
     },
     {
       "id": "en-how-to-find-my-gateway-password",
@@ -1537,7 +1705,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: настройка роутера",
+        "difficulty": 9,
+        "why": "Пароль роутера, совпадение по слову gateway."
+      }
     },
     {
       "id": "en-lost-luggage-redeemed-souls",
@@ -1554,7 +1729,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: игровой/развлекательный контент",
+        "difficulty": 9,
+        "why": "Не про путешествия — игры и медиа отклоняем."
+      }
     },
     {
       "id": "en-what-is-too-short-of-a",
@@ -1571,7 +1753,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя: стыковка в одной поездке и пуш о задержке первого рейса",
+        "difficulty": 5,
+        "why": "Вопрос в лоб про минимальное время стыковки — ответ в нашем гайде minimum-connection-time, вынести его в FAQ."
+      }
     },
     {
       "id": "en-turbulence-movie",
@@ -1588,7 +1777,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: фильм",
+        "difficulty": 9,
+        "why": "Кино, не про перелёты."
+      }
     },
     {
       "id": "en-airplane-mode-on-a-flight",
@@ -1605,7 +1801,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/aviarezhim-v-samolete/",
+        "value": "низкая: тема не про трекер",
+        "difficulty": 5,
+        "why": "Синоним основного запроса про авиарежим — добавить формулировку в гайд airplane-mode."
+      }
     },
     {
       "id": "en-how-to-find-my-gate-for",
@@ -1622,7 +1825,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: гейт и его смена — главная Pro-фича (карточка + пуш)",
+        "difficulty": 4,
+        "why": "Та же интенция, что у нашего гайда how-to-find-your-gate; добавить формулировку «for my flight», блок про приложение авиакомпании, табло и пуш о назначении гейта."
+      }
     },
     {
       "id": "en-what-if-my-layover-is-too",
@@ -1639,7 +1849,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "низкая: длинная пересадка, Bordy только показывает время стыковки",
+        "difficulty": 4,
+        "why": "Редкий запрос; абзац в minimum-connection-time про длинную пересадку (больше 24 ч — уже stopover, транзитная виза, выход в город)."
+      }
     },
     {
       "id": "en-turbulence-meaning",
@@ -1656,7 +1873,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "низкая: словарный запрос",
+        "difficulty": 8,
+        "why": "Словари (Merriam-Webster, Cambridge) держат выдачу; авиационный смысл и так в turbulence-explained."
+      }
     },
     {
       "id": "en-how-to-find-my-gate-at",
@@ -1673,7 +1897,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: пассажир уже в аэропорту и ищет гейт — пуш о назначении/смене гейта решает задачу",
+        "difficulty": 4,
+        "why": "Та же страница how-to-find-your-gate; дописать раздел «в аэропорту»: табло FIDS, указатели, время до гейта в больших хабах (ATL, ORD, LHR)."
+      }
     },
     {
       "id": "en-online-check-in-flair",
@@ -1690,7 +1921,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос на сайт Flair",
+        "difficulty": 7,
+        "why": "Только строка в таблице авиакомпаний гайда online-check-in, отдельной страницы не стоит."
+      }
     },
     {
       "id": "en-how-many-miles-have-i-flown",
@@ -1707,7 +1945,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/skolko-kilometrov-ya-naletal/",
+        "value": "высокая: налёт и статистика — журнал перелётов Bordy",
+        "difficulty": 5,
+        "why": "Гайд how-many-miles-have-i-flown уже есть; добавить раздел по AAdvantage (lifetime miles в аккаунте American — это мили программы, а не реальное расстояние) и как посчитать фактический налёт."
+      }
     },
     {
       "id": "en-what-to-do-if-you-have",
@@ -1724,7 +1969,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/opozdal-na-stykovku/",
+        "value": "средняя: пуши о задержке первого рейса заранее предупреждают о риске стыковки",
+        "difficulty": 5,
+        "why": "Тактика при короткой пересадке (место ближе к выходу, ручная кладь, проверить гейт стыковки заранее) естественно дополняет гайд missed-connection."
+      }
     },
     {
       "id": "en-turbulence-dulles",
@@ -1741,7 +1993,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: новостной всплеск про инцидент у Dulles",
+        "difficulty": 8,
+        "why": "Новость, а не вечнозелёная тема; трафик сгорит за неделю."
+      }
     },
     {
       "id": "en-flight-logbook-app",
@@ -1758,7 +2017,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "низкая: запрос в основном пилотов (ForeFlight, LogTen), Bordy — журнал для пассажиров",
+        "difficulty": 6,
+        "why": "Пилотский логбук — чужая аудитория; пассажирскую часть закроет новая страница по flight log app."
+      }
     },
     {
       "id": "en-turbulence-east-coast",
@@ -1776,7 +2042,14 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: новости и погода по восточному побережью",
+        "difficulty": 8,
+        "why": "Новостной/погодный запрос без интенции отслеживать свой рейс."
+      }
     },
     {
       "id": "en-how-to-find-my-gate-number",
@@ -1793,7 +2066,3120 @@
       "impressions": 0,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: номер гейта — Pro-карточка и пуш о смене",
+        "difficulty": 4,
+        "why": "Дубль интенции how-to-find-your-gate; добавить формулировку «gate number» и где он написан (boarding pass, табло, приложение)."
+      }
+    },
+    {
+      "id": "es-retraso-de-vuelo-indemnizacion",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "retraso de vuelo indemnización",
+      "phrases": [
+        "retraso de vuelo indemnización",
+        "retraso vuelo indemnización vueling",
+        "retraso vuelo indemnización ryanair",
+        "retraso vuelo indemnización iberia",
+        "retraso vuelo indemnización europa",
+        "indemnización por retraso de vuelo american airlines",
+        "indemnización por retraso de vuelo copa airlines",
+        "indemnización por retraso de vuelo colombia",
+        "indemnización por retraso de vuelo air europa",
+        "indemnización por retraso de vuelo american airlines usa"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/zaderzhka-reysa-v-evrope/",
+        "value": "высокая — пассажир с задержкой, пуши о задержке и журнал как доказательство",
+        "difficulty": 9,
+        "why": "Дубль гайда по Регламенту 261/2004 — дополнить es-версию разделами Vueling/Ryanair/Iberia/Air Europa, AESA и короткой справкой по LatAm (Colombia, Copa, вылеты из США без компенсации); выдачу держат AirHelp, Reclamador, OCU."
+      }
+    },
+    {
+      "id": "es-estado-de-vuelos",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "estado de vuelos",
+      "phrases": [
+        "estado de vuelos",
+        "estado de vuelos iberia hoy",
+        "estado de vuelos vueling",
+        "estado de vuelo iberia",
+        "estado de vuelos en tiempo real",
+        "estado de vuelo binter",
+        "estado de vuelo air europa",
+        "estado de vuelo avianca",
+        "estado de vuelo ryanair",
+        "estado de vuelos iberia express hoy"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "new",
+        "value": "высокая — человек проверяет статус рейса, это ровно то, что делает трекер",
+        "difficulty": 9,
+        "why": "Хаб «estado de vuelo en tiempo real» с разделами Iberia/Iberia Express/Vueling/Ryanair/Air Europa/Binter/Avianca (где смотреть, что значат статусы); топ заняты AENA и авиакомпаниями, берём длинным хвостом."
+      }
+    },
+    {
+      "id": "es-equipaje-de-mano-medidas",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje de mano medidas",
+      "phrases": [
+        "equipaje de mano medidas",
+        "equipaje de mano medidas vueling",
+        "equipaje de mano medidas iberia",
+        "equipaje de mano medidas ryanair",
+        "equipaje de mano medidas air europa",
+        "equipaje de mano medidas y peso",
+        "equipaje de mano medidas avianca",
+        "equipaje de mano medidas latam",
+        "equipaje de mano medidas aeromexico",
+        "equipaje de mano medidas jetsmart"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "new",
+        "value": "низкая — справочный трафик о багаже, к трекеру не ведёт",
+        "difficulty": 8,
+        "why": "Большой спрос и нет нашей страницы, но таблицы размеров по Vueling/Ryanair/Iberia/Avianca/LATAM/Aeroméxico/JetSMART быстро устаревают, а конверсия в трекер слабая."
+      }
+    },
+    {
+      "id": "es-escala-corta-y-escala-larga",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "escala corta y escala larga",
+      "phrases": [
+        "escala corta y escala larga",
+        "escala corta y escala larga guitarra",
+        "escala corta",
+        "escala corta bajo",
+        "escala corta y larga numeros",
+        "escala corta guitarra",
+        "escala corta numeros",
+        "escala corta en ingles",
+        "escala corta de empatía ece"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — музыка и системы счисления",
+        "difficulty": 3,
+        "why": "Про мензуру гитары и длинную/короткую шкалу чисел, не про пересадки."
+      }
+    },
+    {
+      "id": "es-donde-esta-mi-avion",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "dónde está mi avión",
+      "phrases": [
+        "dónde está mi avión",
+        "dónde está mi avión ahora",
+        "pepsi dónde está mi avión resumen",
+        "pepsi dónde está mi avión ver online",
+        "pepsi dónde está mi avión netflix 2022",
+        "pepsi dónde está mi avión filmaffinity",
+        "pepsi dónde está mi avión wikipedia",
+        "videos de pepsi dónde está mi avión",
+        "pepsi dónde está mi avión dónde ver"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая — «где мой самолёт сейчас» это фича Pro (входящий борт)",
+        "difficulty": 5,
+        "why": "Есть страница про входящий борт — подтянуть es-версию под «dónde está mi avión ahora»; хвост про документалку Pepsi игнорировать."
+      }
+    },
+    {
+      "id": "es-aplicacion-para-seguir-vuelos-en-tiempo",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "aplicación para seguir vuelos en tiempo real gratis",
+      "phrases": [
+        "aplicación para seguir vuelos en tiempo real gratis",
+        "aplicación para seguir vuelos",
+        "seguir un vuelo en tiempo real",
+        "aplicación para seguir vuelos en tiempo real",
+        "aplicacion para seguir vuelos gratis",
+        "aplicación para seguir vuelos en tiempo real gratis en español",
+        "seguir un vuelo en tiempo real gratis"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "очень высокая — коммерческий интент «приложение для отслеживания рейсов», прямой вход в установку",
+        "difficulty": 7,
+        "why": "Подборка приложений (Bordy, Flighty, Flightradar24, FlightAware, приложения Iberia/Avianca) с честным «что бесплатно» — у нас нет такой es-страницы, а versus-страницы лишь сравнивают попарно."
+      }
+    },
+    {
+      "id": "es-vuelo-cancelado-que-hacer",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "vuelo cancelado que hacer",
+      "phrases": [
+        "vuelo cancelado que hacer",
+        "flybondi vuelo cancelado que hacer",
+        "vueling vuelo cancelado que hacer",
+        "vuelo cancelado avianca que hacer",
+        "vuelo cancelado ryanair que hacer",
+        "vuelo cancelado iberia que hacer"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/otmenili-reys-chto-delat/",
+        "value": "средняя — пассажир уже в проблеме, пуши об отмене полезны на следующий раз",
+        "difficulty": 8,
+        "why": "Дубль гайда об отмене рейса — добавить в es-версию разделы Vueling/Ryanair/Iberia/Avianca/Flybondi и права в Аргентине/Колумбии."
+      }
+    },
+    {
+      "id": "es-equipaje-perdido-iberia",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje perdido iberia",
+      "phrases": [
+        "equipaje perdido iberia",
+        "equipaje perdido",
+        "equipaje perdido iberia seguimiento",
+        "equipaje perdido iberia telefono"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая — Bordy показывает ленту, но не ищет багаж",
+        "difficulty": 7,
+        "why": "Дубль гайда о потерянном багаже — добавить раздел Iberia (PIR, WorldTracer, сроки); официальная страница Iberia в топе."
+      }
+    },
+    {
+      "id": "es-seguir-un-vuelo-en-directo",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "seguir un vuelo en directo",
+      "phrases": [
+        "seguir un vuelo en directo",
+        "seguir un vuelo",
+        "aplicación para seguir vuelos en directo"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/kak-rabotaet-otslezhivanie-reysov/",
+        "value": "высокая — отслеживание рейса в реальном времени, в т.ч. чужого",
+        "difficulty": 7,
+        "why": "Информационный запрос «как следить за рейсом онлайн» ложится на гайд о том, как работает отслеживание; подборка приложений — отдельно в es-aplicaci-n-para-seguir-vuelos-en, чтобы не каннибализировать."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-de-mi-vuelo",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque de mi vuelo",
+      "phrases": [
+        "puerta de embarque de mi vuelo",
+        "puerta de embarque"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая — гейт и его смена это ключевая фича Bordy",
+        "difficulty": 5,
+        "why": "Тема уже покрыта гайдом про гейт — усилить es-версию под «puerta de embarque de mi vuelo» и добавить блоки по Barajas и El Prat."
+      }
+    },
+    {
+      "id": "es-modo-avion-en-el-avion",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "modo avión en el avión",
+      "phrases": [
+        "modo avión en el avión",
+        "modo avión para que sirve en el avión"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/aviarezhim-v-samolete/",
+        "value": "низкая — тема вне приложения",
+        "difficulty": 6,
+        "why": "Дубль гайда про авиарежим — только проверить es-формулировки под запрос."
+      }
+    },
+    {
+      "id": "es-facturacion-online-ryanair",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online ryanair",
+      "phrases": [
+        "facturación online ryanair",
+        "facturación online"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя — Bordy пушит открытие регистрации за 24 ч",
+        "difficulty": 8,
+        "why": "Дубль гайда про онлайн-регистрацию — добавить блок Ryanair (окно, платная регистрация в аэропорту), официальный сайт Ryanair в топе не сдвинуть."
+      }
+    },
+    {
+      "id": "es-aplicacion-para-seguir-vuelos-en-vivo",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "aplicacion para seguir vuelos en vivo",
+      "phrases": [
+        "aplicacion para seguir vuelos en vivo",
+        "aplicacion para seguir vuelos de avion",
+        "aplicacion para seguir vuelos internacionales",
+        "aplicacion para seguir vuelos comerciales"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "очень высокая, но это тот же кластер",
+        "difficulty": 7,
+        "why": "Дубль es-aplicaci-n-para-seguir-vuelos-en — фразы (en vivo, internacionales, comerciales) забрать туда, отдельная страница каннибализирует."
+      }
+    },
+    {
+      "id": "es-turbulencias-en-la-oficina",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias en la oficina",
+      "phrases": [
+        "turbulencias en la oficina",
+        "turbulencias en la oficina reparto"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — сериал",
+        "difficulty": 5,
+        "why": "Ищут сериал и его актёров."
+      }
+    },
+    {
+      "id": "es-equipaje-perdido-hello-kitty-island-adventure",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje perdido hello kitty island adventure",
+      "phrases": [
+        "equipaje perdido hello kitty island adventure",
+        "equipaje perdido keroppi hello kitty island adventure"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — квест в игре",
+        "difficulty": 3,
+        "why": "Задание в игре Hello Kitty Island Adventure."
+      }
+    },
+    {
+      "id": "es-equipaje-perdido-vueling",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje perdido vueling",
+      "phrases": [
+        "equipaje perdido vueling"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая — поиск багажа Bordy не делает",
+        "difficulty": 7,
+        "why": "Раздел про Vueling в гайде о потерянном багаже."
+      }
+    },
+    {
+      "id": "es-facturacion-online-lidl",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online lidl",
+      "phrases": [
+        "facturación online lidl"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — счета-фактуры магазина",
+        "difficulty": 3,
+        "why": "«Facturación» в смысле выставления счёта Lidl, не регистрация на рейс."
+      }
+    },
+    {
+      "id": "es-turbulencias-avion",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias avion",
+      "phrases": [
+        "turbulencias avion"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая — тема вне приложения, только упоминание пушей",
+        "difficulty": 6,
+        "why": "Уже есть гайд про турбулентность — подтянуть es-версию под «turbulencias avión»."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-en-ingles",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque en ingles",
+      "phrases": [
+        "puerta de embarque en ingles"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — запрос на перевод слова",
+        "difficulty": 3,
+        "why": "Ищут перевод «boarding gate», пассажирского интента нет."
+      }
+    },
+    {
+      "id": "es-donde-esta-mi-avion-pepsi",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "donde está mi avión pepsi",
+      "phrases": [
+        "donde está mi avión pepsi"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — документальный сериал Netflix",
+        "difficulty": 5,
+        "why": "Это сериал Netflix «Pepsi, ¿dónde está mi avión?», не трекинг рейса."
+      }
+    },
+    {
+      "id": "es-facturacion-online-iberia",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online iberia",
+      "phrases": [
+        "facturación online iberia"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя — пуш об открытии регистрации",
+        "difficulty": 7,
+        "why": "Блок про Iberia в es-версии гайда об онлайн-регистрации."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-vueling",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque vueling",
+      "phrases": [
+        "puerta de embarque vueling"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая — гейт и его смена у Vueling",
+        "difficulty": 5,
+        "why": "Раздел про Vueling/El Prat в es-версии гайда о гейте."
+      }
+    },
+    {
+      "id": "es-seguir-un-vuelo-de-iberia",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "seguir un vuelo de iberia",
+      "phrases": [
+        "seguir un vuelo de iberia"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "высокая, но через хаб статусов",
+        "difficulty": 8,
+        "why": "Не отдельная страница: раздел Iberia в es-estado-de-vuelos (тонкая страница проиграет «estado de vuelo» на iberia.com)."
+      }
+    },
+    {
+      "id": "es-equipaje-perdido-air-europa",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje perdido air europa",
+      "phrases": [
+        "equipaje perdido air europa"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая — поиск багажа Bordy не делает",
+        "difficulty": 7,
+        "why": "Раздел про Air Europa в гайде о потерянном багаже."
+      }
+    },
+    {
+      "id": "es-escala-cortadores",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "escala cortadores",
+      "phrases": [
+        "escala cortadores"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — инструменты",
+        "difficulty": 3,
+        "why": "Не авиационная тема."
+      }
+    },
+    {
+      "id": "es-turbulencias-vuelos",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias vuelos",
+      "phrases": [
+        "turbulencias vuelos"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая — тема вне приложения",
+        "difficulty": 6,
+        "why": "Синоним es-turbulencias-avion, та же страница."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-barajas",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque barajas",
+      "phrases": [
+        "puerta de embarque barajas"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая — когда объявляют гейт в Мадрид-Барахас",
+        "difficulty": 5,
+        "why": "Блок про табло и время объявления гейта в Barajas (T4/T4S) внутри гайда о гейте."
+      }
+    },
+    {
+      "id": "es-seguir-un-vuelo-de-ryanair",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "seguir un vuelo de ryanair",
+      "phrases": [
+        "seguir un vuelo de ryanair"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "высокая, но через хаб статусов",
+        "difficulty": 8,
+        "why": "Не отдельная страница: раздел Ryanair в es-estado-de-vuelos."
+      }
+    },
+    {
+      "id": "es-facturacion-online-arca",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online arca",
+      "phrases": [
+        "facturación online arca"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — налоговая Аргентины",
+        "difficulty": 3,
+        "why": "Электронные счета в ARCA (бывш. AFIP), не авиация."
+      }
+    },
+    {
+      "id": "es-turbulencias-en-ingles",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias en ingles",
+      "phrases": [
+        "turbulencias en ingles"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — запрос на перевод слова",
+        "difficulty": 3,
+        "why": "Ищут перевод «turbulence»."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-en-aleman",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque en aleman",
+      "phrases": [
+        "puerta de embarque en aleman"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — запрос на перевод слова",
+        "difficulty": 3,
+        "why": "Ищут перевод на немецкий, пассажирского интента нет."
+      }
+    },
+    {
+      "id": "es-seguir-un-vuelo-de-avianca",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "seguir un vuelo de avianca",
+      "phrases": [
+        "seguir un vuelo de avianca"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "высокая, но через хаб статусов",
+        "difficulty": 8,
+        "why": "Не отдельная страница: раздел Avianca в es-estado-de-vuelos (LatAm-аудитория)."
+      }
+    },
+    {
+      "id": "es-equipaje-perdido-aeropuerto-barcelona",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "equipaje perdido aeropuerto barcelona",
+      "phrases": [
+        "equipaje perdido aeropuerto barcelona"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая — поиск багажа Bordy не делает",
+        "difficulty": 6,
+        "why": "Блок про стойки потерянного багажа в El Prat внутри гайда."
+      }
+    },
+    {
+      "id": "es-facturacion-online-sgco",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online sgco",
+      "phrases": [
+        "facturación online sgco"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — бухгалтерский сервис",
+        "difficulty": 3,
+        "why": "Сервис выставления счетов, не регистрация на рейс."
+      }
+    },
+    {
+      "id": "es-turbulencias-2025",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias 2025",
+      "phrases": [
+        "turbulencias 2025"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — новостной запрос за прошлый год",
+        "difficulty": 7,
+        "why": "Новости об инцидентах 2025 года, на декабрь 2026 уже не актуально и не наш формат."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-iberia",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque iberia",
+      "phrases": [
+        "puerta de embarque iberia"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая — гейт Iberia в T4 Barajas объявляют поздно, пуш о гейте решает задачу",
+        "difficulty": 5,
+        "why": "Раздел про Iberia в es-версии гайда о гейте, не отдельная страница."
+      }
+    },
+    {
+      "id": "es-seguir-un-vuelo-de-vueling",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "seguir un vuelo de vueling",
+      "phrases": [
+        "seguir un vuelo de vueling"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "reject",
+        "value": "высокая, но через хаб статусов",
+        "difficulty": 8,
+        "why": "Не отдельная страница: раздел Vueling в es-estado-de-vuelos."
+      }
+    },
+    {
+      "id": "es-facturacion-online-afip",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "facturación online afip",
+      "phrases": [
+        "facturación online afip"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — налоговая Аргентины",
+        "difficulty": 3,
+        "why": "Электронные счета AFIP, не авиация."
+      }
+    },
+    {
+      "id": "es-turbulencias-pelicula",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "turbulencias pelicula",
+      "phrases": [
+        "turbulencias pelicula"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет — фильм",
+        "difficulty": 5,
+        "why": "Ищут фильм, не перелёты."
+      }
+    },
+    {
+      "id": "es-puerta-de-embarque-barcelona",
+      "locale": "es",
+      "kind": "list",
+      "mainQuery": "puerta de embarque barcelona",
+      "phrases": [
+        "puerta de embarque barcelona"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая — когда объявляют гейт в El Prat",
+        "difficulty": 5,
+        "why": "Блок про El Prat (T1/T2) внутри гайда о гейте."
+      }
+    },
+    {
+      "id": "de-flugverspaetung-entschaedigung",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugverspätung entschädigung",
+      "phrases": [
+        "flugverspätung entschädigung",
+        "flugverspätung entschädigung ab wann",
+        "flugverspätung entschädigung 3 stunden",
+        "flugverspätung entschädigung 2 stunden",
+        "flugverspätung entschädigung beantragen",
+        "flugverspätung entschädigung pauschalreise",
+        "flugverspätung entschädigung tabelle",
+        "flugverspätung entschädigung frist",
+        "flugverspätung entschädigung 1 stunde",
+        "flugverspätung entschädigung bester anbieter"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/zaderzhka-reysa-v-evrope/",
+        "value": "высокая: пассажир с задержкой — free-пуши о задержке, карточка хранит плановое/фактическое время для претензии",
+        "difficulty": 9,
+        "why": "DE-версия гайда по EU 261 уже есть — дополнить кластером «ab wann / 2–3 Stunden / Tabelle / Frist / Pauschalreise», в топе Flightright, AirHelp, Verbraucherzentrale"
+      }
+    },
+    {
+      "id": "de-flug-annulliert-was-tun",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flug annulliert was tun",
+      "phrases": [
+        "flug annulliert was tun",
+        "eurowings flug annulliert was tun",
+        "lufthansa flug annulliert was tun",
+        "easyjet flug annulliert was tun",
+        "pauschalreise flug annulliert was tun",
+        "klm flug annulliert was tun",
+        "emirates flug annulliert was tun",
+        "condor flug annulliert was tun",
+        "ryanair flug annulliert was tun",
+        "swiss flug annulliert was tun"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/otmenili-reys-chto-delat/",
+        "value": "высокая: пуш об отмене приходит раньше письма авиакомпании",
+        "difficulty": 7,
+        "why": "страница есть — добавить блоки по Lufthansa, Eurowings, Condor, Ryanair, easyJet, SWISS и Pauschalreise"
+      }
+    },
+    {
+      "id": "de-gate-herausfinden",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gate herausfinden",
+      "phrases": [
+        "gate herausfinden",
+        "gate herausfinden online",
+        "gate herausfinden münchen",
+        "gate herausfinden ber",
+        "gate herausfinden flug",
+        "flug gate herausfinden frankfurt",
+        "gate nummer herausfinden",
+        "ryanair gate herausfinden",
+        "eurowings gate herausfinden",
+        "condor gate herausfinden"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 10,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "максимальная: прямой сценарий Pro — гейт на карточке и пуш о назначении/смене",
+        "difficulty": 4,
+        "why": "гайд про гейт уже есть — добавить MUC, FRA, BER, Ryanair/Eurowings и «online»; конкуренция низкая"
+      }
+    },
+    {
+      "id": "de-flug-verfolgen",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flug verfolgen",
+      "phrases": [
+        "flug verfolgen",
+        "flug verfolgen live",
+        "flug verfolgen mit flugnummer",
+        "flug verfolgen frankfurt",
+        "flug verfolgen düsseldorf",
+        "flug verfolgen lufthansa",
+        "flug verfolgen eurowings",
+        "flug verfolgen echtzeit",
+        "flug verfolgen münchen",
+        "flug verfolgen live kostenlos"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 9,
+      "strategy": {
+        "action": "new",
+        "value": "максимальная: прямой запрос на трекинг рейса по номеру, в т.ч. чужого",
+        "difficulty": 8,
+        "why": "ядро продукта и отдельный интент «mit Flugnummer / live / kostenlos», в выдаче FR24, FlightAware и аэропорты — брать how-to углом, а не картой"
+      }
+    },
+    {
+      "id": "de-handgepaeck-masse",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "handgepäck maße",
+      "phrases": [
+        "handgepäck maße",
+        "handgepäck maße lufthansa",
+        "handgepäck maße ryanair",
+        "handgepäck maße eurowings",
+        "handgepäck maße condor",
+        "handgepäck maße easyjet",
+        "handgepäck maße wizzair",
+        "handgepäck maße koffer",
+        "handgepäck maße lufthansa 2026",
+        "handgepäck maße eurowings 2026"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "new",
+        "value": "низкая: пассажир собирается в поездку, но к трекеру не ведёт",
+        "difficulty": 8,
+        "why": "большой спрос, но справочник о багаже далёк от трекера, а выдача забита авиакомпаниями, Check24 и магазинами чемоданов — делать в последнюю очередь"
+      }
+    },
+    {
+      "id": "de-wo-ist-mein-flugzeug",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "wo ist mein flugzeug",
+      "phrases": [
+        "wo ist mein flugzeug",
+        "wo ist mein flugzeug jetzt",
+        "wo ist mein flugzeug gerade app",
+        "wo ist mein flugzeug lang geflogen",
+        "wo ist mein flugzeug vorher",
+        "flightaware wo ist mein flugzeug",
+        "wo ist mein sitzplatz im flugzeug",
+        "wo ist mein sitz im flugzeug",
+        "gta 5 wo ist mein flugzeug"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 9,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая: Pro показывает, где сейчас входящий борт — ранний сигнал задержки",
+        "difficulty": 4,
+        "why": "страница «где мой самолёт» уже есть в de — дополнить «jetzt / vorher / App»; хвосты про сиденье и GTA 5 игнорировать"
+      }
+    },
+    {
+      "id": "de-flugmodus-im-flugzeug",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugmodus im flugzeug",
+      "phrases": [
+        "flugmodus im flugzeug",
+        "flugmodus im flugzeug pflicht",
+        "flugmodus im flugzeug vergessen",
+        "flugmodus im flugzeug nötig",
+        "flugmodus im flugzeug ausschalten",
+        "flugmodus im flugzeug einschalten",
+        "flugmodus im flugzeug eurowings",
+        "flugmodus im flugzeug bluetooth",
+        "flugmodus im flugzeug wichtig"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/aviarezhim-v-samolete/",
+        "value": "низкая: тема не про трекер",
+        "difficulty": 5,
+        "why": "гайд об авиарежиме есть в de — поправить под «Pflicht / vergessen / Bluetooth / Eurowings»"
+      }
+    },
+    {
+      "id": "de-flug-tracker-app",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flug tracker app",
+      "phrases": [
+        "flug tracker app",
+        "flug tracker app kostenlos",
+        "flug tracker app iphone",
+        "flug tracker app test",
+        "flug tracker apps",
+        "beste flug tracker app"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "максимальная: коммерческий запрос выбора приложения, iPhone",
+        "difficulty": 7,
+        "why": "listicle «beste Flug-Tracker-App (iPhone) 2026» с честным сравнением Flighty/FR24/App in the Air — своих сравнений по одному конкуренту мало для этого интента"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-lufthansa",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren lufthansa",
+      "phrases": [
+        "gepäck verloren lufthansa",
+        "gepäck verloren",
+        "gepäck verloren db",
+        "gepäck verloren lufthansa erstattung"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя: Pro-лента выдачи багажа и её пуш, но Bordy багаж не ищет",
+        "difficulty": 6,
+        "why": "гайд о потерянном багаже есть — добавить раздел Lufthansa (WorldTracer, PIR, сроки)"
+      }
+    },
+    {
+      "id": "de-online-check-in-eurowings",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in eurowings",
+      "phrases": [
+        "online check-in eurowings",
+        "online check-in"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя: free-пуш об открытии регистрации за 24 ч",
+        "difficulty": 8,
+        "why": "навигационный запрос на eurowings.com — добавить таблицу открытия регистрации по авиакомпаниям DACH в общий гайд"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-entschaedigung",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren entschädigung",
+      "phrases": [
+        "gepäck verloren entschädigung",
+        "gepäck verloren flug entschädigung"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя: пассажир после рейса, связь с трекером слабая",
+        "difficulty": 6,
+        "why": "дополнить существующий гайд суммами Монреальской конвенции (1288 SZR) и сроками 7/21 день"
+      }
+    },
+    {
+      "id": "de-turbulenzen-vorhersage",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen vorhersage",
+      "phrases": [
+        "turbulenzen vorhersage",
+        "turbulenzen vorhersage turbli"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: Bordy турбулентность не показывает",
+        "difficulty": 5,
+        "why": "гайд о турбулентности есть — добавить абзац о прогнозах (Turbli и т.п.)"
+      }
+    },
+    {
+      "id": "de-online-check-in-discover-airlines-deutsch",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in discover airlines deutsch",
+      "phrases": [
+        "online check-in discover airlines deutsch",
+        "online check-in emirates deutsch"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос",
+        "difficulty": 7,
+        "why": "строка в таблице авиакомпаний общего гайда по онлайн-регистрации"
+      }
+    },
+    {
+      "id": "de-flugstatus-lufthansa",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus lufthansa",
+      "phrases": [
+        "flugstatus lufthansa"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: человек проверяет статус рейса — ровно задача трекера",
+        "difficulty": 8,
+        "why": "гайд «Lufthansa Flugstatus prüfen» (статусы, задержки, пуши, чужой рейс); официальный сайт в топе, брать длинным хвостом"
+      }
+    },
+    {
+      "id": "de-online-check-in-sunexpress",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in sunexpress",
+      "phrases": [
+        "online check-in sunexpress"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос",
+        "difficulty": 7,
+        "why": "строка в таблице авиакомпаний общего гайда по онлайн-регистрации"
+      }
+    },
+    {
+      "id": "de-flugstatus-eurowings",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus eurowings",
+      "phrases": [
+        "flugstatus eurowings"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: прямая проверка статуса рейса",
+        "difficulty": 7,
+        "why": "гайд «Eurowings Flugstatus» по шаблону Lufthansa; у лоукостера слабее собственные статусы — шанс выше"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-eurowings",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren eurowings",
+      "phrases": [
+        "gepäck verloren eurowings"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя: Pro-лента багажа, но не поиск",
+        "difficulty": 6,
+        "why": "добавить раздел Eurowings в гайд о потерянном багаже"
+      }
+    },
+    {
+      "id": "de-turbulenzen-flug",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen flug",
+      "phrases": [
+        "turbulenzen flug"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: аэрофобы, Bordy только рядом",
+        "difficulty": 6,
+        "why": "тот же интент, что гайд о турбулентности в de"
+      }
+    },
+    {
+      "id": "de-flug-tracker-apple",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flug tracker apple",
+      "phrases": [
+        "flug tracker apple"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: пользователи iPhone ищут трекер — целевая аудитория",
+        "difficulty": 4,
+        "why": "отдельный интент: встроенный трекинг iOS (Spotlight/Nachrichten/Mail) и где нужен отдельный трекер; выдача слабая"
+      }
+    },
+    {
+      "id": "de-flugstatus-condor",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus condor",
+      "phrases": [
+        "flugstatus condor"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: туристы-отпускники следят за статусом",
+        "difficulty": 7,
+        "why": "гайд «Condor Flugstatus» по шаблону авиакомпании, конкуренция ниже Lufthansa"
+      }
+    },
+    {
+      "id": "de-online-check-in-condor",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in condor",
+      "phrases": [
+        "online check-in condor"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя: free-пуш о регистрации",
+        "difficulty": 7,
+        "why": "строка в таблице авиакомпаний общего гайда по онлайн-регистрации"
+      }
+    },
+    {
+      "id": "de-turbulenzen-flugzeug",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen flugzeug",
+      "phrases": [
+        "turbulenzen flugzeug"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: тема не про трекер",
+        "difficulty": 6,
+        "why": "синоним — закрывается существующим гайдом о турбулентности"
+      }
+    },
+    {
+      "id": "de-flugstatus-live",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus live",
+      "phrases": [
+        "flugstatus live"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/kak-rabotaet-otslezhivanie-reysov/",
+        "value": "максимальная: живой статус рейса",
+        "difficulty": 8,
+        "why": "гайд «как работает отслеживание» есть в de — усилить под «live / Echtzeit» и связать с новой страницей «flug verfolgen», чтобы не плодить дубль"
+      }
+    },
+    {
+      "id": "de-online-check-in-lufthansa",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in lufthansa",
+      "phrases": [
+        "online check-in lufthansa"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя: free-пуш о регистрации за 24 ч",
+        "difficulty": 8,
+        "why": "навигационный запрос на lufthansa.com — строка в таблице общего гайда"
+      }
+    },
+    {
+      "id": "de-turbulenzen-radar",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen radar",
+      "phrases": [
+        "turbulenzen radar"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая: Bordy турбулентность не показывает",
+        "difficulty": 6,
+        "why": "добавить в гайд о турбулентности абзац про карты турбулентности"
+      }
+    },
+    {
+      "id": "de-flugstatus-sunexpress",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus sunexpress",
+      "phrases": [
+        "flugstatus sunexpress"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "new",
+        "value": "высокая по интенту, узкий объём (Турция/отпуск)",
+        "difficulty": 6,
+        "why": "гайд «SunExpress Flugstatus», стыкуется с DE-страницей о задержках в Турции"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-flug",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren flug",
+      "phrases": [
+        "gepäck verloren flug"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя",
+        "difficulty": 6,
+        "why": "синоним — закрывается гайдом о потерянном багаже"
+      }
+    },
+    {
+      "id": "de-turbulenzen-englisch",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen englisch",
+      "phrases": [
+        "turbulenzen englisch"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: запрос перевода слова",
+        "difficulty": 2,
+        "why": "запрос перевода, пассажиров не приводит"
+      }
+    },
+    {
+      "id": "de-flugstatus-pruefen",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus prüfen",
+      "phrases": [
+        "flugstatus prüfen"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 9,
+      "strategy": {
+        "action": "new",
+        "value": "максимальная: проверка статуса рейса — ядро трекера",
+        "difficulty": 7,
+        "why": "хаб «Flugstatus prüfen»: по номеру, что значат статусы (verspätet, annulliert, Gate geschlossen), как получать пуши; ссылки на страницы авиакомпаний"
+      }
+    },
+    {
+      "id": "de-turbulenzen-film",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen film",
+      "phrases": [
+        "turbulenzen film"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: фильм",
+        "difficulty": 1,
+        "why": "кино, а не перелёт"
+      }
+    },
+    {
+      "id": "de-flugstatus-ryanair",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus ryanair",
+      "phrases": [
+        "flugstatus ryanair"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: статус рейса, отпускники",
+        "difficulty": 7,
+        "why": "гайд «Ryanair Flugstatus» по шаблону авиакомпании; у Ryanair нет внятной страницы статусов — шанс выйти в топ"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-flughafen-frankfurt",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren flughafen frankfurt",
+      "phrases": [
+        "gepäck verloren flughafen frankfurt"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя: Pro-лента багажа",
+        "difficulty": 5,
+        "why": "раздел FRA (Lost & Found, Gepäckermittlung) в гайде о потерянном багаже"
+      }
+    },
+    {
+      "id": "de-online-check-in-tuifly",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in tuifly",
+      "phrases": [
+        "online check-in tuifly"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: навигационный запрос",
+        "difficulty": 7,
+        "why": "строка в таблице авиакомпаний общего гайда по онлайн-регистрации"
+      }
+    },
+    {
+      "id": "de-flugstatus-muenchen",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus münchen",
+      "phrases": [
+        "flugstatus münchen"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "new",
+        "value": "средняя: встречающие и вылетающие из MUC, трекинг чужого рейса",
+        "difficulty": 8,
+        "why": "гайд «Flugstatus München» (Ankunft/Abflug, встреча родственника); в топе munich-airport.de — брать сценарием «встретить рейс»"
+      }
+    },
+    {
+      "id": "de-gepaeck-verloren-erstattung",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "gepäck verloren erstattung",
+      "phrases": [
+        "gepäck verloren erstattung"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя",
+        "difficulty": 6,
+        "why": "синоним «Entschädigung» — тот же гайд о потерянном багаже"
+      }
+    },
+    {
+      "id": "de-online-check-in-air-cairo",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in air cairo",
+      "phrases": [
+        "online check-in air cairo"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: узкий навигационный запрос",
+        "difficulty": 6,
+        "why": "строка в таблице авиакомпаний общего гайда, отдельная страница не нужна"
+      }
+    },
+    {
+      "id": "de-turbulenzen-und-andere-katastrophen",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "turbulenzen und andere katastrophen",
+      "phrases": [
+        "turbulenzen und andere katastrophen"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: фильм/книга",
+        "difficulty": 1,
+        "why": "название произведения, не про перелёты"
+      }
+    },
+    {
+      "id": "de-flugstatus-frankfurt",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "flugstatus frankfurt",
+      "phrases": [
+        "flugstatus frankfurt"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "new",
+        "value": "средняя: встречающие и вылетающие из FRA",
+        "difficulty": 8,
+        "why": "гайд «Flugstatus Frankfurt» по шаблону MUC; frankfurt-airport.com доминирует, брать сценарием встречи"
+      }
+    },
+    {
+      "id": "de-wo-kommt-mein-flugzeug-her",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "wo kommt mein flugzeug her",
+      "phrases": [
+        "wo kommt mein flugzeug her"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая: Pro — откуда летит входящий борт, ранний сигнал задержки",
+        "difficulty": 3,
+        "why": "тот же интент, что у страницы «где сейчас мой самолёт» — добавить в неё раздел «woher kommt mein Flugzeug»"
+      }
+    },
+    {
+      "id": "de-online-check-in-pegasus",
+      "locale": "de",
+      "kind": "list",
+      "mainQuery": "online check-in pegasus",
+      "phrases": [
+        "online check-in pegasus"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "низкая: узкий навигационный запрос",
+        "difficulty": 6,
+        "why": "строка в таблице авиакомпаний общего гайда"
+      }
+    },
+    {
+      "id": "fr-retard-de-vol-indemnisation",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "retard de vol indemnisation",
+      "phrases": [
+        "retard de vol indemnisation",
+        "retard de vol indemnisation canada",
+        "retard de vol indemnisation air france",
+        "retard de vol indemnisation easyjet",
+        "retard de vol indemnisation ryanair",
+        "retard de vol indemnisation brussels airlines",
+        "retard de vol indemnisation air canada",
+        "retard de vol indemnisation air transat",
+        "retard de vol indemnisation transavia",
+        "retard de vol indemnisation volotea"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "update:/ru/zaderzhka-reysa-v-evrope/",
+        "value": "высокая: пассажир с задержкой, которому нужны точные фактические времена для претензии",
+        "difficulty": 9,
+        "why": "Тема покрыта страницей про задержку по правилам ЕС (CE 261); дописать блоки Air France/easyJet/Ryanair/Transavia/Volotea/Brussels Airlines и отдельный раздел Канада (RPPA, Air Canada, Air Transat) для Квебека; топ плотно занят AirHelp/Flightright/service-public."
+      }
+    },
+    {
+      "id": "fr-vol-annule-que-faire",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "vol annulé que faire",
+      "phrases": [
+        "vol annulé que faire",
+        "vol annulé que faire easyjet",
+        "vol raté que faire",
+        "vol retour annulé que faire",
+        "vol annule transavia que faire",
+        "volotea vol annule que faire",
+        "vol lufthansa annulé que faire",
+        "vol annulé greve que faire",
+        "vol annulé ryanair que faire",
+        "vol emirates annule que faire"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/otmenili-reys-chto-delat/",
+        "value": "высокая: отменённый рейс — момент, когда ценен пуш об отмене",
+        "difficulty": 7,
+        "why": "Дублирует нашу страницу «рейс отменили, что делать»; расширить под забастовки (grève) во Франции и easyJet/Transavia/Volotea/Ryanair, «vol raté» — отдельным абзацем."
+      }
+    },
+    {
+      "id": "fr-statut-de-vol",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "statut de vol",
+      "phrases": [
+        "statut de vol",
+        "statut de vol volotea",
+        "statut de vol air france",
+        "statut de vol transavia",
+        "statut de vol tunisair",
+        "statut de vol easyjet",
+        "statut de vol ryanair",
+        "statut de vol brussels airlines",
+        "statut de vol air arabia",
+        "statut de vol air algerie"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 8,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: человек проверяет статус своего рейса — ровно то, что Bordy делает с пушами",
+        "difficulty": 8,
+        "why": "Отдельной страницы о статусах рейса нет: расшифровка статусов (retardé, annulé, dérouté, embarquement) + где смотреть у Air France/Transavia/easyJet/Ryanair; в топе сайты авиакомпаний и агрегаторы, берём глоссарием."
+      }
+    },
+    {
+      "id": "fr-suivre-un-vol",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "suivre un vol",
+      "phrases": [
+        "suivre un vol",
+        "suivre un vol en direct",
+        "suivre un vol en direct gratuitement",
+        "suivre un vol d'avion en direct",
+        "suivre un vol transavia en direct",
+        "suivre un vol air france en direct",
+        "suivre un vol easyjet en direct",
+        "suivre un vol en direct sur une carte",
+        "suivre un vol en direct gratuitement air france",
+        "suivre un vol en temps reel"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/kak-rabotaet-otslezhivanie-reysov/",
+        "value": "высокая по интенту, но запрос «en direct sur une carte» тянет к Flightradar24",
+        "difficulty": 8,
+        "why": "Пересекается со страницей о том, как работает отслеживание рейсов, и с альтернативой FR24; добавить как-то-раздел «suivre un vol en direct gratuitement» и честно сказать, что живой карты в Bordy нет."
+      }
+    },
+    {
+      "id": "fr-enregistrement-en-ligne",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "enregistrement en ligne",
+      "phrases": [
+        "enregistrement en ligne",
+        "enregistrement en ligne air france",
+        "enregistrement en ligne transavia",
+        "enregistrement en ligne cerballiance",
+        "enregistrement en ligne easyjet",
+        "enregistrement en ligne royal air maroc",
+        "enregistrement en ligne tunisair",
+        "enregistrement en ligne volotea",
+        "enregistrement en ligne air austral",
+        "enregistrement en ligne air algerie"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/onlayn-registratsiya-na-reys/",
+        "value": "средняя: пуш «регистрация открыта» бесплатный",
+        "difficulty": 7,
+        "why": "Дублирует страницу об онлайн-регистрации; добавить сроки Air France/Transavia/easyJet/Royal Air Maroc/Tunisair/Air Algérie, «cerballiance» (лаборатория) — шум."
+      }
+    },
+    {
+      "id": "fr-mode-avion-dans-l-avion",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "mode avion dans l'avion",
+      "phrases": [
+        "mode avion dans l'avion",
+        "mode avion dans l'avion obligatoire",
+        "mode avion dans l avion pourquoi",
+        "pourquoi mettre mode avion dans l avion",
+        "mode avion avion",
+        "a quoi sert le mode avion dans l avion",
+        "faut il mettre le mode avion dans l avion",
+        "ne pas mettre le mode avion dans l'avion",
+        "pourquoi mettre telephone en mode avion dans l avion",
+        "faut il mettre son telephone en mode avion dans l avion"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/aviarezhim-v-samolete/",
+        "value": "низкая: вопрос любопытства, к трекеру не ведёт",
+        "difficulty": 6,
+        "why": "Тема полностью покрыта страницей об авиарежиме; сверить французские формулировки «obligatoire / pourquoi»."
+      }
+    },
+    {
+      "id": "fr-application-suivi-de-vol",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "application suivi de vol",
+      "phrases": [
+        "application suivi de vol",
+        "application suivi de vol en direct",
+        "application suivi de vol gratuit",
+        "application suivi de vol avion",
+        "meilleur application suivi de vol",
+        "application suivi vol air france",
+        "application suivi vol en direct gratuit",
+        "application suivi vol en direct iphone",
+        "application suivi vol temps reel",
+        "application suivi vol parapente"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 10,
+      "strategy": {
+        "action": "new",
+        "value": "высокая: коммерческий запрос «какое приложение поставить» — прямой путь к установке Bordy",
+        "difficulty": 7,
+        "why": "Подборки приложений (листикл) у нас нет — versus-страницы покрывают только Flighty/FR24/App in the Air; нужен fr-листикл «meilleure application suivi de vol iPhone» со ссылками на них."
+      }
+    },
+    {
+      "id": "fr-ou-est-mon-avion",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "où est mon avion",
+      "phrases": [
+        "où est mon avion",
+        "ou est mon avion en direct",
+        "ou est mon avion ryanair",
+        "ou est mon avion easyjet",
+        "ou est mon avion pepsi",
+        "ou est mon avion air france",
+        "ou est mon avion livre",
+        "ou est mon avion transavia",
+        "ou est mon avion actuellement"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая: «где мой самолёт» = входящий борт, фича Pro",
+        "difficulty": 6,
+        "why": "Совпадает со страницей «где сейчас мой самолёт»; добавить формулировки ryanair/easyjet/air france/transavia, шум «pepsi»/«livre» игнорировать."
+      }
+    },
+    {
+      "id": "fr-bagage-cabine-dimensions",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage cabine dimensions",
+      "phrases": [
+        "bagage cabine dimensions",
+        "bagage cabine dimensions transavia",
+        "bagage cabine dimensions ryanair",
+        "bagage cabine dimensions thai airways",
+        "bagage cabine dimensions volotea",
+        "bagage cabine dimensions french bee",
+        "bagage cabine dimensions lufthansa",
+        "bagage cabine dimensions ouigo",
+        "bagage cabine dimensions air canada"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "new",
+        "value": "низкая: правила ручной клади не ведут к трекеру",
+        "difficulty": 7,
+        "why": "Страницы о габаритах ручной клади нет, спрос большой, но в топе сайты авиакомпаний и сравнения; таблица Transavia/Ryanair/Volotea/French Bee/Lufthansa/Air Canada — второй очередью, без Ouigo (поезд)."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-air-france",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu air france",
+      "phrases": [
+        "bagage perdu air france",
+        "bagage cabine dimensions air france",
+        "bagage perdu",
+        "bagage perdu air algerie"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "средняя: в Pro есть лента выдачи багажа, но сам поиск багажа — не трекер",
+        "difficulty": 7,
+        "why": "Страница о потерянном багаже уже есть; добавить раздел Air France (WorldTracer, формуляр, сроки) и Air Algérie."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-en-anglais",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement en anglais",
+      "phrases": [
+        "porte d'embarquement en anglais",
+        "porte d'embarquement"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: запрос перевода слова (boarding gate)",
+        "difficulty": 3,
+        "why": "Словарный интент — пассажиров с рейсом не приведёт."
+      }
+    },
+    {
+      "id": "fr-correspondance-courte-air-france",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "correspondance courte air france",
+      "phrases": [
+        "correspondance courte air france",
+        "correspondance courte",
+        "pass correspondance courte air france"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 7,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя-высокая: короткая стыковка = страх задержки, держать оба рейса в трекере",
+        "difficulty": 6,
+        "why": "Тема минимального времени стыковки уже есть; добавить Air France (CDG, «pass correspondance courte»), не обещая предупреждения о короткой стыковке — его в Bordy нет."
+      }
+    },
+    {
+      "id": "fr-correspondance-courte-avion",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "correspondance courte avion",
+      "phrases": [
+        "correspondance courte avion",
+        "correspondance trop courte avion"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя-высокая: пассажир с пересадкой следит за обоими рейсами",
+        "difficulty": 5,
+        "why": "Тот же кластер минимального времени стыковки — общий французский запрос в заголовок/H2."
+      }
+    },
+    {
+      "id": "fr-turbulences-tarbes",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences tarbes",
+      "phrases": [
+        "turbulences tarbes"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: локальный/новостной запрос",
+        "difficulty": 4,
+        "why": "Локальный бренд или разовая новость про Тарб — не вечнозелёная тема."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-transavia",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu transavia",
+      "phrases": [
+        "bagage perdu transavia"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая-средняя: потерянный багаж Transavia",
+        "difficulty": 5,
+        "why": "Абзац Transavia в страницу о потерянном багаже."
+      }
+    },
+    {
+      "id": "fr-turbulences-avion",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences avion",
+      "phrases": [
+        "turbulences avion"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/turbulentnost-v-samolete/",
+        "value": "низкая-средняя: аэрофобы, слабая связь с трекером",
+        "difficulty": 6,
+        "why": "Дублирует страницу о турбулентности; проверить французские формулировки и примеры."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-orly",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement orly",
+      "phrases": [
+        "porte d'embarquement orly"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: гейт в Орли — пуш о гейте",
+        "difficulty": 5,
+        "why": "В страницу «как узнать гейт» — раздел про Орли."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-cdg",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement cdg",
+      "phrases": [
+        "porte d'embarquement cdg"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: гейт в CDG — пуш о гейте (Pro)",
+        "difficulty": 6,
+        "why": "Страница «как узнать гейт» уже есть; добавить, когда CDG публикует гейт и где смотреть."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-cdg",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu cdg",
+      "phrases": [
+        "bagage perdu cdg"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая-средняя: потерянный багаж в CDG",
+        "difficulty": 5,
+        "why": "Раздел про CDG в страницу о потерянном багаже."
+      }
+    },
+    {
+      "id": "fr-correspondance-courte-cdg",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "correspondance courte cdg",
+      "phrases": [
+        "correspondance courte cdg"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя-высокая: CDG — главный хаб рынка, известный долгими пересадками",
+        "difficulty": 6,
+        "why": "Входит в кластер минимального времени стыковки; раздел про пересадку в CDG между терминалами 2E/2F/2G."
+      }
+    },
+    {
+      "id": "fr-turbulences-mots-fleches",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences mots fléchés",
+      "phrases": [
+        "turbulences mots fléchés"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: кроссворд",
+        "difficulty": 2,
+        "why": "Игровой запрос (mots fléchés)."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-avion",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement avion",
+      "phrases": [
+        "porte d'embarquement avion"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "средняя: общий запрос про гейт",
+        "difficulty": 5,
+        "why": "Синоним — в страницу «как узнать гейт»."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-sncf",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu sncf",
+      "phrases": [
+        "bagage perdu sncf"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: поезд, не авиация",
+        "difficulty": 5,
+        "why": "Потерянные вещи в SNCF — железная дорога, вне продукта."
+      }
+    },
+    {
+      "id": "fr-correspondance-courte-amsterdam",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "correspondance courte amsterdam",
+      "phrases": [
+        "correspondance courte amsterdam"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя: пересадка в AMS (Air France-KLM)",
+        "difficulty": 5,
+        "why": "Раздел про Схипхол в страницу минимального времени стыковки."
+      }
+    },
+    {
+      "id": "fr-turbulences-deco",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences deco",
+      "phrases": [
+        "turbulences deco"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: бренд декора",
+        "difficulty": 3,
+        "why": "Магазин/бренд декора, к авиации не относится."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-en-allemand",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement en allemand",
+      "phrases": [
+        "porte d'embarquement en allemand"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: запрос перевода слова",
+        "difficulty": 3,
+        "why": "Словарный интент, не путешественник с рейсом."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-aeroport-marseille",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu aéroport marseille",
+      "phrases": [
+        "bagage perdu aéroport marseille"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая: локальное бюро находок",
+        "difficulty": 4,
+        "why": "Строка про Марсель-Прованс в страницу о потерянном багаже."
+      }
+    },
+    {
+      "id": "fr-turbulences-a-30-000-pieds",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences à 30 000 pieds",
+      "phrases": [
+        "turbulences à 30 000 pieds"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: похоже на название фильма/передачи",
+        "difficulty": 4,
+        "why": "Медийный запрос-название, а не вопрос пассажира."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-transavia",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement transavia",
+      "phrases": [
+        "porte d'embarquement transavia"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "средняя: гейт рейса Transavia",
+        "difficulty": 4,
+        "why": "Абзац про Transavia (Орли) в страницу «как узнать гейт»."
+      }
+    },
+    {
+      "id": "fr-turbulences-film",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences film",
+      "phrases": [
+        "turbulences film"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: кино",
+        "difficulty": 5,
+        "why": "Запрос про фильм, не про перелёт."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-lyon",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement lyon",
+      "phrases": [
+        "porte d'embarquement lyon"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "средняя: гейт в Лионе",
+        "difficulty": 4,
+        "why": "Мелкий локальный запрос — строка в страницу про гейт."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-easyjet",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu easyjet",
+      "phrases": [
+        "bagage perdu easyjet"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая-средняя: потерянный багаж easyJet",
+        "difficulty": 5,
+        "why": "Абзац easyJet в страницу о потерянном багаже."
+      }
+    },
+    {
+      "id": "fr-turbulences-presse",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences presse",
+      "phrases": [
+        "turbulences presse"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: СМИ/издание",
+        "difficulty": 3,
+        "why": "Навигационный запрос на издание/прессу."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-aeroport",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement aéroport",
+      "phrases": [
+        "porte d'embarquement aéroport"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 5,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "высокая: общий запрос про гейт",
+        "difficulty": 6,
+        "why": "Общая формулировка — в title/H1 французской версии страницы про гейт."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-vueling",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu vueling",
+      "phrases": [
+        "bagage perdu vueling"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 2,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая: потерянный багаж Vueling",
+        "difficulty": 4,
+        "why": "Строка про Vueling в страницу о потерянном багаже."
+      }
+    },
+    {
+      "id": "fr-pass-correspondance-courte",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "pass correspondance courte",
+      "phrases": [
+        "pass correspondance courte"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 4,
+      "strategy": {
+        "action": "update:/ru/minimalnoe-vremya-stykovki/",
+        "value": "средняя: услуга Air France для коротких пересадок",
+        "difficulty": 4,
+        "why": "Тот же кластер, что correspondance courte air france — один абзац."
+      }
+    },
+    {
+      "id": "fr-turbulences-quimper",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "turbulences quimper",
+      "phrases": [
+        "turbulences quimper"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 1,
+      "strategy": {
+        "action": "reject",
+        "value": "нет: локальный/новостной запрос",
+        "difficulty": 4,
+        "why": "Локальный бренд или разовая новость про Кемпер — не вечнозелёная тема."
+      }
+    },
+    {
+      "id": "fr-porte-d-embarquement-toulouse",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "porte d'embarquement toulouse",
+      "phrases": [
+        "porte d'embarquement toulouse"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/kak-uznat-gejt/",
+        "value": "средняя: гейт в Тулузе",
+        "difficulty": 4,
+        "why": "Мелкий локальный запрос — строка в страницу про гейт."
+      }
+    },
+    {
+      "id": "fr-ou-est-mon-vol",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "ou est mon vol",
+      "phrases": [
+        "ou est mon vol"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 6,
+      "strategy": {
+        "action": "update:/ru/gde-seychas-moy-samolet/",
+        "value": "высокая: человек ищет свой рейс сейчас",
+        "difficulty": 5,
+        "why": "Синоним «où est mon avion» — в ту же страницу, а не новой статьёй."
+      }
+    },
+    {
+      "id": "fr-bagage-perdu-brussels-airlines",
+      "locale": "fr",
+      "kind": "list",
+      "mainQuery": "bagage perdu brussels airlines",
+      "phrases": [
+        "bagage perdu brussels airlines"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "priority": 3,
+      "strategy": {
+        "action": "update:/ru/poteryali-bagazh/",
+        "value": "низкая-средняя: Бельгия, потерянный багаж",
+        "difficulty": 4,
+        "why": "Абзац Brussels Airlines для бельгийского читателя."
+      }
     }
   ]
 }

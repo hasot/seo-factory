@@ -160,8 +160,8 @@ async function publish(draftDir) {
   return repo.publish(contentFile(page, topic, state.today()), { ...topic, locale: topic.locale || localeOf(page) }, path.join(draftDir, 'img'));
 }
 
-async function existing() {
-  return existingPages(await repo.sync());
+async function existing(locale = 'ru') {
+  return existingPages(await repo.sync(), locale);
 }
 
 // Темы: вопросы пассажиров на языке рынка; без продажи билетов, вакансий и игр.
