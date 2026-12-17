@@ -1,4 +1,787 @@
 {
   "_readme": "Темы Bordy (русский рынок). status: proposed → approved → drafted/published | rejected | failed. factory topics bordy добавляет proposed.",
-  "topics": []
+  "topics": [
+    {
+      "id": "registratsiya-na-reys-aeroflot",
+      "kind": "list",
+      "mainQuery": "регистрация на рейс аэрофлот",
+      "phrases": [
+        "регистрация на рейс аэрофлот",
+        "регистрация на рейс аэрофлота",
+        "регистрация на рейс аэрофлот за сколько"
+      ],
+      "wordstat": 77220,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 87289,
+        "prevAvg": 105673,
+        "changePct": -17,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "zaderzhka-reysa-aeroflot",
+      "kind": "list",
+      "mainQuery": "задержка рейса аэрофлот",
+      "phrases": [
+        "задержка рейса аэрофлот"
+      ],
+      "wordstat": 5743,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 8694,
+        "prevAvg": 8885,
+        "changePct": -2,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "registratsiya-na-reys-uralskie-avialinii",
+      "kind": "list",
+      "mainQuery": "регистрация на рейс уральские авиалинии",
+      "phrases": [
+        "регистрация на рейс уральские авиалинии",
+        "статус рейса уральские авиалинии",
+        "регистрация на рейс узбекские авиалинии",
+        "регистрация на рейс турецкие авиалинии"
+      ],
+      "wordstat": 4653,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 8002,
+        "prevAvg": 11648,
+        "changePct": -31,
+        "peakMonth": "2026-08"
+      }
+    },
+    {
+      "id": "status-reysa-onlayn",
+      "kind": "list",
+      "mainQuery": "статус рейса онлайн",
+      "phrases": [
+        "статус рейса онлайн",
+        "статус рейса самолета онлайн"
+      ],
+      "wordstat": 3834,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 3114,
+        "prevAvg": 1619,
+        "changePct": 92,
+        "peakMonth": "2026-11"
+      }
+    },
+    {
+      "id": "status-reysa-aeroflot",
+      "kind": "list",
+      "mainQuery": "статус рейса аэрофлот",
+      "phrases": [
+        "статус рейса аэрофлот",
+        "статус рейса аэрофлот в реальном времени"
+      ],
+      "wordstat": 3703,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 4046,
+        "prevAvg": 4303,
+        "changePct": -6,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "turbulentnost-film-2026",
+      "kind": "list",
+      "mainQuery": "турбулентность фильм 2026",
+      "phrases": [
+        "турбулентность фильм 2026",
+        "турбулентность 2026"
+      ],
+      "wordstat": 2999,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 2220,
+        "prevAvg": 1273,
+        "changePct": 74,
+        "peakMonth": "2026-09"
+      }
+    },
+    {
+      "id": "status-reysa-sheremetevo",
+      "kind": "list",
+      "mainQuery": "статус рейса шереметьево",
+      "phrases": [
+        "статус рейса шереметьево"
+      ],
+      "wordstat": 1885,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1409,
+        "prevAvg": 1169,
+        "changePct": 21,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "status-reysa-pobeda",
+      "kind": "list",
+      "mainQuery": "статус рейса победа",
+      "phrases": [
+        "статус рейса победа",
+        "статус рейса s7",
+        "статус рейса"
+      ],
+      "wordstat": 1829,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1605,
+        "prevAvg": 1671,
+        "changePct": -4,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "registratsiya-na-reys-china-eastern-airlines",
+      "kind": "list",
+      "mainQuery": "регистрация на рейс china eastern airlines",
+      "phrases": [
+        "регистрация на рейс china eastern airlines"
+      ],
+      "wordstat": 1641,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1891,
+        "prevAvg": 2879,
+        "changePct": -34,
+        "peakMonth": "2026-06"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-stambula",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту стамбула",
+      "phrases": [
+        "пересадка в аэропорту стамбула",
+        "пересадка в аэропорту стамбула сабиха гекчен",
+        "пересадка в аэропорту стамбула ist"
+      ],
+      "wordstat": 1062,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1274,
+        "prevAvg": 1382,
+        "changePct": -8,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "registratsiya-na-reys-severnyy-veter",
+      "kind": "list",
+      "mainQuery": "регистрация на рейс северный ветер",
+      "phrases": [
+        "регистрация на рейс северный ветер"
+      ],
+      "wordstat": 812,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1179,
+        "prevAvg": 1912,
+        "changePct": -38,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "vremya-do-posadki-v-samolet",
+      "kind": "list",
+      "mainQuery": "время до посадки в самолет",
+      "phrases": [
+        "время до посадки в самолет"
+      ],
+      "wordstat": 763,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1709,
+        "prevAvg": 522,
+        "changePct": 227,
+        "peakMonth": "2026-02"
+      }
+    },
+    {
+      "id": "turbulentnost-film-2025-smotret-onlayn-besplatno",
+      "kind": "list",
+      "mainQuery": "турбулентность фильм 2025 смотреть онлайн бесплатно в хорошем качестве",
+      "phrases": [
+        "турбулентность фильм 2025 смотреть онлайн бесплатно в хорошем качестве",
+        "турбулентность фильм 2025",
+        "турбулентность 2025",
+        "турбулентность фильм 2025 трейлер"
+      ],
+      "wordstat": 707,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "zaderzhka-reysa-na-4-chasa",
+      "kind": "list",
+      "mainQuery": "задержка рейса на 4 часа",
+      "phrases": [
+        "задержка рейса на 4 часа",
+        "задержка рейса на 3 часа",
+        "задержка рейса на 2 часа"
+      ],
+      "wordstat": 700,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 900,
+        "prevAvg": 1178,
+        "changePct": -24,
+        "peakMonth": "2026-08"
+      }
+    },
+    {
+      "id": "otmena-reysa-chto-delat",
+      "kind": "list",
+      "mainQuery": "отмена рейса что делать",
+      "phrases": [
+        "отмена рейса что делать",
+        "отмена рейса из за бпла что делать",
+        "аэрофлот отмена рейса что делать",
+        "азимут отмена рейса что делать",
+        "победа отмена рейса что делать",
+        "отмена рейса по вине авиакомпании что делать",
+        "отмена чартерного рейса что делать",
+        "отмена рейса азимут что делать",
+        "отмена рейса аэрофлот что делать",
+        "уральские авиалинии отмена рейса что делать",
+        "пегасус отмена рейса что делать",
+        "смартавиа отмена рейса что делать",
+        "flyone отмена рейса что делать",
+        "отмена рейса победа что делать",
+        "turkish airlines отмена рейса что делать",
+        "отмена рейса самолета что делать"
+      ],
+      "wordstat": 486,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1887,
+        "prevAvg": 2309,
+        "changePct": -18,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "turbulentnost-don-ofitsialnyy-sayt",
+      "kind": "list",
+      "mainQuery": "турбулентность-дон официальный сайт",
+      "phrases": [
+        "турбулентность-дон официальный сайт"
+      ],
+      "wordstat": 477,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 483,
+        "prevAvg": 587,
+        "changePct": -18,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "registratsiya-na-reys-pobeda-onlayn-besplatno",
+      "kind": "list",
+      "mainQuery": "регистрация на рейс победа онлайн бесплатно по номеру билета",
+      "phrases": [
+        "регистрация на рейс победа онлайн бесплатно по номеру билета",
+        "регистрация на рейс",
+        "регистрация на рейс победа",
+        "регистрация на рейс s7",
+        "регистрация на рейс s7 по номеру электронного билета"
+      ],
+      "wordstat": 299,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-kasablanka",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту касабланка",
+      "phrases": [
+        "пересадка в аэропорту касабланка"
+      ],
+      "wordstat": 126,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 76,
+        "prevAvg": 43,
+        "changePct": 77,
+        "peakMonth": "2026-11"
+      }
+    },
+    {
+      "id": "turbulentnost-v-kontekste-modeli-sovremennogo-miroustroystva",
+      "kind": "list",
+      "mainQuery": "турбулентность в контексте модели современного мироустройства означает",
+      "phrases": [
+        "турбулентность в контексте модели современного мироустройства означает"
+      ],
+      "wordstat": 119,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 131,
+        "prevAvg": 222,
+        "changePct": -41,
+        "peakMonth": "2026-03"
+      }
+    },
+    {
+      "id": "turbulentnost-sinonim",
+      "kind": "list",
+      "mainQuery": "турбулентность синоним",
+      "phrases": [
+        "турбулентность синоним",
+        "турбулентность это"
+      ],
+      "wordstat": 109,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 107,
+        "prevAvg": 80,
+        "changePct": 34,
+        "peakMonth": "2026-04"
+      }
+    },
+    {
+      "id": "turbulentnost-don-schetchiki-gaza-ofitsialnyy-sayt",
+      "kind": "list",
+      "mainQuery": "турбулентность дон счетчики газа официальный сайт",
+      "phrases": [
+        "турбулентность дон счетчики газа официальный сайт",
+        "турбулентность дон"
+      ],
+      "wordstat": 99,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 86,
+        "prevAvg": 109,
+        "changePct": -21,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "prilozhenie-dlya-otslezhivaniya-reysov-samoletov",
+      "kind": "list",
+      "mainQuery": "приложение для отслеживания рейсов самолетов",
+      "phrases": [
+        "приложение для отслеживания рейсов самолетов",
+        "приложение для отслеживания рейсов",
+        "приложение для отслеживания рейса самолета в реальном времени",
+        "лучшее приложение для отслеживания рейсов",
+        "приложение для отслеживания рейсов онлайн",
+        "приложение отслеживание рейсов самолетов",
+        "приложения для отслеживания рейсов самолетов",
+        "программа отслеживания рейсов самолетов",
+        "приложение для отслеживания рейса",
+        "приложение для отслеживания рейса самолета"
+      ],
+      "wordstat": 92,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 66,
+        "prevAvg": 100,
+        "changePct": -34,
+        "peakMonth": "2026-06"
+      }
+    },
+    {
+      "id": "esli-bagazh-ne-priletel",
+      "kind": "list",
+      "mainQuery": "если багаж не прилетел",
+      "phrases": [
+        "если багаж не прилетел",
+        "что делать если багаж не прилетел аэрофлот",
+        "что делать если багаж не прилетел туркиш эйрлайнс"
+      ],
+      "wordstat": 90,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 132,
+        "prevAvg": 139,
+        "changePct": -5,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "zaderzhka-reysa-bolee-4-chasov-chto",
+      "kind": "list",
+      "mainQuery": "задержка рейса более 4 часов что положено",
+      "phrases": [
+        "задержка рейса более 4 часов что положено",
+        "задержка рейса что положено",
+        "задержка рейса более 4 часов"
+      ],
+      "wordstat": 81,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 149,
+        "prevAvg": 156,
+        "changePct": -4,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-belgrada",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту белграда",
+      "phrases": [
+        "пересадка в аэропорту белграда"
+      ],
+      "wordstat": 72,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 62,
+        "prevAvg": 90,
+        "changePct": -31,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "status-reysa-eyr-astana",
+      "kind": "list",
+      "mainQuery": "статус рейса эйр астана",
+      "phrases": [
+        "статус рейса эйр астана"
+      ],
+      "wordstat": 68,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 57,
+        "prevAvg": 125,
+        "changePct": -54,
+        "peakMonth": "2026-01"
+      }
+    },
+    {
+      "id": "zaderzhka-reysa-na-6-chasov-prava",
+      "kind": "list",
+      "mainQuery": "задержка рейса на 6 часов права пассажиров",
+      "phrases": [
+        "задержка рейса на 6 часов права пассажиров"
+      ],
+      "wordstat": 52,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 89,
+        "prevAvg": 102,
+        "changePct": -13,
+        "peakMonth": "2026-08"
+      }
+    },
+    {
+      "id": "status-reysa-pegasus",
+      "kind": "list",
+      "mainQuery": "статус рейса пегасус",
+      "phrases": [
+        "статус рейса пегасус"
+      ],
+      "wordstat": 38,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 107,
+        "prevAvg": 63,
+        "changePct": 70,
+        "peakMonth": "2026-09"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-po-angliyski",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту по английски",
+      "phrases": [
+        "пересадка в аэропорту по английски",
+        "пересадка в аэропорту"
+      ],
+      "wordstat": 36,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 28,
+        "prevAvg": 26,
+        "changePct": 8,
+        "peakMonth": "2026-08"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-pekina-kak-proishodit",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту пекина как происходит",
+      "phrases": [
+        "пересадка в аэропорту пекина как происходит",
+        "пересадка в аэропорту как происходит",
+        "пересадка в аэропорту пекина"
+      ],
+      "wordstat": 34,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 54,
+        "prevAvg": 41,
+        "changePct": 32,
+        "peakMonth": "2026-09"
+      }
+    },
+    {
+      "id": "peresadka-v-aeroportu-guanchzhou-bayyun",
+      "kind": "list",
+      "mainQuery": "пересадка в аэропорту гуанчжоу байюнь",
+      "phrases": [
+        "пересадка в аэропорту гуанчжоу байюнь"
+      ],
+      "wordstat": 30,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 50,
+        "prevAvg": 33,
+        "changePct": 52,
+        "peakMonth": "2026-10"
+      }
+    },
+    {
+      "id": "za-kakoe-vremya-do-posadki-zakanchivaetsya",
+      "kind": "list",
+      "mainQuery": "за какое время до посадки заканчивается регистрация",
+      "phrases": [
+        "за какое время до посадки заканчивается регистрация",
+        "за какое время до посадки начинается регистрация",
+        "за какое время до посадки закрывается регистрация"
+      ],
+      "wordstat": 29,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 5,
+        "prevAvg": 15,
+        "changePct": -67,
+        "peakMonth": "2026-07"
+      }
+    },
+    {
+      "id": "status-reysa-china-southern-airlines",
+      "kind": "list",
+      "mainQuery": "статус рейса china southern airlines",
+      "phrases": [
+        "статус рейса china southern airlines"
+      ],
+      "wordstat": 26,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 15,
+        "prevAvg": 29,
+        "changePct": -48,
+        "peakMonth": "2026-04"
+      }
+    }
+  ]
 }
