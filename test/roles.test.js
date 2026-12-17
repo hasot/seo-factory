@@ -55,3 +55,10 @@ test('review I-8: disallowedTools are passed to claude', async () => {
   assert.ok(r.args.includes('--disallowedTools'));
   assert.ok(r.args.includes('Read(//secret/**)'));
 });
+
+test('a hook error on stderr after RESULT: OK does not spoil the verdict', async () => {
+  const r = await go({ FAKE_OUT: 'итог\nRESULT: OK', FAKE_ERR: 'SessionEnd hook [...] failed: /bin/sh: gk: No such file or directory' });
+  delete process.env.FAKE_ERR;
+  assert.equal(r.ok, true);
+  assert.match(fs.readFileSync(r.transcriptPath, 'utf8'), /SessionEnd hook/);
+});

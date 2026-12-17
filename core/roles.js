@@ -33,16 +33,18 @@ async function runRole({ role, promptPath, vars, workDir, allowedTools, disallow
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let out = '';
+    let err = '';
     let timedOut = false;
     child.stdout.on('data', (d) => (out += d));
-    child.stderr.on('data', (d) => (out += d));
+    child.stderr.on('data', (d) => (err += d));
+    child.on('error', (e) => (err += `\n${e.message}`));
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill('SIGKILL');
     }, timeoutMin * 60000);
     child.on('close', () => {
       clearTimeout(timer);
-      fs.writeFileSync(transcriptPath, out);
+      fs.writeFileSync(transcriptPath, err ? `${out}\n--- stderr ---\n${err}` : out);
       resolve({ ...(timedOut ? { ok: false, reason: 'timeout' } : verdict(out)), transcriptPath, ...(echoArgs ? { args } : {}) });
     });
   });
