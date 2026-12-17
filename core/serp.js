@@ -35,6 +35,65 @@ function parseGoogleSerp(document) {
   return { results: results.slice(0, 10), questions };
 }
 
+// DuckDuckGo (HTML-версия): реальные адреса, без JS. Запасной источник, когда поисковик требует капчу,
+// и основной для рынков вне России (Google прячет адреса за /goto).
+function parseDdgSerp(document) {
+  const results = [];
+  for (const r of document.querySelectorAll('.result')) {
+    if (r.classList.contains('result--ad')) continue;
+    const a = r.querySelector('a.result__a');
+    if (!a) continue;
+    let href = a.getAttribute('href') || '';
+    const m = href.match(/[?&]uddg=([^&]+)/);
+    if (m) href = decodeURIComponent(m[1]);
+    if (!/^https?:\/\//.test(href) || /duckduckgo\.com\/y\.js/.test(href)) continue;
+    const title = String(a.textContent || '').trim();
+    if (title && !results.some((x) => x.url === href)) results.push({ url: href, title });
+  }
+  return { results: results.slice(0, 10), questions: [] };
+}
+
+async function ddgTop(query, kl = 'ru-ru') {
+  const key = `ddg|${kl}|${query}`;
+  const hit = cache.get('serp', key, 7);
+  if (hit) return hit;
+  const r = await fetch(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}&kl=${kl}`, {
+    headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', 'accept-language': 'ru,en;q=0.8' },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error(`DuckDuckGo ${r.status}`);
+  const { parseHTML } = require('linkedom');
+  const res = { query, engine: 'ddg', kl, ...parseDdgSerp(parseHTML(await r.text()).document), fetchedAt: new Date().toISOString() };
+  if (!res.results.length) throw new Error('DuckDuckGo: пустая выдача');
+  return cache.put('serp', key, res);
+}
+
+// Yandex Search API (Yandex Cloud, тот же ключ, что у Вордстата): выдача без браузера и без капчи.
+function parseYandexXml(xml) {
+  const strip = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  const results = [];
+  for (const m of String(xml).matchAll(/<doc\b[^>]*>([\s\S]*?)<\/doc>/g)) {
+    const url = (m[1].match(/<url>([^<]+)<\/url>/) || [])[1];
+    const title = strip((m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
+    if (url && !results.some((x) => x.url === url)) results.push({ url, title: title || url });
+  }
+  return { results: results.slice(0, 10), questions: [] };
+}
+
+async function yandexApi(query, creds, fetchFn = fetch, searchType = 'SEARCH_TYPE_RU') {
+  const r = await fetchFn('https://searchapi.api.cloud.yandex.net/v2/web/search', {
+    method: 'POST',
+    headers: { Authorization: `Api-Key ${creds.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: { searchType, queryText: query }, folderId: creds.folder, responseFormat: 'FORMAT_XML', groupSpec: { groupsOnPage: '10' } }),
+    signal: AbortSignal.timeout(40000),
+  });
+  if (!r.ok) throw new Error(`Yandex Search API ${r.status}`);
+  const j = await r.json();
+  const res = parseYandexXml(Buffer.from(j.rawData || '', 'base64').toString('utf8'));
+  if (!res.results.length) throw new Error('Yandex Search API: пустая выдача');
+  return res;
+}
+
 const URLS = {
   yandex: (q) => `https://yandex.ru/search/?lr=225&text=${encodeURIComponent(q)}`,
   google: (q) => `https://www.google.ru/search?hl=ru&gl=ru&num=10&q=${encodeURIComponent(q)}`,
@@ -47,11 +106,19 @@ async function topOn(page, query, engine) {
   return evalDoc(page, engine === 'yandex' ? parseYandexSerp : parseGoogleSerp);
 }
 
-// { query, engine, results, questions }. Кэш 7 дней; заблокированная страница не кэшируется.
-async function top(query, engine, { page } = {}) {
+// { query, engine, results, questions, source }. Кэш 7 дней; заблокированная страница не кэшируется.
+// Яндекс: сначала API (ключ Yandex Cloud), при ошибке — Chrome завода.
+async function top(query, engine, { page, creds = require('./wordstat').apiCreds(), fetchFn = fetch } = {}) {
   const key = `${engine}|${query}`;
   const hit = cache.get('serp', key, 7);
   if (hit) return hit;
+  if (engine === 'yandex' && creds) {
+    try {
+      return cache.put('serp', key, { query, engine, ...(await yandexApi(query, creds, fetchFn)), source: 'api', fetchedAt: new Date().toISOString() });
+    } catch (e) {
+      console.error(`${e.message} — пробую браузер`);
+    }
+  }
   const run = async (p) => ({ query, engine, ...(await topOn(p, query, engine)), fetchedAt: new Date().toISOString() });
   const res = page ? await run(page) : await withBrowser(async (p) => {
     await pause(1000, 3000);
@@ -60,4 +127,4 @@ async function top(query, engine, { page } = {}) {
   return cache.put('serp', key, res);
 }
 
-module.exports = { parseYandexSerp, parseGoogleSerp, top };
+module.exports = { parseYandexSerp, parseGoogleSerp, parseDdgSerp, parseYandexXml, yandexApi, ddgTop, top };

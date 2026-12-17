@@ -110,4 +110,4 @@ async function dynamics(rawPhrase, { creds = apiCreds(), fetchFn = fetch } = {})
   return cache.put('wordstat-dyn', phrase, { phrase, months, trend: trendOf(months) });
 }
 
-module.exports = { top, parseTable, dynamics, trendOf };
+module.exports = { top, parseTable, dynamics, trendOf, apiCreds };

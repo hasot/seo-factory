@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<yandexsearch version="1.0">
+<request>
+<query>статус рейса онлайн</query>
+<page>0</page>
+<sortby order="descending" priority="no">rlv</sortby>
+<maxpassages>5</maxpassages>
+<groupings>
+<groupby attr="d" mode="deep" groups-on-page="10" docs-in-group="1" curcateg="-1"/>
+</groupings>
+</request>
+<response date="20261217T175303">
+<reqid>1797529983100456-6809764134965608643-c6dk63pz63fn5va5-BAL</reqid>
+<found priority="phrase">90751</found>
+<found priority="strict">90751</found>
+<found priority="all">90751</found>
+<found-human>Нашлась 91 тыс. ответов</found-human>
+<is-local>no</is-local>
+<results>
+<grouping attr="d" mode="deep" groups-on-page="10" docs-in-group="1" curcateg="-1">
+<page first="1" last="11">0</page>
+<group>
+<categ attr="d" name="flightaware.com"/>
+<doccount>7633</doccount>
+<relevance priority="all"/>
+<doc id="ZB2923230BAFAFAAB">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797517312&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.flightaware.com/ru-RU/%3F%2526%3D&amp;l10n=ru&amp;mime=html&amp;sign=216d49294218127bd7aa021a4d76067b&amp;keyno=0</saved-copy-url>
+<url>https://www.flightaware.com/ru-RU/?%26=</url>
+<domain>www.flightaware.com</domain>
+<title>FlightAware - Flight Tracker / Flight <hlword>Status</hlword></title>
+<modtime>20230722T234250</modtime>
+<size>1089</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>AeroAPI. API <hlword>статуса</hlword> <hlword>рейса</hlword> и данных отслеживания по запросу. FlightAware Firehose.</passage>
+<passage>Отслеживание <hlword>рейсов</hlword> в режиме реального времени, на основе исторических данных и с прогнозированием. Перейти к: отслеживание <hlword>полетов</hlword>.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="trip.com"/>
+<doccount>8050</doccount>
+<relevance priority="all"/>
+<doc id="ZF046297665241B09">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797516160&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//ru.trip.com/flights/status/&amp;l10n=ru&amp;mime=html&amp;sign=19fdb388ec15e592d61ec0d2f47200c4&amp;keyno=0</saved-copy-url>
+<url>https://ru.trip.com/flights/status/</url>
+<domain>ru.trip.com</domain>
+<title><hlword>Онлайн</hlword>-трекер <hlword>рейсов</hlword>: отслеживайте <hlword>статус</hlword> <hlword>рейса</hlword> в реальном...</title>
+<headline>Отслеживайте <hlword>статус</hlword> своего <hlword>рейса</hlword> в реальном времени, проверяйте вылет и прилет, задержки в аэропортах и <hlword>статус</hlword> <hlword>рейсов</hlword> авиакомпаний с помощью трекера <hlword>рейсов</hlword> Trip.com по всему миру...</headline>
+<modtime>20251118T171521</modtime>
+<size>1944</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="flightradar24.com"/>
+<doccount>1170</doccount>
+<relevance priority="all"/>
+<doc id="Z8C9CAE45464AD9A6">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=en&amp;la=1797446784&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.flightradar24.com/&amp;l10n=ru&amp;mime=html&amp;sign=75d5452313e2ab54aece9abe1bb896c2&amp;keyno=0</saved-copy-url>
+<url>https://www.flightradar24.com/</url>
+<domain>www.flightradar24.com</domain>
+<title>Flightradar24: Live Flight Tracker - Real-Time Flight Tracker Map</title>
+<headline>Flightradar24 is the best live flight tracker that shows air traffic in real time. Best coverage and cool features!</headline>
+<modtime>20091209T080554</modtime>
+<size>193</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<properties>
+<_PassagesType>1</_PassagesType>
+<lang>en</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="s7.ru"/>
+<doccount>42</doccount>
+<relevance priority="all"/>
+<doc id="ZD990D7A9D746DA34">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797517184&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.s7.ru/ru/info/tablo/&amp;l10n=ru&amp;mime=html&amp;sign=96c561ff91f641fe00b070dc7f862cf5&amp;keyno=0</saved-copy-url>
+<url>https://www.s7.ru/ru/info/tablo/</url>
+<domain>www.s7.ru</domain>
+<title>Табло <hlword>рейсов</hlword> S7 Airlines</title>
+<modtime>20120514T135911</modtime>
+<size>524</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage><hlword>Онлайн</hlword>-табло <hlword>рейсов</hlword> S7 Airlines. Время вылета и прилета, информация о задержках и отменах <hlword>рейсов</hlword>.</passage>
+<passage>Узнайте <hlword>статус</hlword> <hlword>рейса</hlword>: 1. введите номер <hlword>рейса</hlword> или города вылета и прилета. 2. внесите нужные вам даты. 3. нажмите кнопку «Показать», и табло покажет вам точную информацию.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="aeroflot.ru"/>
+<doccount>45</doccount>
+<relevance priority="all"/>
+<doc id="ZB2BFB3EB40AB0C81">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1795449984&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//flights.aeroflot.ru/ru-ru/onlineboard&amp;l10n=ru&amp;mime=html&amp;sign=d0e1cee3b4058e7705a808221a9861d1&amp;keyno=0</saved-copy-url>
+<url>https://flights.aeroflot.ru/ru-ru/onlineboard</url>
+<domain>flights.aeroflot.ru</domain>
+<title><hlword>Онлайн</hlword>-табло вылетов и прилетов <hlword>рейсов</hlword>... | Аэрофлот</title>
+<modtime>20100630T225512</modtime>
+<size>276</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>Табло прибытия и отправления <hlword>рейсов</hlword> авиакомпании &#39;Аэрофлот&#39;. Информация о прилетах и вылетах в режиме <hlword>онлайн</hlword>.</passage>
+<passage>Вы сможете забронировать перелет и купить билет прямо из <hlword>Онлайн</hlword>-табло. Расписание. Даты выполнения, время отправления и прибытия всех <hlword>рейсов</hlword>.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="uralairlines.ru"/>
+<doccount>6</doccount>
+<relevance priority="all"/>
+<doc id="ZF894686F15CF6A5A">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797517184&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.uralairlines.ru/online_board/&amp;l10n=ru&amp;mime=html&amp;sign=3576fe47c5ae84979f0f51be62f7170d&amp;keyno=0</saved-copy-url>
+<url>https://www.uralairlines.ru/online_board/</url>
+<domain>www.uralairlines.ru</domain>
+<title><hlword>Онлайн</hlword>-табло прилета и вылета - отслеживание самолетов...</title>
+<modtime>20130130T063424</modtime>
+<size>479</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>Отслеживание самолетов <hlword>онлайн</hlword> по номеру <hlword>рейса</hlword> на сайте авиакомпании «Уральские авиалинии». Отследить <hlword>статус</hlword> <hlword>авиарейса</hlword> можно на <hlword>онлайн</hlword>-табло вылета и прилета.</passage>
+<passage><hlword>Онлайн</hlword>-табло. Введите свой e-mail и мы отправим вам скидку на первый <hlword>полёт</hlword>.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="flypobeda.ru"/>
+<doccount>7</doccount>
+<relevance priority="all"/>
+<doc id="ZB8D6BD25CA3D9379">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797518080&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.flypobeda.ru/services/online-board&amp;l10n=ru&amp;mime=html&amp;sign=5c398ded0d5d2c98bf6f5f83128eec06&amp;keyno=0</saved-copy-url>
+<url>https://www.flypobeda.ru/services/online-board</url>
+<domain>www.flypobeda.ru</domain>
+<title><hlword>Онлайн</hlword>-табло - расписание <hlword>рейсов</hlword> со <hlword>статусами</hlword></title>
+<modtime>20200511T203027</modtime>
+<size>463</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage><hlword>Онлайн</hlword>-табло - расписание <hlword>рейсов</hlword> авиакомпании Победа со <hlword>статусами</hlword> в реальном времени.</passage>
+<passage>Узнайте <hlword>статус</hlword> <hlword>рейса</hlword> и подпишитесь на изменения в боте Витя.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="flysmartavia.com"/>
+<doccount>56</doccount>
+<relevance priority="all"/>
+<doc id="ZCAE79D40BD46722A">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797518336&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//flysmartavia.com/flight-board/&amp;l10n=ru&amp;mime=html&amp;sign=513de376a46db71fde584a38c2ca12d2&amp;keyno=0</saved-copy-url>
+<url>https://flysmartavia.com/flight-board/</url>
+<domain>flysmartavia.com</domain>
+<title><hlword>Онлайн</hlword>-табло — Smartavia</title>
+<modtime>20230904T060218</modtime>
+<size>2897</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>Следите за вылетами и прилётами в режиме <hlword>онлайн</hlword>. Вся информация: номер <hlword>рейса</hlword>, города, плановое и фактическое время, <hlword>статус</hlword>.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="flydubai.com"/>
+<doccount>2</doccount>
+<relevance priority="all"/>
+<doc id="ZF4033EC8A6CC7A03">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1795449984&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//www.flydubai.com/ru/flying-with-us/flight-status/&amp;l10n=ru&amp;mime=html&amp;sign=b69fdc5128d032b2f398d75d235e85e2&amp;keyno=0</saved-copy-url>
+<url>https://www.flydubai.com/ru/flying-with-us/flight-status/</url>
+<domain>www.flydubai.com</domain>
+<title><hlword>Онлайн</hlword>-табло | <hlword>Статус</hlword> <hlword>рейса</hlword> | Отслеживание <hlword>полетов</hlword>... - flydubai</title>
+<modtime>20130327T111708</modtime>
+<size>1780</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>Следите за <hlword>статусом</hlword> <hlword>рейсов</hlword> flydubai в режиме реального времени. Получайте подробную информацию обо всех вылетах и прибытиях <hlword>рейсов</hlword> flydubai с помощью <hlword>онлайн</hlword>-табло в режиме реального времени.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<group>
+<categ attr="d" name="skyscanner.com"/>
+<doccount>6</doccount>
+<relevance priority="all"/>
+<doc id="Z205FBD93D962F615">
+<relevance priority="all"/>
+<saved-copy-url>https://yandexwebcache.net/yandbtm?fmode=inject&amp;tm=1797529983&amp;tld=ru&amp;lang=ru&amp;la=1797494400&amp;text=%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81+%D1%80%D0%B5%D0%B9%D1%81%D0%B0+%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD&amp;url=https%3A//ru.skyscanner.com/flight-tracker&amp;l10n=ru&amp;mime=html&amp;sign=60bb6a997542fb473401ff5fb9647fd6&amp;keyno=0</saved-copy-url>
+<url>https://ru.skyscanner.com/flight-tracker</url>
+<domain>ru.skyscanner.com</domain>
+<title>Трекер <hlword>рейса</hlword> | <hlword>Статусы</hlword> и задержки <hlword>рейсов</hlword> в режиме... | Skyscanner</title>
+<modtime>20260522T182812</modtime>
+<size>2015</size>
+<charset>utf-8</charset>
+<mime-type>text/html</mime-type>
+<passages>
+<passage>Проверяйте <hlword>статусы</hlword>, задержки и время прибытия <hlword>рейсов</hlword> множества авиакомпаний и тысяч аэропортов по всему миру.</passage>
+<passage>На нашем <hlword>онлайн</hlword>-табло видно, вылетает ли <hlword>рейс</hlword> по расписанию, задерживается ли он, отменен или уже приземлился. Эта информация поможет вам отследить задержки по мере их возникновения, узнать точное время прибытия и решить, когда лучше отправиться в аэропорт встречать прибывающих.</passage>
+</passages>
+<properties>
+<_PassagesType>0</_PassagesType>
+<lang>ru</lang>
+</properties>
+</doc>
+</group>
+<found priority="phrase">801</found>
+<found priority="strict">801</found>
+<found priority="all">801</found>
+<found-docs priority="phrase">90727</found-docs>
+<found-docs priority="strict">90727</found-docs>
+<found-docs priority="all">90727</found-docs>
+<found-docs-human>нашёл 91 тыс. ответов</found-docs-human>
+</grouping>
+</results>
+</response>
+<resource-usage>
+<cpu-time-sum>4223227</cpu-time-sum>
+<cpu-time-max>246266</cpu-time-max>
+</resource-usage>
+</yandexsearch>

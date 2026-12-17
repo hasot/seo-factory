@@ -36,7 +36,7 @@ test('detectBlock recognises captcha and login pages', () => {
 test('serp.top raises NeedHuman on a captcha page and does not cache it', async () => {
   const fake = { goto: async () => {}, url: () => 'https://yandex.ru/showcaptcha?x', evaluate: async (fn, arg) => { globalThis.document = doc('captcha.html'); try { return fn(arg); } finally { delete globalThis.document; } }, waitForTimeout: async () => {} };
   process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
-  await assert.rejects(serp.top('реклама у блогеров', 'yandex', { page: fake }), (e) => e instanceof NeedHuman && e.reason === 'captcha');
+  await assert.rejects(serp.top('реклама у блогеров', 'yandex', { page: fake, creds: null }), (e) => e instanceof NeedHuman && e.reason === 'captcha');
   assert.equal(fs.readdirSync(path.join(process.env.CF_STATE, 'serp')).length, 0);
   delete process.env.CF_STATE;
 });
@@ -83,5 +83,32 @@ test('wordstat.top falls back to the browser when the API fails', async () => {
   const r = await wordstat.top('реклама у блогеров', { creds: { key: 'k', folder: 'f' }, fetchFn: async () => ({ ok: false, status: 500, text: async () => 'boom' }), page: fake });
   assert.equal(r.total, 5000);
   assert.equal(r.source, 'browser');
+  delete process.env.CF_STATE;
+});
+
+test('parseDdgSerp returns real organic URLs without ads', () => {
+  const r = serp.parseDdgSerp(doc('serp-ddg.html'));
+  assert.ok(r.results.length >= 5);
+  assert.ok(r.results.every((x) => /^https:\/\//.test(x.url) && !/duckduckgo\.com\/y\.js/.test(x.url)));
+  assert.ok(r.results.some((x) => x.url.includes('transportation.gov')));
+});
+
+test('parseYandexXml reads URLs and titles from the Yandex Search API answer', () => {
+  const xml = fs.readFileSync(path.join(__dirname, 'fixtures', 'yandex-api.xml'), 'utf8');
+  const r = serp.parseYandexXml(xml);
+  assert.equal(r.results.length, 10);
+  assert.ok(r.results.some((x) => x.url.includes('flightradar24.com')));
+  assert.ok(r.results.every((x) => x.title && !/<|>/.test(x.title)));
+});
+
+test('serp.top(yandex) uses the API when a key is configured', async () => {
+  process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
+  const xml = fs.readFileSync(path.join(__dirname, 'fixtures', 'yandex-api.xml'), 'utf8');
+  let body = null;
+  const fetchFn = async (u, o) => ((body = JSON.parse(o.body)), { ok: true, json: async () => ({ rawData: Buffer.from(xml).toString('base64') }) });
+  const r = await serp.top('статус рейса онлайн', 'yandex', { creds: { key: 'k', folder: 'f' }, fetchFn });
+  assert.equal(body.query.searchType, 'SEARCH_TYPE_RU');
+  assert.equal(r.source, 'api');
+  assert.equal(r.results.length, 10);
   delete process.env.CF_STATE;
 });

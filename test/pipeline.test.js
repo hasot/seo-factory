@@ -49,6 +49,10 @@ function fakeApp(log, { checkFails = 0 } = {}) {
 
 function deps(log, { researchFails = false, serpThrows = null } = {}) {
   return {
+    ddgTop: async () => {
+      if (serpThrows) throw serpThrows;
+      return { results: [], questions: [] };
+    },
     serpTop: async () => {
       if (serpThrows) throw serpThrows;
       return { results: [], questions: [] };
@@ -151,4 +155,21 @@ test('competitor analysis: top pages are analysed into competitors.json before r
   assert.ok(sawCompetitors);
   const comp = JSON.parse(fs.readFileSync(path.join(r.dir, 'competitors.json'), 'utf8'));
   assert.equal(comp.pages[0].site, 'lemanapro.ru');
+});
+
+test('captcha on Yandex → competitors from DuckDuckGo; captcha on Google → article goes on without it', async () => {
+  const { gatherSerp } = require('../core/pipeline');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-fb-'));
+  const d = {
+    serpTop: async (q, engine) => {
+      throw new NeedHuman('captcha');
+    },
+    ddgTop: async (q, kl) => ({ results: [{ url: 'https://example.ru/a', title: 'A' }], questions: [], kl }),
+    fetchText: async () => '<main><h1>A</h1><p>' + 'слово '.repeat(200) + '</p></main>',
+  };
+  const s = await gatherSerp('статус рейса', dir, d, { locale: 'ru' });
+  assert.equal(s.yandex.source, 'ddg');
+  assert.equal(s.yandex.results[0].url, 'https://example.ru/a');
+  assert.deepEqual(s.google.results, []);
+  assert.match(fs.readFileSync(path.join(dir, 'competitors.md'), 'utf8'), /DuckDuckGo/);
 });

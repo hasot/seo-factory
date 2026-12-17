@@ -670,7 +670,7 @@
       "quickWinPosition": null,
       "impressions": 0,
       "gscPage": null,
-      "status": "proposed",
+      "status": "drafted",
       "addedAt": "2026-12-17",
       "trend": {
         "lastAvg": 66,
@@ -684,7 +684,8 @@
         "value": "высокая: человек прямо ищет приложение-трекер, Bordy — ответ на запрос",
         "difficulty": 5,
         "why": "Коммерческий запрос с десятком формулировок, а подборки «лучшие приложения для отслеживания рейсов» у нас нет: страницы сравнения есть только по отдельным конкурентам."
-      }
+      },
+      "approvedBy": "autopilot"
     },
     {
       "id": "esli-bagazh-ne-priletel",

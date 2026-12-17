@@ -60,10 +60,26 @@ function defaultDeps() {
 // Выдача и анализ конкурентов: что пишут на первых местах Яндекса. Для каждой статьи топ-10 —
 // основной текст (top/N.txt), заголовки, объём, таблицы, FAQ → competitors.json / competitors.md.
 // Медиана объёма и тексты нужны проверкам объёма и уникальности.
-async function gatherSerp(query, workDir, d) {
+const DDG_REGION = { ru: 'ru-ru', en: 'us-en', es: 'es-es', de: 'de-de', fr: 'fr-fr' };
+
+async function gatherSerp(query, workDir, d, { locale = 'ru' } = {}) {
   const { analyze, summary } = require('./competitors');
-  const yandex = await d.serpTop(query, 'yandex');
-  const google = await d.serpTop(query, 'google');
+  const ddg = d.ddgTop || require('./serp').ddgTop;
+  // Капча — не обходим: берём конкурентов из DuckDuckGo и помечаем источник.
+  let yandex;
+  try {
+    yandex = await d.serpTop(query, 'yandex');
+  } catch (e) {
+    if (!(e instanceof NeedHuman)) throw e;
+    yandex = { ...(await ddg(query, DDG_REGION[locale] || 'ru-ru')), source: 'ddg', note: `Яндекс требует капчу (${e.reason}) — конкуренты из DuckDuckGo` };
+  }
+  let google;
+  try {
+    google = await d.serpTop(query, 'google');
+  } catch (e) {
+    if (!(e instanceof NeedHuman)) throw e;
+    google = { results: [], questions: [], skipped: e.reason };
+  }
   const topDir = path.join(workDir, 'top');
   fs.mkdirSync(topDir, { recursive: true });
   const pages = [];
@@ -81,7 +97,9 @@ async function gatherSerp(query, workDir, d) {
   const sum = summary(pages);
   const googleMd = ['', '## Google: заголовки топа', ...(google.results || []).map((r) => `- ${r.title} (${r.site})`), '', '## Google: «Похожие вопросы»', ...(google.questions || []).map((q) => `- ${q}`)];
   fs.writeFileSync(path.join(workDir, 'competitors.json'), JSON.stringify({ query, medianWords: sum.medianWords, pages: pages.map(({ text, ...rest }) => rest) }, null, 2));
-  fs.writeFileSync(path.join(workDir, 'competitors.md'), `${sum.markdown}\n${googleMd.join('\n')}\n`);
+  const srcNote = yandex.source === 'ddg' ? `\n> Источник выдачи: DuckDuckGo (${yandex.kl}) — ${yandex.note}.\n` : '';
+  const gNote = google.skipped ? `\n> Google пропущен: ${google.skipped}.\n` : '';
+  fs.writeFileSync(path.join(workDir, 'competitors.md'), `${sum.markdown}\n${srcNote}${gNote}${googleMd.join('\n')}\n`);
   const serp = { query, yandex, google, medianWords: sum.medianWords };
   fs.writeFileSync(path.join(workDir, 'serp.json'), JSON.stringify(serp, null, 2));
   return { ...serp, texts: pages.map((p) => p.text) };
