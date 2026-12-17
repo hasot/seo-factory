@@ -46,6 +46,10 @@ function render(dir) {
   const page = JSON.parse(fs.readFileSync(path.join(dir, 'page.json'), 'utf8'));
   const report = fs.existsSync(path.join(dir, 'report.md')) ? fs.readFileSync(path.join(dir, 'report.md'), 'utf8') : '';
   const blocks = page.blocks || [...(page.items || []).map((i) => ({ t: 'p', text: i.text })), ...(page.figures || []).map((f) => ({ t: 'img', ...f }))];
+  const hist = path.join(dir, 'history');
+  const first = fs.existsSync(hist) ? fs.readdirSync(hist).filter((f) => /^page\.r\d+\.before\.json$/.test(f)).sort()[0] : null;
+  const diff = first ? diffParagraphs(JSON.parse(fs.readFileSync(path.join(hist, first), 'utf8')), page) : [];
+  const diffHtml = diff.length ? `<section class="diff"><h2>Абзацы до и после редактуры (${diff.length})</h2>${diff.slice(0, 30).map((x) => `<div class="pair"><p class="before">${md(x.before) || '—'}</p><p class="after">${md(x.after) || '—'}</p></div>`).join('')}</section>` : '';
   const html = `<!doctype html><meta charset="utf-8"><title>${esc(page.title)}</title>
 <style>body{font:17px/1.55 -apple-system,sans-serif;margin:0;display:flex;gap:32px;padding:32px;background:#fafafa;color:#111}
 main{max-width:720px;background:#fff;padding:32px;border-radius:12px}aside.report{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;max-width:460px;position:sticky;top:32px;align-self:flex-start}
@@ -56,10 +60,6 @@ ${blocks.map(block).join('\n')}
 ${(page.faq || []).length ? `<h2>Вопросы</h2>${page.faq.map((f) => `<h3>${md(f.q)}</h3><p>${md(f.a)}</p>`).join('')}` : ''}
 ${(page.sources || []).length ? `<h2>Источники</h2><ul>${page.sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ul>` : ''}</main>
 ${diffHtml}<aside class="report">${esc(report)}</aside>`;
-  const hist = path.join(dir, 'history');
-  const first = fs.existsSync(hist) ? fs.readdirSync(hist).filter((f) => /^page\.r\d+\.before\.json$/.test(f)).sort()[0] : null;
-  const diff = first ? diffParagraphs(JSON.parse(fs.readFileSync(path.join(hist, first), 'utf8')), page) : [];
-  const diffHtml = diff.length ? `<section class="diff"><h2>Абзацы до и после редактуры (${diff.length})</h2>${diff.slice(0, 30).map((x) => `<div class="pair"><p class="before">${md(x.before) || '—'}</p><p class="after">${md(x.after) || '—'}</p></div>`).join('')}</section>` : '';
   const out = path.join(dir, 'preview.html');
   fs.writeFileSync(out, html);
   return out;
