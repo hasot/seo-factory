@@ -20,7 +20,7 @@ function verdict(output) {
   return { ok: false, reason: 'no RESULT line' };
 }
 
-function runRole({ role, promptPath, vars, workDir, allowedTools, timeoutMin = 40, model = process.env.CF_MODEL }) {
+async function runRole({ role, promptPath, vars, workDir, allowedTools, timeoutMin = 40, model = process.env.CF_MODEL }) {
   const prompt = fill(fs.readFileSync(promptPath, 'utf8'), vars);
   const transcriptPath = path.join(workDir, `${role}.log`);
   const args = ['-p', prompt, '--allowedTools', allowedTools.join(','), '--output-format', 'text'];
