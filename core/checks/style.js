@@ -3,7 +3,7 @@
 const { sentences, words } = require('../text');
 const STAMPS = require('../../data/ru-stamps.json').phrases;
 
-const DEFAULTS = { stampsBlockPer1000: 1, rhythmCv: 0.25, rhythmRun: 4, dashesPer1000: 12 };
+const DEFAULTS = { stampsBlockPer1000: 1, rhythmCv: 0.25, rhythmRun: 4, dashesPer1000: 20 };
 const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е');
 const th = (ctx) => ({ ...DEFAULTS, ...(ctx && ctx.thresholds) });
 const paragraphs = (a) => [a.lead, ...a.sections.flatMap((s) => s.paragraphs)].filter(Boolean);

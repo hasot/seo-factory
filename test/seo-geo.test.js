@@ -129,3 +129,12 @@ test('typography warns on straight quotes', () => {
   assert.deepEqual(run('typography', page(), ctx()), []);
   assert.equal(run('typography', page({ lead: 'Сервис "Пример" хорош.' }), ctx()).length, 1);
 });
+
+test('length-vs-top and title-desc use per-page ctx.limits when given', () => {
+  const c = ctx({ serp: { medianWords: 0, texts: [] }, limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: 5000 } });
+  assert.equal(run('length-vs-top', page(), c)[0].severity, 'block');
+});
+
+test('headings are skipped for flat pages (no h2 by format)', () => {
+  assert.deepEqual(run('headings', page({ blocks: [{ t: 'p', text: 'x' }] }), ctx({ flat: true })), []);
+});

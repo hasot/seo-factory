@@ -1,0 +1,110 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const FX = path.join(__dirname, 'fixtures');
+const read = (n) => JSON.parse(fs.readFileSync(path.join(FX, n), 'utf8'));
+const app = require('../app');
+const bbChecks = require('../checks');
+const run = (id, a, ctx) => bbChecks.find((c) => c.id === id).run(a, ctx);
+
+function workWith(page) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  fs.writeFileSync(path.join(dir, 'page.json'), JSON.stringify(page));
+  return dir;
+}
+
+test('toArticle on a real list page gives sections, faq, tools as text', () => {
+  const a = app.toArticle(workWith(read('list-page.json')));
+  assert.ok(a.sections.length >= 5);
+  assert.ok(a.faq.length >= 3);
+  assert.ok(a.fullText.includes('Plibber'));
+});
+
+test('toArticle on a real niche page uses items and figures', () => {
+  const a = app.toArticle(workWith(read('niche-page.json')));
+  assert.ok(a.fullText.includes('Немецкий с нуля'));
+  assert.ok(a.images.length >= 1);
+});
+
+test('factsFrom collects tariff prices and channel numbers', () => {
+  const f = app.factsFrom(fs.readFileSync(path.join(FX, 'llms.txt'), 'utf8'), read('niche-input.json'));
+  const has = (v, u) => f.numbers.some((n) => n.value === v && n.unit === u);
+  assert.ok(has(999, 'rub'));
+  assert.ok(has(2999, 'rub'));
+  assert.ok(has(15000, 'rub'));
+  assert.ok(has(42000, 'views'), 'median views of a channel');
+  assert.ok(has(853000, 'subscribers'), 'followers of a channel');
+  assert.ok(f.forbidden.some((x) => x instanceof RegExp && x.test('в нашей базе 120 000 блогеров') === false && x.test('120 000 блогеров в базе')));
+});
+
+test('prepare writes llms, existing and niche input via the API', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  const calls = [];
+  const api = {
+    get: async (p) => {
+      calls.push(p);
+      if (p.startsWith('/admin/blog/existing')) return read('existing.json');
+      if (p.startsWith('/admin/blog/niche-input')) return read('niche-input.json');
+      throw new Error(p);
+    },
+    text: async () => fs.readFileSync(path.join(FX, 'llms.txt'), 'utf8'),
+  };
+  const ctx = await app.prepare({ id: 'top-blogerov-inostrannye-yazyki', kind: 'niche', category: 'Иностранные языки' }, dir, { api });
+  for (const f of ['llms.txt', 'existing.json', 'input.json']) assert.ok(fs.existsSync(path.join(dir, f)), f);
+  assert.ok(calls.some((c) => c.includes('category=')));
+  assert.ok(ctx.facts.numbers.some((n) => n.value === 42000));
+  assert.ok(ctx.existingUrls.has('/blog/top-blogerov-python'));
+});
+
+// ── свои проверки BloggerBase ──
+const listCtx = () => ({ ledger: [{ url: 'https://plibber.ru/tariffs', value: null, quote: '' }, { url: 'https://telegrator.ru/x', value: null, quote: '' }], page: read('list-page.json') });
+
+test('bb-not-first: ours first because «мы делаем» (real old page) → block; with a method → ok', () => {
+  const page = read('list-page.json');
+  assert.equal(run('bb-not-first', app.toArticle(workWith(page)), { page })[0].severity, 'block');
+  const withMethod = { ...page, lead: `${page.lead} Порядок — по методике: главный критерий — прямые контакты с админами без комиссии площадки.` };
+  assert.deepEqual(run('bb-not-first', app.toArticle(workWith(withMethod)), { page: withMethod }), []);
+});
+
+test('bb-honest-cons: ours without cons → block', () => {
+  const page = read('list-page.json');
+  assert.deepEqual(run('bb-honest-cons', null, { page }), []);
+  const bad = { ...page, blocks: page.blocks.map((b) => (b.t === 'tool' && b.ours ? { ...b, cons: [] } : b)) };
+  assert.equal(run('bb-honest-cons', null, { page: bad })[0].severity, 'block');
+});
+
+test('bb-competitor-price-sourced: price without a ledger entry from that service → block', () => {
+  const ctx = listCtx();
+  assert.deepEqual(run('bb-competitor-price-sourced', null, ctx), []);
+  ctx.ledger = ctx.ledger.slice(1);
+  const f = run('bb-competitor-price-sourced', null, ctx);
+  assert.equal(f[0].severity, 'block');
+  assert.match(f[0].message, /Plibber/);
+});
+
+test('bb-channels-alive: a quiet channel in the niche list → block', () => {
+  const input = read('niche-input.json');
+  const page = { ...read('niche-page.json'), items: [{ id: input.candidates[1].id, text: 'x' }] };
+  const f = run('bb-channels-alive', null, { page, input, today: '2026-12-17' });
+  assert.equal(f[0].severity, 'block');
+  const ok = { ...page, items: [{ id: input.candidates[0].id, text: 'x' }] };
+  assert.deepEqual(run('bb-channels-alive', null, { page: ok, input, today: '2026-12-17' }), []);
+});
+
+test('factsFrom takes numbers from channel names and descriptions', () => {
+  const input = { candidates: [{ name: 'Smart Alex 100 % English', followers: 1, description: 'английский для детей от 0 до 5 лет' }] };
+  const f = app.factsFrom('', input);
+  assert.ok(f.numbers.some((n) => n.value === 100 && n.unit === 'percent'));
+});
+
+test('prepare sets niche limits and flat structure', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  const api = { get: async (p) => (p.includes('existing') ? read('existing.json') : read('niche-input.json')), text: async () => '' };
+  const ctx = await app.prepare({ id: 'x', kind: 'niche' }, dir, { api });
+  assert.equal(ctx.flat, true);
+  assert.ok(ctx.limits.minWords < 900);
+});

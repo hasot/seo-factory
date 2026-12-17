@@ -1,8 +1,142 @@
 'use strict';
+// Завод BloggerBase: подборки блогеров по нишам (данные своей базы) и сравнения сервисов.
+const fs = require('fs');
+const path = require('path');
+const state = require('../../core/state');
+const { fromBlocks } = require('../../core/article');
+const { extractNumbers } = require('../../core/text');
+const kw = require('./keywords');
+
+const SITE = 'https://blogger-base.ru';
+const ROOT = path.join(__dirname, '..', '..');
+const P = (n) => path.join(__dirname, 'prompts', n);
+const FACTORY = `node ${path.join(ROOT, 'bin', 'factory.js')}`;
+const apiDefault = () => require('./api');
+
+const readJson = (dir, n, fb = null) => (fs.existsSync(path.join(dir, n)) ? JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')) : fb);
+
+// Факты, которые странице можно утверждать: числа из llms.txt и числа каналов из базы.
+function factsFrom(llms, input) {
+  const numbers = extractNumbers(llms)
+    .filter((n) => n.unit)
+    .map((n) => ({ value: n.value, unit: n.unit, about: 'llms.txt' }));
+  for (const c of (input && input.candidates) || []) {
+    extractNumbers(`${c.name || ''}. ${c.description || ''}`)
+      .filter((n) => n.unit)
+      .forEach((n) => numbers.push({ value: n.value, unit: n.unit, about: c.name }));
+    numbers.push({ value: c.followers, unit: 'subscribers', about: c.name, tolerance: 0.05 });
+    const act = c.activity || {};
+    if (act.medianViews != null) numbers.push({ value: act.medianViews, unit: 'views', about: c.name, tolerance: 0.05 });
+  }
+  const forbidden = [
+    /\d[\d\s ]*\s*(блогер|канал|автор)[а-яё]*\s+в\s+(нашей\s+)?базе/i,
+    /в\s+(нашей\s+)?базе\s+(уже\s+)?(более|больше|свыше|около|почти)\s+\d/i,
+    'рассылает письма автоматически',
+    'отправляет письма блогерам автоматически',
+    'автоматически отправляет письма',
+  ];
+  return { numbers: numbers.filter((n) => Number.isFinite(n.value)), forbidden };
+}
+
+function toArticle(workDir) {
+  const page = readJson(workDir, 'page.json', {});
+  if (page.kind === 'niche' || page.items) {
+    const blocks = (page.items || []).map((it) => ({ t: 'p', text: it.text }));
+    (page.figures || []).forEach((f) => blocks.push({ t: 'img', src: f.src, alt: f.alt }));
+    return fromBlocks({ ...page, blocks: [{ t: 'h2', text: page.category || 'Подборка' }, ...blocks] });
+  }
+  return fromBlocks(page);
+}
+
+async function prepare(topic, workDir, { api = apiDefault() } = {}) {
+  const llms = await api.text(`${SITE}/llms.txt`);
+  fs.writeFileSync(path.join(workDir, 'llms.txt'), llms);
+  const existing = await api.get('/admin/blog/existing');
+  fs.writeFileSync(path.join(workDir, 'existing.json'), JSON.stringify(existing, null, 2));
+  let input = null;
+  if (topic.kind === 'niche') {
+    const q = new URLSearchParams();
+    if (topic.category) q.set('category', topic.category);
+    input = await api.get(`/admin/blog/niche-input?${q}`);
+    fs.writeFileSync(path.join(workDir, 'input.json'), JSON.stringify(input, null, 2));
+  }
+  const existingUrls = new Set([
+    ...existing.map((p) => `/blog/${p.slug}`),
+    '/reklama-u-blogerov', '/tseny-na-reklamu-u-blogerov', '/skolko-stoit-bloger', '/blogers', '/offer', '/blog',
+  ]);
+  return {
+    existing,
+    existingUrls,
+    allowedPaths: [/^\/reklama-u-blogerov(\/[a-z-]+)?$/, /^\/blogers(\/[a-z-]+)?$/, /^\/blogger\/[a-z0-9]+$/],
+    facts: factsFrom(llms, input),
+    slug: topic.kind === 'niche' ? (input && input.slug) : (topic.slug || topic.id),
+    today: state.today(),
+    flat: topic.kind === 'niche',
+    limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: topic.kind === 'niche' ? 450 : 900 },
+    vars: {
+      SLUG: topic.kind === 'niche' ? (input && input.slug) || '' : topic.slug || topic.id,
+      CATEGORY: (input && input.category) || topic.category || '',
+      CATEGORY_SLUG: ((input && input.slug) || '').replace(/^top-blogerov-/, ''),
+    },
+  };
+}
+
+const TOOLS = {
+  researcher: ['Read', 'Write', 'Glob', 'Grep', 'WebFetch', 'WebSearch', `Bash(${FACTORY} serp:*)`],
+  writer: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', 'Bash(curl:*)', 'Bash(cwebp:*)', 'Bash(mkdir:*)', 'Bash(ls:*)', 'mcp__higgsfield__generate_image_batch', 'mcp__higgsfield__generate_image', 'mcp__higgsfield__jobs_wait'],
+  editor: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', `Bash(${FACTORY} check:*)`],
+};
+
+async function validate(workDir, { api = apiDefault() } = {}) {
+  return api.publish(workDir, { dryRun: true });
+}
+
+// Черновик живёт в заводе: ~/.content-factory/drafts/bloggerbase/<id>/
+async function saveDraft(workDir, report, topic) {
+  const id = path.basename(workDir);
+  const dir = path.join(state.dir('drafts', 'bloggerbase'), id);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.cpSync(workDir, dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'topic.json'), JSON.stringify(topic, null, 2));
+  return id;
+}
+
+async function publish(draftDir, { api = apiDefault() } = {}) {
+  const r = await api.publish(draftDir, { dryRun: false });
+  if (!r.ok) throw new Error(`публикация не прошла: ${r.errors.join('; ')}`);
+  return r.url || `${SITE}/blog/${r.slug}`;
+}
+
+async function existing({ api = apiDefault() } = {}) {
+  return api.get('/admin/blog/existing');
+}
+
+const keywords = {
+  async expand(seed) {
+    const found = await kw.expand(seed, { quick: true });
+    return [...found].map(([phrase, v]) => ({ phrase, score: v.score, engines: [...v.engines], intent: kw.intent(phrase) }));
+  },
+  cluster: (rows) => kw.cluster(rows),
+};
+
 module.exports = {
   name: 'bloggerbase',
-  site: 'https://blogger-base.ru',
+  site: SITE,
   locales: ['ru'],
   limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: 900 },
   mode: 'draft',
+  schedule: ['mon', 'wed', 'fri'],
+  gscSite: 'sc-domain:blogger-base.ru',
+  seeds: () => require('./seeds.json').seeds,
+  prompts: { researcher: P('researcher.md'), writer: (kind) => P(kind === 'niche' ? 'writer-niche.md' : 'writer-list.md'), editor: P('editor.md') },
+  allowedTools: (role) => TOOLS[role],
+  factsFrom,
+  prepare,
+  toArticle,
+  checks: require('./checks'),
+  validate,
+  saveDraft,
+  publish,
+  existing,
+  keywords,
 };

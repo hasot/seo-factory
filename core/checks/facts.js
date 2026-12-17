@@ -18,7 +18,7 @@ const numbers = {
       const key = `${n.value}|${n.unit}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      if (known.some((f) => f.value === n.value && f.unit === n.unit)) continue;
+      if (known.some((f) => f.unit === n.unit && Math.abs(f.value - n.value) <= (f.tolerance || 0) * f.value)) continue;
       const entries = ledger.filter((e) => e.value === n.value && sameUnit(e.unit, n.unit));
       if (!entries.length) {
         out.push({ severity: 'block', where: 'факты', message: `«${n.raw}» без источника: …${n.context}… — взять из фактов, из реестра или убрать` });

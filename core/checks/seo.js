@@ -61,7 +61,7 @@ const titleDesc = {
   id: 'title-desc',
   group: 'seo',
   run(a, ctx) {
-    const l = ctx.app.limits;
+    const l = ctx.limits || ctx.app.limits;
     const out = [];
     if (a.seoTitle.length > l.seoTitle) out.push({ severity: 'block', where: 'seoTitle', message: `${a.seoTitle.length} символов, нужно ≤ ${l.seoTitle}` });
     const d = a.description.length;
@@ -74,7 +74,8 @@ const titleDesc = {
 const headings = {
   id: 'headings',
   group: 'seo',
-  run(a) {
+  run(a, ctx) {
+    if (ctx && ctx.flat) return [];
     const out = [];
     if (!a.h1.trim()) out.push({ severity: 'block', where: 'H1', message: 'нет заголовка H1' });
     a.sections.slice(1).forEach((s, i) => {
@@ -91,7 +92,7 @@ const length = {
   run(a, ctx) {
     const wc = words(a.fullText).length;
     const med = (ctx.serp && ctx.serp.medianWords) || 0;
-    const min = Math.max(ctx.app.limits.minWords, Math.round(0.8 * med));
+    const min = Math.max((ctx.limits || ctx.app.limits).minWords, Math.round(0.8 * med));
     if (wc < min) return [{ severity: 'block', where: 'объём', message: `${wc} слов, нужно не меньше ${min}${med ? ` (медиана топа ${med})` : ''}` }];
     if (med && wc > 2 * med) return [{ severity: 'warn', where: 'объём', message: `${wc} слов — вдвое больше топа (${med}): нет ли воды?` }];
     return [];

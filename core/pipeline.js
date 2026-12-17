@@ -90,7 +90,7 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     const query = topic.mainQuery || topic.query || topic.topic || topic.id;
     const base = await app.prepare(topic, workDir);
     const serp = await gatherSerp(query, workDir, d);
-    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '' };
+    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
     const role = (name, promptPath) => d.runRole({ role: name, promptPath, vars, workDir, allowedTools: app.allowedTools(name) });
 
     const research = await role('researcher', app.prompts.researcher);

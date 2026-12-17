@@ -59,3 +59,9 @@ test('forbidden may be a RegExp', () => {
   const ctx = { facts: { numbers: [], forbidden: [/\d[\d\s]*\s*(блогер|канал)[а-яё]*\s+в\s+базе/i] } };
   assert.equal(run('facts-forbidden', art('У нас 120 000 каналов в базе.'), ctx).length, 1);
 });
+
+test('facts with tolerance accept a rounded number', () => {
+  const ctx = { facts: { numbers: [{ value: 853000, unit: 'subscribers', about: 'Katy', tolerance: 0.05 }] }, ledger: [], sources: new Map() };
+  assert.deepEqual(run('facts-numbers', art('У канала около 850 тыс. подписчиков.'), ctx), []);
+  assert.equal(run('facts-numbers', art('У канала 700 тыс. подписчиков.'), ctx).length, 1);
+});
