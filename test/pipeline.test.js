@@ -124,3 +124,21 @@ test('review I-5: a broken page.json from the editor is a block, not a crash', a
   assert.equal(r.status, 'draft', 'editor rewrote a valid page in round 1');
   assert.equal(r.rounds, 1);
 });
+
+test('competitor analysis: top pages are analysed into competitors.json before research', async () => {
+  const log = [];
+  const d = deps(log);
+  d.serpTop = async (q, engine) => (engine === 'yandex' ? { results: [{ url: 'https://lemanapro.ru/x', title: 'x' }], questions: [] } : { results: [], questions: ['Можно ли резать на столешнице?'] });
+  d.fetchText = async () => fs.readFileSync(path.join(__dirname, 'fixtures', 'competitor.html'), 'utf8');
+  let sawCompetitors = false;
+  const orig = d.runRole;
+  d.runRole = async (o) => {
+    if (o.role === 'researcher') sawCompetitors = fs.existsSync(path.join(o.workDir, 'competitors.json')) && fs.existsSync(path.join(o.workDir, 'competitors.md'));
+    return orig(o);
+  };
+  const r = await runArticle(fakeApp(log), { ...TOPIC, id: 't8' }, { deps: d });
+  assert.equal(r.status, 'draft');
+  assert.ok(sawCompetitors);
+  const comp = JSON.parse(fs.readFileSync(path.join(r.dir, 'competitors.json'), 'utf8'));
+  assert.equal(comp.pages[0].site, 'lemanapro.ru');
+});

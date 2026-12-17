@@ -12,8 +12,8 @@ Main query: «{{MAIN_QUERY}}». Page kind: `{{KIND}}` (`list` — a comparison o
 
 ## Read first
 
-1. `{{WORK}}/serp.json` — the live top of Yandex (`yandex.results`: url + title) and Google (`google.results`: title + site, `google.questions`: «Похожие вопросы»), collected by the factory's browser today.
-2. `{{WORK}}/top/*.txt` — the text of the top Yandex pages that opened (first line is the URL). Pages that did not open — read them yourself with WebFetch (one try each; blocked → skip).
+1. `{{WORK}}/competitors.md` — **competitor analysis**: what the pages on the first places of Yandex write. A table (site, headline, words, tables, FAQ, last update) and every competitor's H2/H3 outline; plus Google's top titles and «Похожие вопросы». `{{WORK}}/competitors.json` — the same as data.
+2. `{{WORK}}/top/N.txt` — the main text of the competitor on place N (URL, headline, outline, then the text without menus and footers). **Read every one of them** — this is how you know what is already answered and how well. Pages missing there did not open: read them with WebFetch (one try each; blocked → skip).
 3. `{{WORK}}/llms.txt` — the only source of truth about BloggerBase. `{{WORK}}/existing.json` — pages already on /blog (do not plan a page that duplicates one; note which ones the author should link to).
 4. `{{WORK}}/input.json` (niche only) — channels from our database. `{{WORK}}/queries.json` (may be missing) — query data.
 5. To see the top for one more phrasing: `{{FACTORY}} serp "<запрос>" yandex` (prints JSON). Use it at most 3 times.
@@ -22,7 +22,8 @@ Main query: «{{MAIN_QUERY}}». Page kind: `{{KIND}}` (`list` — a comparison o
 
 - **Intent**: who types «{{MAIN_QUERY}}» and what they want to walk away with (choose a service? know a price? avoid a mistake?).
 - **Groups**: the sub-questions searchers have, phrased the way people type them (from the titles, Google «Похожие вопросы», subheadings of the top pages, the topic's notes). 4–8 groups. Each becomes a section or an FAQ question.
-- **Gaps** — the reason this page exists. Read the top pages and write down 3–6 concrete things they skip, answer vaguely or get wrong — and for each say where you looked (`seenAt`: URLs). Good gap: «никто не пишет, что у Telegram Ads минимальный бюджет считается в евро и что с этим делать из России». Bad gap: «мало примеров».
+- **What the top already covers** — from the outlines and texts: for each competitor, what it answers well. This goes to `covered` in the brief.
+- **Gaps** — the reason this page exists. Compare the searchers' groups with what the top covers and write down 3–6 concrete things the top skips, answers vaguely or gets wrong — and for each say where you looked (`seenAt`: competitor URLs from `competitors.json`). Good gap: «никто не пишет, что у Telegram Ads минимальный бюджет считается в евро и что с этим делать из России». Bad gap: «мало примеров».
 - **Compare**: if the reader chooses between options (services, platforms, formats), list them — the author must give a comparison table.
 - **Facts**: every number, price, commission, limit, date, rule the page will need about anything that is not BloggerBase. Confirm each one on the official source: the service's own pricing/help/offer page, a law text, a regulator, the platform's own docs — not a blog, an SEO listicle or another aggregator. Prefer pages valid in 2025–2026. Copy a verbatim quote that contains the number. If you cannot confirm a number, do not put it in the ledger — the page will go without it.
 
@@ -35,6 +36,7 @@ Write `{{WORK}}/brief.json`:
   "mainQuery": "{{MAIN_QUERY}}",
   "intent": "кто ищет и что хочет получить, 1–2 предложения",
   "groups": [{ "h2": "Как люди формулируют подвопрос", "queries": ["формулировка 1", "формулировка 2"] }],
+  "covered": [{ "url": "https://конкурент", "well": "что раскрыто хорошо", "weak": "что слабо или с ошибкой" }],
   "gaps": [{ "gap": "что топ не раскрывает — конкретно", "seenAt": ["https://..."] }],
   "faq": ["Вопрос так, как его ищут?"],
   "compare": ["Вариант 1", "Вариант 2"],

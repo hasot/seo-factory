@@ -57,30 +57,34 @@ function defaultDeps() {
   };
 }
 
-// Выдача + тексты топ-5 Яндекса: для исследователя (файлы top/*.txt) и для проверок объёма и уникальности.
+// Выдача и анализ конкурентов: что пишут на первых местах Яндекса. Для каждой статьи топ-10 —
+// основной текст (top/N.txt), заголовки, объём, таблицы, FAQ → competitors.json / competitors.md.
+// Медиана объёма и тексты нужны проверкам объёма и уникальности.
 async function gatherSerp(query, workDir, d) {
+  const { analyze, summary } = require('./competitors');
   const yandex = await d.serpTop(query, 'yandex');
   const google = await d.serpTop(query, 'google');
   const topDir = path.join(workDir, 'top');
   fs.mkdirSync(topDir, { recursive: true });
-  const texts = [];
-  for (const [i, r] of (yandex.results || []).slice(0, 5).entries()) {
+  const pages = [];
+  for (const [i, r] of (yandex.results || []).slice(0, 10).entries()) {
     try {
-      const { norm } = require('./ledger');
-      const t = norm(await d.fetchText(r.url));
-      if (words(t).length > 150) {
-        texts.push(t);
-        fs.writeFileSync(path.join(topDir, `${i + 1}.txt`), `${r.url}\n\n${t.slice(0, 60000)}`);
-      }
+      const c = analyze(await d.fetchText(r.url), r.url);
+      if (c.words < 40) continue; // заглушка, капча или пустая страница
+      pages.push(c);
+      const outline = c.headings.map((h) => `${h.level === 3 ? '  ' : ''}- ${h.text}`).join('\n');
+      fs.writeFileSync(path.join(topDir, `${i + 1}.txt`), `${r.url}\n${c.h1 || c.title}\n\nЗаголовки:\n${outline}\n\nТекст:\n${c.text.slice(0, 60000)}`);
     } catch {
       /* страница не открылась — исследователь возьмёт её сам или обойдётся */
     }
   }
-  const counts = texts.map((t) => words(t).length).sort((a, b) => a - b);
-  const medianWords = counts.length ? Math.round(counts[Math.floor(counts.length / 2)] * 0.6) : 0;
-  const serp = { query, yandex, google, medianWords };
+  const sum = summary(pages);
+  const googleMd = ['', '## Google: заголовки топа', ...(google.results || []).map((r) => `- ${r.title} (${r.site})`), '', '## Google: «Похожие вопросы»', ...(google.questions || []).map((q) => `- ${q}`)];
+  fs.writeFileSync(path.join(workDir, 'competitors.json'), JSON.stringify({ query, medianWords: sum.medianWords, pages: pages.map(({ text, ...rest }) => rest) }, null, 2));
+  fs.writeFileSync(path.join(workDir, 'competitors.md'), `${sum.markdown}\n${googleMd.join('\n')}\n`);
+  const serp = { query, yandex, google, medianWords: sum.medianWords };
   fs.writeFileSync(path.join(workDir, 'serp.json'), JSON.stringify(serp, null, 2));
-  return { ...serp, texts };
+  return { ...serp, texts: pages.map((p) => p.text) };
 }
 
 async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
