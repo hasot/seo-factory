@@ -1014,6 +1014,786 @@
         "difficulty": 4,
         "why": "26 запросов и тренд −48%; держать в хвосте серии «статус рейса по авиакомпаниям»."
       }
+    },
+    {
+      "id": "en-best-flight-tracker-app",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "best flight tracker app",
+      "phrases": [
+        "best flight tracker app",
+        "best flight tracker app for android",
+        "best flight tracker app for iphone",
+        "best flight tracker app free",
+        "best flight tracker app for prices",
+        "best flight tracker app reddit",
+        "best flight tracker app for android free",
+        "best flight tracker app ios",
+        "flight tracker app",
+        "best flight tracker app for military",
+        "flight tracker app free",
+        "best flight tracker app without ads",
+        "flight tracker app android"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-delay-compensation",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight delay compensation",
+      "phrases": [
+        "flight delay compensation",
+        "flight delay compensation us",
+        "flight delay compensation american airlines",
+        "flight delay compensation delta",
+        "flight delay compensation united",
+        "flight delay compensation uk",
+        "flight delay compensation calculator",
+        "flight delay compensation southwest",
+        "flight delay compensation rules",
+        "flight delay compensation eu"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-cancelled-what-to-do",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight cancelled what to do",
+      "phrases": [
+        "flight cancelled what to do",
+        "flight cancelled what to do next",
+        "flight got cancelled what to do",
+        "easyjet flight cancelled what to do",
+        "indigo flight cancelled what to do",
+        "spicejet flight cancelled what to do",
+        "delta flight cancelled what to do",
+        "klm flight cancelled what to do",
+        "westjet flight cancelled what to do",
+        "qatar flight cancelled what to do"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-status",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight status",
+      "phrases": [
+        "flight status",
+        "flight status tracker",
+        "flight status southwest",
+        "flight status california",
+        "flight status florida",
+        "flight status delta",
+        "flight status united",
+        "flight status american airlines",
+        "flight status jetblue",
+        "flight status frontier"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-track-a-flight",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "track a flight",
+      "phrases": [
+        "track a flight",
+        "track a flight american airlines",
+        "track a flight southwest",
+        "track a flight delta",
+        "track a flight united",
+        "track a flight in the air",
+        "track a flight frontier",
+        "track a flight in real time",
+        "track a flight jetblue",
+        "track a flight live"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-where-is-my-plane",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "where is my plane",
+      "phrases": [
+        "where is my plane",
+        "where is my plane coming from",
+        "where is my plane now",
+        "where is my plane delta",
+        "where is my plane coming from southwest",
+        "where is my plane american airlines",
+        "where is my plane coming from today",
+        "where is my plane coming from delta",
+        "where is my plane southwest",
+        "where is my plane coming from american airlines"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-when-does-boarding-start-for-a",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "when does boarding start for a flight",
+      "phrases": [
+        "when does boarding start for a flight",
+        "when does boarding start",
+        "when does boarding start before a flight",
+        "when does boarding start for international flights",
+        "when does boarding start delta",
+        "when does boarding start for southwest",
+        "when does boarding start for amtrak",
+        "when does boarding start for american airlines",
+        "when does boarding start united",
+        "when does boarding start for domestic flights"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-carry-on-size",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "carry-on size",
+      "phrases": [
+        "carry-on size",
+        "carry-on size for southwest airlines",
+        "carry-on size for american airlines",
+        "carry-on size luggage",
+        "carry-on size limits",
+        "carry-on size for united airlines",
+        "carry-on size for delta",
+        "carry-on size for frontier airlines",
+        "carry-on size for delta airlines",
+        "carry-on size for airlines"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-airplane-mode-on-a-plane",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "airplane mode on a plane",
+      "phrases": [
+        "airplane mode on a plane",
+        "is airplane mode on a plane necessary",
+        "does airplane mode on a plane matter",
+        "does airplane mode on a plane do anything",
+        "why use airplane mode on a plane",
+        "what does airplane mode on a plane do",
+        "do you need airplane mode on a plane",
+        "how important is airplane mode on a plane",
+        "should you use airplane mode on a plane"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-to-find-my-gateway-ip",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how to find my gateway ip address",
+      "phrases": [
+        "how to find my gateway ip address",
+        "how to find my gateway ip",
+        "how to find my gateway address",
+        "how to find my gateway",
+        "how to find my gateway id"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-log-app",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight log app",
+      "phrases": [
+        "flight log app",
+        "flight log app android",
+        "flight log app reddit",
+        "flight log app free"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-lost-luggage-store",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "lost luggage store",
+      "phrases": [
+        "lost luggage store",
+        "lost luggage",
+        "lost luggage store alabama"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-online-check-in-alaska-airlines",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "online check-in alaska airlines",
+      "phrases": [
+        "online check-in alaska airlines",
+        "online check-in united airlines",
+        "online check-in turkish airlines",
+        "online check-in singapore airlines international",
+        "online check-in american airlines"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-online-check-in-mexicana",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "online check-in mexicana",
+      "phrases": [
+        "online check-in mexicana",
+        "online check-in"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-log-apple",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight log apple",
+      "phrases": [
+        "flight log apple",
+        "flight log apple maps"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-lost-luggage-delivery",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "lost luggage delivery",
+      "phrases": [
+        "lost luggage delivery",
+        "lost luggage delivery driver"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-tight-layover-time",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "tight layover time",
+      "phrases": [
+        "tight layover time"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-forecast",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence forecast",
+      "phrases": [
+        "turbulence forecast"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-tight-layover-meaning",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "tight layover meaning",
+      "phrases": [
+        "tight layover meaning"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-online-check-in-for-great-clips",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "online check-in for great clips",
+      "phrases": [
+        "online check-in for great clips"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-american-airlines-tight-layover",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "american airlines tight layover",
+      "phrases": [
+        "american airlines tight layover"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-tracker",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence tracker",
+      "phrases": [
+        "turbulence tracker"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-tight-layover",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "tight layover แปล",
+      "phrases": [
+        "tight layover แปล"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-map",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence map",
+      "phrases": [
+        "turbulence map"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-to-find-my-gateway-password",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how to find my gateway password",
+      "phrases": [
+        "how to find my gateway password"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-lost-luggage-redeemed-souls",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "lost luggage redeemed souls",
+      "phrases": [
+        "lost luggage redeemed souls"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-what-is-too-short-of-a",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "what is too short of a layover",
+      "phrases": [
+        "what is too short of a layover"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-movie",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence movie",
+      "phrases": [
+        "turbulence movie"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-airplane-mode-on-a-flight",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "airplane mode on a flight",
+      "phrases": [
+        "airplane mode on a flight"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-to-find-my-gate-for",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how to find my gate for my flight",
+      "phrases": [
+        "how to find my gate for my flight"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-what-if-my-layover-is-too",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "what if my layover is too long",
+      "phrases": [
+        "what if my layover is too long"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-meaning",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence meaning",
+      "phrases": [
+        "turbulence meaning"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-to-find-my-gate-at",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how to find my gate at the airport",
+      "phrases": [
+        "how to find my gate at the airport"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-online-check-in-flair",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "online check-in flair",
+      "phrases": [
+        "online check-in flair"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-many-miles-have-i-flown",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how many miles have i flown on american airlines",
+      "phrases": [
+        "how many miles have i flown on american airlines"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-what-to-do-if-you-have",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "what to do if you have a short layover",
+      "phrases": [
+        "what to do if you have a short layover"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-dulles",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence dulles",
+      "phrases": [
+        "turbulence dulles"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-flight-logbook-app",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "flight logbook app",
+      "phrases": [
+        "flight logbook app"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-turbulence-east-coast",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "turbulence east coast",
+      "phrases": [
+        "turbulence east coast",
+        "turbulence in the east"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "en-how-to-find-my-gate-number",
+      "locale": "en",
+      "kind": "list",
+      "mainQuery": "how to find my gate number",
+      "phrases": [
+        "how to find my gate number"
+      ],
+      "wordstat": null,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 0,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
     }
   ]
 }
