@@ -66,16 +66,21 @@ async function gatherSerp(query, workDir, d, { locale = 'ru' } = {}) {
   const { analyze, summary } = require('./competitors');
   const ddg = d.ddgTop || require('./serp').ddgTop;
   // Капча — не обходим: берём конкурентов из DuckDuckGo и помечаем источник.
+  // Россия — Яндекс (API → браузер → DuckDuckGo при капче); другие рынки — DuckDuckGo своего региона.
   let yandex;
-  try {
-    yandex = await d.serpTop(query, 'yandex');
-  } catch (e) {
-    if (!(e instanceof NeedHuman)) throw e;
-    yandex = { ...(await ddg(query, DDG_REGION[locale] || 'ru-ru')), source: 'ddg', note: `Яндекс требует капчу (${e.reason}) — конкуренты из DuckDuckGo` };
+  if (locale === 'ru') {
+    try {
+      yandex = await d.serpTop(query, 'yandex');
+    } catch (e) {
+      if (!(e instanceof NeedHuman)) throw e;
+      yandex = { ...(await ddg(query, DDG_REGION[locale] || 'ru-ru')), source: 'ddg', note: `Яндекс требует капчу (${e.reason}) — конкуренты из DuckDuckGo` };
+    }
+  } else {
+    yandex = { ...(await ddg(query, DDG_REGION[locale] || 'us-en')), source: 'ddg', note: `рынок ${locale}: адреса топа из DuckDuckGo (${DDG_REGION[locale]}), Google прячет ссылки` };
   }
   let google;
   try {
-    google = await d.serpTop(query, 'google');
+    google = await d.serpTop(query, 'google', { locale });
   } catch (e) {
     if (!(e instanceof NeedHuman)) throw e;
     google = { results: [], questions: [], skipped: e.reason };
@@ -264,7 +269,7 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
       base.project = project;
       base.existingUrls = new Set([...(base.existingUrls || []), ...project.allPaths]);
     }
-    const serp = await gatherSerp(query, workDir, d);
+    const serp = await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
 
     let report;

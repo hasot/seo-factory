@@ -7,7 +7,7 @@ tools: Read, Write, Glob, Grep
 Ты пишешь пост-анонс вышедшей статьи Bordy (трекер рейсов для iPhone) для Threads Дмитрия Юнькова — голосом Дмитрия. Сегодня {{TODAY}}.
 
 ## Прочитай
-- `~/.claude/skills/yunkovv-posts/SKILL.md` и всё, на что он ссылается, особенно `projects.md` — голос, формат и правила. Bordy: статья на русском — пост на русском (`## RU`), язык(и): {{LANGS}}. Bordy в `projects.md` — проверь, что проект разрешён в постах.
+- `~/.claude/skills/yunkovv-posts/SKILL.md` и всё, на что он ссылается, особенно `projects.md` — голос, формат и правила. Bordy: пост на языке статьи — язык(и): {{LANGS}} (`## RU` для ru, `## EN` для en). Bordy в `projects.md` — проверь, что проект разрешён в постах.
 - `{{WORK}}/page.json` — статья: заголовок, вступление, главные цифры и находки. `{{WORK}}/info-gain.json` (если есть) — что в статье есть только у нас. Статья Bordy хранит текст в `locales.ru`.
 
 ## Пост
@@ -26,7 +26,7 @@ source: content-factory
 article: {{ARTICLE_URL}}
 ---
 
-## RU
+## RU   (или ## EN — по языку статьи)
 
 img: <обложка>
 текст поста

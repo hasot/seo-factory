@@ -56,8 +56,8 @@ async function defaultWriter(app, workDir, vars) {
   return r;
 }
 
-async function createAnnouncement(app, draftDir, url, { runWriter, fetchText } = {}) {
-  const cfg = app.social;
+async function createAnnouncement(app, draftDir, url, { runWriter, fetchText, langs } = {}) {
+  const cfg = { ...app.social, langs: langs || app.social.langs };
   const slug = (url.match(/\/blog\/([^/?#]+)/) || [])[1] || path.basename(draftDir);
   const file = path.join(cfg.postsDir, `${state.today()}-blog-${slug}.md`);
   let cover = '';

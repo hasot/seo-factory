@@ -96,11 +96,14 @@ async function yandexApi(query, creds, fetchFn = fetch, searchType = 'SEARCH_TYP
 
 const URLS = {
   yandex: (q) => `https://yandex.ru/search/?lr=225&text=${encodeURIComponent(q)}`,
-  google: (q) => `https://www.google.ru/search?hl=ru&gl=ru&num=10&q=${encodeURIComponent(q)}`,
+  google: (q, locale = 'ru') => {
+    const m = require('./keywords/suggest').market(locale);
+    return `https://www.google.com/search?hl=${m.hl}&gl=${m.gl}&num=10&q=${encodeURIComponent(q)}`;
+  },
 };
 
-async function topOn(page, query, engine) {
-  await page.goto(URLS[engine](query), { waitUntil: 'domcontentloaded', timeout: 45000 });
+async function topOn(page, query, engine, locale) {
+  await page.goto(URLS[engine](query, locale), { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.waitForTimeout(3000);
   await guard(page);
   return evalDoc(page, engine === 'yandex' ? parseYandexSerp : parseGoogleSerp);
@@ -108,18 +111,18 @@ async function topOn(page, query, engine) {
 
 // { query, engine, results, questions, source }. Кэш 7 дней; заблокированная страница не кэшируется.
 // Яндекс: сначала API (ключ Yandex Cloud), при ошибке — Chrome завода.
-async function top(query, engine, { page, creds = require('./wordstat').apiCreds(), fetchFn = fetch } = {}) {
-  const key = `${engine}|${query}`;
+async function top(query, engine, { page, locale = 'ru', creds = require('./wordstat').apiCreds(), fetchFn = fetch } = {}) {
+  const key = `${engine}|${locale}|${query}`;
   const hit = cache.get('serp', key, 7);
   if (hit) return hit;
-  if (engine === 'yandex' && creds) {
+  if (engine === 'yandex' && creds && locale === 'ru') {
     try {
       return cache.put('serp', key, { query, engine, ...(await yandexApi(query, creds, fetchFn)), source: 'api', fetchedAt: new Date().toISOString() });
     } catch (e) {
       console.error(`${e.message} — пробую браузер`);
     }
   }
-  const run = async (p) => ({ query, engine, ...(await topOn(p, query, engine)), fetchedAt: new Date().toISOString() });
+  const run = async (p) => ({ query, engine, ...(await topOn(p, query, engine, locale)), fetchedAt: new Date().toISOString() });
   const res = page ? await run(page) : await withBrowser(async (p) => {
     await pause(1000, 3000);
     return run(p);

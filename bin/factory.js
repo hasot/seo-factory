@@ -58,8 +58,12 @@ async function publishAndAnnounce(app, id, announceNow) {
   if (!app.social) return url;
   const social = require('../core/social');
   const done = path.join(lazy.state().dir('published', app.name), id);
+  const topicFile = path.join(done, 'topic.json');
+  const tl = require('fs').existsSync(topicFile) ? JSON.parse(require('fs').readFileSync(topicFile, 'utf8')).locale : null;
+  const langs = app.socialLangs ? app.socialLangs(tl || 'ru') : app.social.langs;
+  if (!langs.length) return url; // статьи на es/de/fr не анонсируем: аккаунтов на этих языках нет
   try {
-    const file = await social.createAnnouncement(app, done, url);
+    const file = await social.createAnnouncement(app, done, url, { langs });
     const post = social.sections(require('fs').readFileSync(file, 'utf8'));
     const text = Object.entries(post).map(([l, t]) => `## ${l.toUpperCase()}\n${t}`).join('\n\n');
     console.log(`\nПост-анонс (draft): ${file}\n\n${text}`);
@@ -115,17 +119,21 @@ const commands = {
     console.log(`${name}: загружено запросов — ${n}. Они пойдут в следующий factory topics ${name}.`);
   },
 
-  async topics([name]) {
+  async topics([name, ...rest]) {
     const app = lazy.app().loadApp(name);
+    const locale = flag(rest, '--locale') || (app.locales && app.locales.length > 1 ? 'ru' : null);
+    const L = (app.LANG && locale && app.LANG[locale]) || null;
+    const langVars = L ? { LOCALE: locale, LANG: L.name, MARKET: L.market } : {};
     const { collect } = require('../core/keywords/collect');
     const wordstat = require('../core/wordstat');
     const gsc = require('../core/keywords/gsc');
     const imported = require('../core/keywords/imports').load(name);
     let clusters;
     try {
-      clusters = await collect(app, app.seeds(), {
-        imported,
-        wordstat: (p) => wordstat.top(p),
+      clusters = await collect(app, app.seeds(locale || undefined), {
+        imported: locale && locale !== 'ru' ? [] : imported,
+        locale: locale || undefined,
+        wordstat: !locale || locale === 'ru' ? (p) => wordstat.top(p) : null,
         gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null,
       });
     } catch (e) {
@@ -133,15 +141,15 @@ const commands = {
       console.error(`Вордстат: ${e.message} — собираю без частоты`);
       const why = e.reason === 'captcha' ? 'Вордстат показал капчу — пройди её в Chrome завода' : 'Вордстат требует вход в Яндекс в Chrome завода';
       await require('../core/notify').tg(`✋ ${name}: ${why}. Темы собраны без частоты (подсказки, импорт, Search Console).`);
-      clusters = await collect(app, app.seeds(), { imported, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
+      clusters = await collect(app, app.seeds(locale || undefined), { imported: locale && locale !== 'ru' ? [] : imported, locale: locale || undefined, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
     const existingPages = await app.existing();
-    const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), existingPages);
+    const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), existingPages, { locale });
     // Динамика спроса за год — по главным запросам новых и ещё не утверждённых тем.
-    const proposed = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed');
+    const proposed = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed' && (!locale || (t.locale || 'ru') === locale));
     const ws = require('../core/wordstat');
     const data = lazy.topics().load(topicsFile(name));
-    for (const t of data.topics.filter((x) => x.status === 'proposed').slice(0, 40)) {
+    for (const t of data.topics.filter((x) => x.status === 'proposed' && (!locale || (x.locale || 'ru') === locale) && (!locale || locale === 'ru')).slice(0, 40)) {
       try {
         const dyn = await ws.dynamics(t.mainQuery);
         if (dyn) t.trend = dyn.trend;
@@ -153,20 +161,20 @@ const commands = {
     require('fs').writeFileSync(topicsFile(name), `${JSON.stringify(data, null, 2)}\n`);
     // Стратег расставляет приоритеты по ценности для бизнеса; решение остаётся за Дмитрием.
     if (app.agentsDir && proposed.length) {
-      const work = lazy.state().dir(name, 'strategy', lazy.state().today());
-      require('fs').writeFileSync(path.join(work, 'candidates.json'), JSON.stringify(lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed'), null, 2));
+      const work = lazy.state().dir(name, 'strategy', `${lazy.state().today()}${locale ? `-${locale}` : ''}`);
+      require('fs').writeFileSync(path.join(work, 'candidates.json'), JSON.stringify(proposed, null, 2));
       require('fs').writeFileSync(path.join(work, 'existing.json'), JSON.stringify(existingPages, null, 2));
       try {
         require('fs').writeFileSync(path.join(work, 'llms.txt'), await (await fetch(`${app.site}/llms.txt`)).text());
       } catch {
         /* без llms.txt */
       }
-      const r = await runAppAgent(app, 'strategist', work);
+      const r = await runAppAgent(app, 'strategist', work, langVars);
       const f = path.join(work, 'strategy.json');
       if (r.ok && require('fs').existsSync(f)) lazy.topics().applyStrategy(topicsFile(name), JSON.parse(require('fs').readFileSync(f, 'utf8')));
       else console.error(`стратег: ${r.reason}`);
     }
-    const all = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed').sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    const all = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed' && (!locale || (t.locale || 'ru') === locale)).sort((a, b) => (b.priority || 0) - (a.priority || 0));
     console.log(`Новых тем: ${added.length}, всего предложено: ${all.length}\n`);
     console.log('| приоритет | id | запрос | в месяц | тренд | показы сайта | уже в выдаче | совет стратега |\n|---|---|---|---|---|---|---|---|');
     for (const t of all) console.log(`| ${t.priority ?? '—'} | ${t.id} | ${t.mainQuery} | ${t.wordstat ?? '—'} | ${t.trend && t.trend.changePct != null ? `${t.trend.changePct > 0 ? '+' : ''}${t.trend.changePct}%` : '—'} | ${t.impressions || '—'} | ${t.quickWin ? `${t.quickWinEngine || 'google'} ~${t.quickWinPosition ?? ''}` : '—'} | ${t.strategy ? `${t.strategy.action}: ${t.strategy.why}` : '—'} |`);
@@ -192,16 +200,22 @@ const commands = {
       console.log(`${name}: сегодня статья уже написана — следующая завтра`);
       return 0;
     }
-    let topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file);
-    // Автопилот: нет утверждённых — завод сам берёт лучшую предложенную тему.
+    // Многоязычный завод: язык дня по кругу (или --locale).
+    const locale = app.locales && app.locales.length > 1 ? flag(rest, '--locale') || pace.localeFor(app) : undefined;
+    let topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file, { locale });
+    // Автопилот: нет утверждённых — завод сам берёт лучшую предложенную тему; нет и предложенных — сначала собирает темы рынка.
     if (!topic && !id && pace.autopilot(app)) {
-      topic = lazy.topics().autoPick(file);
+      topic = lazy.topics().autoPick(file, { locale });
+      if (!topic && locale) {
+        await commands.topics([name, '--locale', locale]);
+        topic = lazy.topics().autoPick(file, { locale });
+      }
       if (topic) await require('../core/notify').tg(`🤖 ${name}: автопилот взял тему «${topic.mainQuery}»${topic.strategy ? ` — ${topic.strategy.why}` : ''}`);
     }
     if (!topic) {
       const msg = id ? `нет темы ${id}` : 'нет утверждённых тем';
       console.log(`${name}: ${msg}`);
-      if (!id) await require('../core/notify').tg(`✋ ${name}: ${msg} — запусти /bb-topics и утверди несколько`);
+      if (!id) await require('../core/notify').tg(`✋ ${name}: ${msg}${locale ? ` (${locale})` : ''} — запусти /bb-topics и утверди несколько`);
       return id ? 1 : 0;
     }
     if (['published', 'drafted'].includes(topic.status)) {

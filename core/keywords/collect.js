@@ -9,15 +9,15 @@ const { coverage } = require('../checks/util');
 const WORDSTAT_MAX = 60;
 const JUNK = /@|\d{5,}|\+7|https?:/;
 
-async function collect(app, seeds, { wordstat = null, gsc = null, imported = [] } = {}) {
+async function collect(app, seeds, { wordstat = null, gsc = null, imported = [], locale } = {}) {
   const rows = [];
-  for (const seed of seeds) rows.push(...(await app.keywords.expand(seed)));
+  for (const seed of seeds) rows.push(...(await (locale ? app.keywords.expand(seed, locale) : app.keywords.expand(seed))));
   const tag = app.keywords.tag || ((r) => r);
   const have = new Set(rows.map((r) => r.phrase));
   for (const r of imported) {
     const phrase = String(r.query).toLowerCase().replace(/^[,.\s]+/, '').trim();
     if (!phrase.includes(' ') || JUNK.test(phrase) || have.has(phrase)) continue;
-    if (app.keywords.relevant && !app.keywords.relevant(phrase)) continue;
+    if (app.keywords.relevant && !app.keywords.relevant(phrase, locale)) continue;
     have.add(phrase);
     rows.push(tag({ phrase, score: Math.max(1, Math.round((r.impressions || 0) / 5)), engines: [r.engine] }));
   }

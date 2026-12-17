@@ -173,3 +173,18 @@ test('captcha on Yandex → competitors from DuckDuckGo; captcha on Google → a
   assert.deepEqual(s.google.results, []);
   assert.match(fs.readFileSync(path.join(dir, 'competitors.md'), 'utf8'), /DuckDuckGo/);
 });
+
+test('non-Russian articles take competitors from DuckDuckGo of their market and Google in their language', async () => {
+  const { gatherSerp } = require('../core/pipeline');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-loc-'));
+  const calls = [];
+  const d = {
+    serpTop: async (q, engine, opts = {}) => (calls.push([engine, opts.locale]), { results: [], questions: ['Wann gibt es Entschädigung?'] }),
+    ddgTop: async (q, kl) => (calls.push(['ddg', kl]), { results: [{ url: 'https://example.de/a', title: 'A' }], questions: [] }),
+    fetchText: async () => '<main><h1>A</h1><p>' + 'wort '.repeat(200) + '</p></main>',
+  };
+  const s = await gatherSerp('flugverspätung entschädigung', dir, d, { locale: 'de' });
+  assert.deepEqual(calls, [['ddg', 'de-de'], ['google', 'de']]);
+  assert.equal(s.yandex.results[0].url, 'https://example.de/a');
+  assert.deepEqual(s.google.questions, ['Wann gibt es Entschädigung?']);
+});
