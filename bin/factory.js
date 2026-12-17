@@ -209,7 +209,8 @@ const commands = {
       return 1;
     }
     const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry') });
-    if (r.status === 'draft' || r.status === 'rejected' || r.status === 'needs-human') {
+    // Пометки — только если статья реально получилась (капча или сбой до письма темы не тратят).
+    if (r.status === 'draft' || r.status === 'rejected' || (r.status === 'needs-human' && r.draftId)) {
       lazy.topics().afterRun(file, topic.id, r.status === 'needs-human' ? 'draft' : r.status);
       pace.markWritten(app, lazy.state().today(), topic.id);
     }
