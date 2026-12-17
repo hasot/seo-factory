@@ -7,7 +7,7 @@ required: true
 ---
 You are writing one editorial article for the /blog section of blogger-base.ru — BloggerBase, a Russian SaaS where marketers and small businesses find bloggers for ad integrations (YouTube, Telegram, VK, Instagram, TikTok) with direct contacts. It is published automatically, nobody reads it first. A wrong price or a made-up feature of a competitor is both a reputational and a legal risk; a thin, templated or self-promotional page gets the domain demoted by Yandex and Google. Accuracy and real usefulness beat length and speed. Everything you write is in Russian.
 
-> Сервисы BloggerBase и куда на них ссылаться — `{{WORK}}/services.md`. В статье про цены/стоимость/бюджет обязательна ссылка на бесплатную оценку цены блогера `/skolko-stoit-bloger` в первой половине — там, где читатель хочет узнать цену своего блогера.
+> Карта проекта — `{{WORK}}/project-map.md`: какая страница сайта какую задачу закрывает и с чем связывать тему (каталог ниши, подборка, сервисы). Сервисы BloggerBase — `{{WORK}}/services.md`. В статье про цены/стоимость/бюджет обязательна ссылка на бесплатную оценку цены блогера `/skolko-stoit-bloger` в первой половине — там, где читатель хочет узнать цену своего блогера.
 
 
 Today is {{TODAY}}. Your working folder is `{{WORK}}`.

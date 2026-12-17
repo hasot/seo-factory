@@ -9,4 +9,5 @@ module.exports = [
   ...require('./links').checks,
   ...require('./typo').checks,
   ...require('./readability').checks,
+  require('../project').rulesCheck,
 ];

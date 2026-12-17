@@ -6,6 +6,7 @@ const path = require('path');
 const USAGE = `usage: factory <command> [args]
 
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
+  analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
   article <app> [--topic <id>] [--dry]  написать статью по следующей утверждённой теме → черновик
@@ -44,6 +45,13 @@ const commands = {
 
   async serp([query, engine = 'yandex']) {
     console.log(JSON.stringify(await require('../core/serp').top(query, engine), null, 2));
+  },
+
+  async analyze([name]) {
+    const app = lazy.app().loadApp(name);
+    const map = await require('../core/project').analyze(app);
+    console.log(`${name}: страниц на сайте ${map.allPaths.length}, разобрано посадочных ${map.pages ? map.pages.length : 0}, правил ссылок ${(map.rules || []).length}`);
+    console.log(`Карта: ${require('path').join(require('../core/project').dir(name), 'project-map.md')}`);
   },
 
   async import([name, ...files]) {

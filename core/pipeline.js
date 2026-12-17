@@ -233,6 +233,12 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
   try {
     const query = topic.mainQuery || topic.query || topic.topic || topic.id;
     const base = await app.prepare(topic, workDir);
+    // Карта проекта: при первом запуске (и раз в 14 дней) завод разбирает сайт и знает, с чем связывать тему.
+    const project = await (d.ensureProject || ((a, w) => require('./project').ensure(a, w)))(app, workDir);
+    if (project) {
+      base.project = project;
+      base.existingUrls = new Set([...(base.existingUrls || []), ...project.allPaths]);
+    }
     const serp = await gatherSerp(query, workDir, d);
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
 

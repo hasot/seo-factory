@@ -162,6 +162,18 @@ module.exports = {
   mode: 'draft',
   schedule: ['mon', 'wed', 'fri'],
   gscSite: 'sc-domain:blogger-base.ru',
+  // Анализ проекта: карта сайта → какая страница какую задачу закрывает (core/project.js, агент project-analyst).
+  project: {
+    sitemap: `${SITE}/sitemap.xml`,
+    llms: true,
+    skip: [/^\/blogger\//, /^\/(privacy|terms|refunds|contacts|redaktsiya)$/],
+    groups: [
+      { prefix: '/blogers/', label: 'Каталог блогеров по нишам: /blogers/<ниша> — список каналов ниши с контактами (по подписке)' },
+      { prefix: '/blog/', label: 'Статьи блога: подборки топ-блогеров по нишам (/blog/top-blogerov-*) и сравнения сервисов' },
+    ],
+    maxAgeDays: 14,
+  },
+  projectFiles: { 'services.md': path.join(__dirname, 'services.md') },
   seeds: () => require('./seeds.json').seeds,
   // Отдел агентов: прогоняется для каждой статьи (см. docs/design.md, «Отдел агентов»).
   agentsDir: path.join(__dirname, 'agents'),
