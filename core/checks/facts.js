@@ -13,7 +13,7 @@ const numbers = {
     const ledger = ctx.ledger || [];
     const out = [];
     const seen = new Set();
-    for (const n of extractNumbers(a.fullText)) {
+    for (const n of extractNumbers(a.fullText, { locale: ctx.locale || 'ru' })) {
       if (!n.unit) continue;
       const key = `${n.value}|${n.unit}`;
       if (seen.has(key)) continue;
@@ -24,7 +24,7 @@ const numbers = {
         out.push({ severity: 'block', where: 'факты', message: `«${n.raw}» без источника: …${n.context}… — взять из фактов, из реестра или убрать` });
         continue;
       }
-      const states = entries.map((e) => confirmed(e, ctx.sources));
+      const states = entries.map((e) => confirmed(e, ctx.sources, ctx.locale || 'ru'));
       if (states.includes('ok')) {
         const okOnes = entries.filter((e, i) => states[i] === 'ok');
         if (ctx.ledgerAtResearch && !okOnes.some((e) => ctx.ledgerAtResearch.some((r) => sameEntry(r, e)))) {

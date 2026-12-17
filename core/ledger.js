@@ -46,12 +46,12 @@ const { words } = require('./text');
 
 // Запись подтверждена: цитата не короче 5 слов, источник открылся, цитата на странице
 // (без учёта пробелов, тегов, сущностей), в цитате то же число с той же единицей.
-function confirmed(entry, sources) {
+function confirmed(entry, sources, locale = 'ru') {
   if (words(entry.quote || '').length < 5) return 'short';
   const src = sources && sources.get(entry.url);
   if (!src || !src.ok) return 'unreachable';
   if (!squash(src.text).includes(squash(norm(entry.quote)))) return 'no-quote';
-  if (entry.value != null && !extractNumbers(entry.quote).some((n) => n.value === entry.value && n.unit === (entry.unit ?? null))) return 'no-number';
+  if (entry.value != null && !extractNumbers(entry.quote, { locale }).some((n) => n.value === entry.value && n.unit === (entry.unit ?? null))) return 'no-number';
   return 'ok';
 }
 

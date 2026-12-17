@@ -1,10 +1,12 @@
 'use strict';
 // Почерк нейросети: штампы, одинаковые начала, монотонный ритм, тире, невидимые символы, шаблонные концовки.
 const { sentences, words } = require('../text');
-const STAMPS = require('../../data/ru-stamps.json').phrases;
+const STAMPS = { ru: require('../../data/ru-stamps.json').phrases };
+for (const l of ['en', 'es', 'de', 'fr']) STAMPS[l] = require(`../../data/stamps-${l}.json`).phrases;
+const stampsFor = (ctx) => STAMPS[(ctx && ctx.locale) || 'ru'] || STAMPS.ru;
 
 const DEFAULTS = { stampsBlockPer1000: 1, rhythmCv: 0.25, rhythmRun: 4, dashesPer1000: 20 };
-const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е');
+const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[’']/g, "'");
 const th = (ctx) => ({ ...DEFAULTS, ...(ctx && ctx.thresholds) });
 const paragraphs = (a) => [a.lead, ...a.sections.flatMap((s) => s.paragraphs)].filter(Boolean);
 const wordCount = (a) => words(a.fullText).length || 1;
@@ -15,7 +17,7 @@ const stamps = {
   run(a, ctx) {
     const text = norm(a.fullText);
     const found = [];
-    for (const p of STAMPS) {
+    for (const p of stampsFor(ctx)) {
       const n = text.split(norm(p)).length - 1;
       if (n) found.push({ p, n });
     }

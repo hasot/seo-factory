@@ -55,3 +55,11 @@ test('live text passes every style check', () => {
   const a = art(LIVE);
   for (const c of style.checks) assert.deepEqual(c.run(a, {}), [], c.id);
 });
+
+test('stamps use the dictionary of the article language', () => {
+  const en = fromBlocks({ title: 't', lead: '', blocks: [{ t: 'p', text: "In today's fast-paced world, it's important to note that travel can be stressful." }] });
+  const f = style.checks.find((c) => c.id === 'stamps').run(en, { locale: 'en' });
+  assert.ok(f.length >= 2, JSON.stringify(f));
+  const de = fromBlocks({ title: 't', lead: '', blocks: [{ t: 'p', text: 'In der heutigen schnelllebigen Welt ist es wichtig zu beachten, dass Reisen stressig ist.' }] });
+  assert.ok(style.checks.find((c) => c.id === 'stamps').run(de, { locale: 'de' }).length >= 1);
+});
