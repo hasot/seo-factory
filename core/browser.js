@@ -61,7 +61,8 @@ async function withBrowser(fn) {
   const { chromium } = require('playwright-core');
   const browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
   const ctx = browser.contexts()[0];
-  const page = ctx.pages().find((p) => !p.url().startsWith('chrome')) || (await ctx.newPage());
+  // Вкладку входа (passport) не трогаем — там Дмитрий может как раз вводить код.
+  const page = ctx.pages().find((p) => !p.url().startsWith('chrome') && !/passport\.yandex|accounts\.google/.test(p.url())) || (await ctx.newPage());
   try {
     return await fn(page);
   } finally {
