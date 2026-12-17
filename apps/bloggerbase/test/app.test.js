@@ -143,7 +143,7 @@ test('bb-price-tool-link: a price article must link the free price estimator ear
   assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(pageEarly)), ctx(pageEarly)), []);
   const pageLate = { ...pageNo, blocks: blocks(true, 7) };
   assert.equal(run('bb-price-tool-link', app.toArticle(workWith(pageLate)), ctx(pageLate))[0].severity, 'warn');
-  const other = { title: 'Как найти блогера', lead: 'x', blocks: blocks(false) };
+  const other = { title: 'Как найти блогера', lead: 'x', blocks: [{ t: 'h2', text: 'Поиск' }, { t: 'p', text: 'Ищите по нише и смотрите свежие ролики.' }] };
   assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(other)), { page: other, brief: { mainQuery: 'как найти блогера' } }), []);
 });
 
@@ -152,4 +152,39 @@ test('prepare copies the BloggerBase services list for the agents', async () => 
   const api = { get: async () => read('existing.json'), text: async () => '' };
   await app.prepare({ id: 'x', kind: 'list' }, dir, { api });
   assert.match(fs.readFileSync(path.join(dir, 'services.md'), 'utf8'), /skolko-stoit-bloger/);
+});
+
+test('saveDraft puts the article on the site as a draft and remembers its id', async () => {
+  process.env.CF_STATE = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-bbd-'));
+  const work = workWith(read('list-page.json'));
+  let opts = null;
+  const api = { publish: async (d, o) => ((opts = o), { ok: true, errors: [], id: 'post42', slug: 's', url: 'https://blogger-base.ru/blog/s' }) };
+  const id = await app.saveDraft(work, { passed: 1, total: 1 }, { id: 't' }, { api });
+  assert.deepEqual(opts, { dryRun: false, status: 'draft' });
+  const site = JSON.parse(fs.readFileSync(path.join(process.env.CF_STATE, 'drafts', 'bloggerbase', id, 'site.json'), 'utf8'));
+  assert.equal(site.id, 'post42');
+  delete process.env.CF_STATE;
+});
+
+test('publish of a site draft flips its status to published', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: 'post42', slug: 's', url: 'https://blogger-base.ru/blog/s' }));
+  const calls = [];
+  const api = { setStatus: async (id, st) => (calls.push([id, st]), { slug: 's', status: st }), publish: async () => { throw new Error('must not re-upload'); } };
+  const url = await app.publish(dir, { api });
+  assert.deepEqual(calls, [['post42', 'published']]);
+  assert.equal(url, 'https://blogger-base.ru/blog/s');
+});
+
+test('bb-price-tool-link: any article that talks about ad prices must link the estimator', () => {
+  const page = { title: 'Как найти блогера для рекламы', lead: 'x', blocks: [{ t: 'h2', text: 'Бюджет' }, { t: 'p', text: 'Цена рекламы у блогера зависит от просмотров, а не от подписчиков.' }, { t: 'p', text: 'Дальше о поиске.' }] };
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(page)), { page, brief: { mainQuery: 'как найти блогера' } })[0].severity, 'block');
+});
+
+test('discard hides the site draft', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: 'post42' }));
+  const calls = [];
+  await app.discard(dir, { api: { setStatus: async (id, st) => calls.push([id, st]) } });
+  assert.deepEqual(calls, [['post42', 'hidden']]);
 });

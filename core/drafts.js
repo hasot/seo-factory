@@ -40,9 +40,10 @@ async function approve(app, id) {
   return url;
 }
 
-function reject(app, id, why) {
+async function reject(app, id, why) {
   const d = dirOf(app.name, id);
   if (!fs.existsSync(d)) throw new Error(`нет черновика ${id}`);
+  if (app.discard) await app.discard(d);
   const topic = readJson(path.join(d, 'topic.json'), null);
   if (topic && topic.id) {
     try {

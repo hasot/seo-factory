@@ -61,13 +61,15 @@ const channelsAlive = {
 
 // Статья про цены обязана вести на бесплатную оценку цены блогера — и не в самом конце.
 const PRICE = /цен|стоит|стоимост|прайс|бюджет|расцен|платят|cpm|сколько берут/i;
+// Речь о цене рекламы где угодно в тексте — тоже повод вести на оценку.
+const PRICE_TEXT = /(цен[аеуыой]*|стоимост[ьи]|прайс|расценк[аи])\s+(на\s+)?(рекламы|интеграци|размещени|поста)|реклам[аеуы]\s+(у\s+\S+\s+)?(стоит|обойд[её]тся)|сколько\s+(стоит|берут|платят)|бюджет\s+(на\s+)?реклам/i;
 const TOOL = '/skolko-stoit-bloger';
 const priceTool = {
   id: 'bb-price-tool-link',
   group: 'app',
   run(a, ctx) {
     const q = `${(ctx.brief && ctx.brief.mainQuery) || ''} ${a.title}`;
-    if (!PRICE.test(q)) return [];
+    if (!PRICE.test(q) && !PRICE_TEXT.test(a.fullText)) return [];
     const blocks = (ctx.page && (ctx.page.blocks || (ctx.page.items || []).map((i) => ({ t: 'p', text: i.text })))) || [];
     const at = blocks.findIndex((b) => JSON.stringify(b).includes(TOOL));
     const inLead = String((ctx.page && ctx.page.lead) || '').includes(TOOL);

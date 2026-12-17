@@ -100,20 +100,38 @@ async function validate(workDir, { api = apiDefault() } = {}) {
   return api.publish(workDir, { dryRun: true });
 }
 
-// Черновик живёт в заводе: ~/.content-factory/drafts/bloggerbase/<id>/
-async function saveDraft(workDir, report, topic) {
+// Черновик кладётся на сайт BloggerBase со статусом draft (видно в админке, не видно читателям)
+// и копией в заводе: ~/.content-factory/drafts/bloggerbase/<id>/ (site.json — id страницы на сайте).
+async function saveDraft(workDir, report, topic, { api = apiDefault() } = {}) {
+  const r = await api.publish(workDir, { dryRun: false, status: 'draft' });
+  if (!r.ok) throw new Error(`черновик на сайт не лёг: ${r.errors.join('; ')}`);
   const id = path.basename(workDir);
   const dir = path.join(state.dir('drafts', 'bloggerbase'), id);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.cpSync(workDir, dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'topic.json'), JSON.stringify(topic, null, 2));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: r.id, slug: r.slug, url: r.url || `${SITE}/blog/${r.slug}` }, null, 2));
   return id;
 }
 
+// Публикация = перевод черновика на сайте в published. Повторно статью не загружаем.
 async function publish(draftDir, { api = apiDefault() } = {}) {
-  const r = await api.publish(draftDir, { dryRun: false });
-  if (!r.ok) throw new Error(`публикация не прошла: ${r.errors.join('; ')}`);
-  return r.url || `${SITE}/blog/${r.slug}`;
+  const f = path.join(draftDir, 'site.json');
+  if (!fs.existsSync(f)) {
+    const r = await api.publish(draftDir, { dryRun: false });
+    if (!r.ok) throw new Error(`публикация не прошла: ${r.errors.join('; ')}`);
+    return r.url || `${SITE}/blog/${r.slug}`;
+  }
+  const site = JSON.parse(fs.readFileSync(f, 'utf8'));
+  await api.setStatus(site.id, 'published');
+  return site.url;
+}
+
+// Отклонённый черновик прячем с сайта (hidden), чтобы не висел в админке как готовый.
+async function discard(draftDir, { api = apiDefault() } = {}) {
+  const f = path.join(draftDir, 'site.json');
+  if (!fs.existsSync(f)) return;
+  await api.setStatus(JSON.parse(fs.readFileSync(f, 'utf8')).id, 'hidden');
 }
 
 async function existing({ api = apiDefault() } = {}) {
@@ -167,6 +185,7 @@ module.exports = {
   validate,
   saveDraft,
   publish,
+  discard,
   existing,
   keywords,
 };

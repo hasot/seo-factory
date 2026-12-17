@@ -132,7 +132,7 @@ const commands = {
 
   async reject([id, ...why]) {
     const app = findDraft(id);
-    console.log(`Отклонено: ${lazy.drafts().reject(app, id, why.join(' '))}`);
+    console.log(`Отклонено: ${await lazy.drafts().reject(app, id, why.join(' '))}`);
   },
 
   async check([target, name = 'bloggerbase']) {

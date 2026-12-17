@@ -59,7 +59,7 @@ test('drafts: list, approve publishes and marks topic, reject moves to rejected'
   assert.equal(url, 'https://x/blog/t1');
   assert.equal(topics.load(f).topics[0].status, 'published');
   assert.equal(drafts.list('fake').length, 1);
-  drafts.reject(app, '2026-12-17-t2', 'вода');
+  await drafts.reject(app, '2026-12-17-t2', 'вода');
   assert.equal(drafts.list('fake').length, 0);
   assert.equal(topics.load(f).topics[1].status, 'approved', 'rejected draft keeps the topic for a retry');
   assert.ok(fs.existsSync(path.join(process.env.CF_STATE, 'rejected', 'fake', '2026-12-17-t2', 'why.txt')));
@@ -116,6 +116,15 @@ test('review I-2: rejecting a draft returns its topic to approved', async () => 
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'page.json'), '{}');
   fs.writeFileSync(path.join(d, 'topic.json'), JSON.stringify({ id: 't9' }));
-  drafts.reject({ name: 'fake2', topicsFile: f }, '2026-12-17-t9', 'вода');
+  await drafts.reject({ name: 'fake2', topicsFile: f }, '2026-12-17-t9', 'вода');
   assert.equal(topics.load(f).topics[0].status, 'approved');
+});
+
+test('reject asks the app to discard the site draft', async () => {
+  const d = path.join(process.env.CF_STATE, 'drafts', 'fake3', '2026-12-17-x');
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'page.json'), '{}');
+  const seen = [];
+  await drafts.reject({ name: 'fake3', topicsFile: topicsFile([]), discard: async (dir) => seen.push(dir) }, '2026-12-17-x', 'нет');
+  assert.equal(seen.length, 1);
 });

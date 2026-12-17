@@ -39,7 +39,7 @@ function imageNames(page) {
 }
 
 // Серверная проверка (dryRun) или публикация. → { ok, errors, url, slug }
-async function publish(dir, { dryRun }) {
+async function publish(dir, { dryRun, status = 'published' }) {
   const { api, secret } = env();
   const raw = fs.readFileSync(path.join(dir, 'page.json'), 'utf8');
   const page = JSON.parse(raw);
@@ -52,13 +52,25 @@ async function publish(dir, { dryRun }) {
     else form.append('images', new Blob([fs.readFileSync(f)], { type: 'image/webp' }), name);
   }
   if (missing.length) return { ok: false, errors: [`нет картинок в img/: ${missing.join(', ')}`] };
-  const r = await fetch(`${api}/admin/blog/publish${dryRun ? '?dryRun=1' : ''}`, { method: 'POST', headers: { 'x-admin-secret': secret }, body: form, signal: AbortSignal.timeout(120000) });
+  const q = new URLSearchParams();
+  if (dryRun) q.set('dryRun', '1');
+  if (status !== 'published') q.set('status', status);
+  const r = await fetch(`${api}/admin/blog/publish${q.toString() ? `?${q}` : ''}`, { method: 'POST', headers: { 'x-admin-secret': secret }, body: form, signal: AbortSignal.timeout(120000) });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) {
     const msg = Array.isArray(body.message) ? body.message : [body.message || `HTTP ${r.status}`];
     return { ok: false, errors: msg.map(String) };
   }
-  return { ok: true, errors: [], url: body.url, slug: body.slug };
+  return { ok: true, errors: [], id: body.id, url: body.url, slug: body.slug };
 }
 
-module.exports = { get, text, publish, env };
+// Черновик на сайте → опубликовано (или обратно). POST /admin/blog/:id/status?status=
+async function setStatus(id, status) {
+  const { api, secret } = env();
+  const r = await fetch(`${api}/admin/blog/${encodeURIComponent(id)}/status?status=${status}`, { method: 'POST', headers: { 'x-admin-secret': secret }, signal: AbortSignal.timeout(60000) });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`BloggerBase status ${id}: HTTP ${r.status} ${body.message || ''}`);
+  return body;
+}
+
+module.exports = { get, text, publish, setStatus, env };
