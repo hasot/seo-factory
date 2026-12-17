@@ -1,0 +1,23 @@
+{
+  "_comment": "Стартовые фразы для `node autopublish/keywords.js discover`: от них раскрываются поисковые подсказки Яндекса и Google (фраза + каждая буква алфавита). Фраза — как её набирают в поиске, коротко. audience: advertiser — покупает рекламу у блогеров (наш клиент, основной поток тем); blogger — продаёт её (вторичный). Нишевые запросы («фитнес блогеры») сюда не класть: ниши ведёт niche-phrases.json.",
+  "seeds": [
+    { "phrase": "реклама у блогеров", "audience": "advertiser" },
+    { "phrase": "реклама у блогера", "audience": "advertiser" },
+    { "phrase": "блогеры для рекламы", "audience": "advertiser" },
+    { "phrase": "найти блогера", "audience": "advertiser" },
+    { "phrase": "поиск блогеров", "audience": "advertiser" },
+    { "phrase": "интеграция у блогера", "audience": "advertiser" },
+    { "phrase": "сколько стоит реклама у блогера", "audience": "advertiser" },
+    { "phrase": "реклама в телеграм каналах", "audience": "advertiser" },
+    { "phrase": "реклама у ютуб блогеров", "audience": "advertiser" },
+    { "phrase": "реклама в вк у блогеров", "audience": "advertiser" },
+    { "phrase": "посевы в телеграм", "audience": "advertiser" },
+    { "phrase": "бартер с блогерами", "audience": "advertiser" },
+    { "phrase": "инфлюенс маркетинг", "audience": "advertiser" },
+    { "phrase": "маркировка рекламы у блогеров", "audience": "advertiser" },
+    { "phrase": "продвижение через блогеров", "audience": "advertiser" },
+    { "phrase": "реклама в своем канале", "audience": "blogger" },
+    { "phrase": "как блогеру найти рекламу", "audience": "blogger" },
+    { "phrase": "монетизация канала", "audience": "blogger" }
+  ]
+}
