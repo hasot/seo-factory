@@ -1,0 +1,39 @@
+'use strict';
+// План тем приложения: apps/<app>/topics.json. proposed → approved (утвердил Дмитрий) → published | rejected.
+const fs = require('fs');
+const { coverage } = require('./checks/util');
+const { pickDuplicate } = require('./checks/topic');
+
+const TRANSLIT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const slugify = (s) => String(s).toLowerCase().split('').map((c) => TRANSLIT[c] ?? c).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 6).join('-');
+
+const load = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const save = (file, data) => fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
+
+function addProposed(file, clusters, existingPages = []) {
+  const data = load(file);
+  const added = [];
+  for (const c of clusters) {
+    const known = data.topics.some((t) => t.id === slugify(c.main) || coverage(c.main, `${t.mainQuery || ''} ${t.query || ''} ${t.topic || ''}`) === 1);
+    if (known || pickDuplicate(existingPages, c.main)) continue;
+    const t = { id: slugify(c.main), kind: 'list', mainQuery: c.main, phrases: (c.queries || []).slice(0, 20), wordstat: c.wordstat ?? null, quickWin: !!c.quickWin, gscPage: c.gscPage || null, status: 'proposed', addedAt: new Date().toISOString().slice(0, 10) };
+    data.topics.push(t);
+    added.push(t);
+  }
+  save(file, data);
+  return added;
+}
+
+function setStatus(file, id, status) {
+  const data = load(file);
+  const t = data.topics.find((x) => x.id === id);
+  if (!t) throw new Error(`нет темы ${id}`);
+  if (t.status === 'published' && status !== 'published') throw new Error(`тема ${id} уже published`);
+  t.status = status;
+  save(file, data);
+  return t;
+}
+
+const nextApproved = (file) => load(file).topics.find((t) => t.status === 'approved') || null;
+
+module.exports = { load, addProposed, setStatus, nextApproved, slugify };
