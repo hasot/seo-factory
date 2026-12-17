@@ -160,7 +160,9 @@ module.exports = {
   locales: ['ru'],
   limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: 900 },
   mode: 'draft',
-  schedule: ['mon', 'wed', 'fri'],
+  // Одна статья в день — пишем и публикуем, чтобы не попасть под фильтры за поток страниц.
+  schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+  perDay: 1,
   gscSite: 'sc-domain:blogger-base.ru',
   // Анализ проекта: карта сайта → какая страница какую задачу закрывает (core/project.js, агент project-analyst).
   project: {

@@ -12,7 +12,8 @@ const USAGE = `usage: factory <command> [args]
   topic <app> approve|reject <id>...    утвердить / отклонить темы
   article <app> [--topic <id>] [--dry]  написать статью по следующей утверждённой теме → черновик
   drafts [app]                          черновики с итогами проверок; открыть превью
-  approve <draftId> [--announce]        опубликовать черновик (+ пост-анонс в Threads: draft или сразу с --announce)
+  approve <draftId> [--announce] [--force]  опубликовать черновик (одна статья в день, лишние — в очередь) + пост-анонс
+  release <app>                         выпустить одну одобренную статью из очереди (ежедневно)
   announce <файл поста>                 одобрить и опубликовать пост-анонс (status → ready → poster.py)
   reject <draftId> <почему>             отклонить черновик (тема остаётся утверждённой)
   check <папка|page.json> [app]         прогнать проверки по странице и напечатать отчёт
@@ -47,6 +48,33 @@ async function runAppAgent(app, agentId, workDir, vars = {}) {
   if (!agent) throw new Error(`нет агента ${agentId}`);
   const [r] = await runAgents([agent], { workDir, vars: { TODAY: lazy.state().today(), WORK: workDir, ...vars }, runRole: require('../core/roles').runRole, concurrency: 1, disallowedTools: app.disallowedTools ? app.disallowedTools() : [] });
   return r;
+}
+
+// Публикация черновика + пост-анонс в автопостинг (draft; сразу в Threads, если announceNow).
+async function publishAndAnnounce(app, id, announceNow) {
+  const url = await lazy.drafts().approve(app, id);
+  console.log(`Опубликовано: ${url}`);
+  await require('../core/notify').tg(`✅ ${app.name}: вышла статья ${url}`);
+  if (!app.social) return url;
+  const social = require('../core/social');
+  const done = path.join(lazy.state().dir('published', app.name), id);
+  try {
+    const file = await social.createAnnouncement(app, done, url);
+    const post = social.sections(require('fs').readFileSync(file, 'utf8'));
+    const text = Object.entries(post).map(([l, t]) => `## ${l.toUpperCase()}\n${t}`).join('\n\n');
+    console.log(`\nПост-анонс (draft): ${file}\n\n${text}`);
+    if (announceNow) {
+      console.log(await social.announce(file));
+      await require('../core/notify').tg(`📣 ${app.name}: анонс статьи опубликован в Threads`);
+    } else {
+      console.log(`\nОпубликовать пост: factory announce "${file}"`);
+      await require('../core/notify').tg(`📝 ${app.name}: пост-анонс готов (draft)\n\n${text}\n\nОпубликовать: factory announce "${file}"`);
+    }
+  } catch (e) {
+    console.error(`автопостинг: ${e.message}`);
+    await require('../core/notify').tg(`⚠️ ${app.name}: статья вышла, но пост-анонс не готов — ${e.message}`);
+  }
+  return url;
 }
 
 const commands = {
@@ -158,6 +186,12 @@ const commands = {
     const app = lazy.app().loadApp(name);
     const file = topicsFile(name);
     const id = flag(rest, '--topic');
+    const pace = require('../core/pace');
+    // Ежедневный режим (без --topic): не больше одной статьи в день.
+    if (!id && !rest.includes('--force') && pace.wroteToday(app)) {
+      console.log(`${name}: сегодня статья уже написана — следующая завтра`);
+      return 0;
+    }
     const topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file);
     if (!topic) {
       const msg = id ? `нет темы ${id}` : 'нет утверждённых тем';
@@ -170,7 +204,10 @@ const commands = {
       return 1;
     }
     const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry') });
-    if (r.status === 'draft' || r.status === 'rejected') lazy.topics().afterRun(file, topic.id, r.status);
+    if (r.status === 'draft' || r.status === 'rejected') {
+      lazy.topics().afterRun(file, topic.id, r.status);
+      pace.markWritten(app, lazy.state().today(), topic.id);
+    }
     console.log(`${name}: ${r.status}${r.draftId ? ` — черновик ${r.draftId}` : ''}${r.reason ? ` — ${r.reason}` : ''}${r.rounds != null ? `, кругов правки: ${r.rounds}` : ''}\n${r.dir || ''}`);
     if (r.report) console.log(`\n${require('../core/checks').formatReport(r.report)}`);
     return r.status === 'draft' || r.status === 'busy' || r.status === 'dry' ? 0 : 3;
@@ -192,30 +229,20 @@ const commands = {
 
   async approve([id, ...rest]) {
     const app = findDraft(id);
-    const url = await lazy.drafts().approve(app, id);
-    console.log(`Опубликовано: ${url}`);
-    await require('../core/notify').tg(`✅ ${app.name}: вышла статья ${url}`);
-    if (!app.social) return 0;
-    // Автопостинг: пост-анонс в Obsidian posts/ (draft). Публикация — по «да» (announce) или сразу с --announce.
-    const social = require('../core/social');
-    const done = path.join(lazy.state().dir('published', app.name), id);
-    try {
-      const file = await social.createAnnouncement(app, done, url);
-      const post = social.sections(require('fs').readFileSync(file, 'utf8'));
-      const text = Object.entries(post).map(([l, t]) => `## ${l.toUpperCase()}\n${t}`).join('\n\n');
-      console.log(`\nПост-анонс (draft): ${file}\n\n${text}`);
-      if (rest.includes('--announce')) {
-        console.log(await social.announce(file));
-        await require('../core/notify').tg(`📣 ${app.name}: анонс статьи опубликован в Threads`);
-      } else {
-        console.log(`\nОпубликовать пост: factory announce "${file}"`);
-        await require('../core/notify').tg(`📝 ${app.name}: пост-анонс готов (draft)\n\n${text}\n\nОпубликовать: factory announce "${file}"`);
-      }
-    } catch (e) {
-      console.error(`автопостинг: ${e.message}`);
-      await require('../core/notify').tg(`⚠️ ${app.name}: статья вышла, но пост-анонс не готов — ${e.message}`);
+    const pace = require('../core/pace');
+    const r = await pace.approve(app, id, { publishNow: (x) => publishAndAnnounce(app, x, rest.includes('--announce')), force: rest.includes('--force') });
+    if (r.status === 'queued') {
+      console.log(`Лимит — одна статья в день: ${id} в очереди, выйдет ${r.date} (ежедневный запуск выпустит сам). Сразу — approve ${id} --force`);
+      await require('../core/notify').tg(`🕐 ${app.name}: статья одобрена, выйдет ${r.date} — не больше одной публикации в день`);
     }
     return 0;
+  },
+
+  // Ежедневно: выпустить одну одобренную статью из очереди, если сегодня ещё ничего не выходило.
+  async release([name]) {
+    const app = lazy.app().loadApp(name);
+    const r = await require('../core/pace').releaseQueued(app, { publishNow: (x) => publishAndAnnounce(app, x, false) });
+    console.log(r ? `${name}: из очереди вышла ${r.id}` : `${name}: из очереди сегодня ничего`);
   },
 
   async announce([file]) {

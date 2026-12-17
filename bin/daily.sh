@@ -19,6 +19,7 @@ fi
 for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))'); do
   if node -e 'const a=require("./core/app").loadApp(process.argv[1]); process.exit((a.schedule||[]).includes(process.argv[2])?0:1)' "$app" "$DAY"; then
     echo "--- $app"
+    node bin/factory.js release "$app"
     node bin/factory.js article "$app"
   fi
 done
