@@ -3,9 +3,20 @@
 const USAGE = `usage: factory <command> [args]
 
   status                              что вышло, что ждёт человека
+  wordstat "<фраза>"                   частота из Вордстата (Chrome завода)
+  serp "<запрос>" [yandex|google]      топ выдачи
 `;
 
-const commands = {};
+const commands = {
+  async wordstat([phrase]) {
+    const r = await require('../core/wordstat').top(phrase);
+    console.log(JSON.stringify(r, null, 2));
+  },
+  async serp([query, engine = 'yandex']) {
+    const r = await require('../core/serp').top(query, engine);
+    console.log(JSON.stringify(r, null, 2));
+  },
+};
 
 async function main(argv) {
   const [cmd, ...rest] = argv;

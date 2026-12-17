@@ -40,3 +40,19 @@ test('serp.top raises NeedHuman on a captcha page and does not cache it', async 
   assert.equal(fs.readdirSync(path.join(process.env.CF_STATE, 'serp')).length, 0);
   delete process.env.CF_STATE;
 });
+
+test('wordstat.top raises NeedHuman("login") when Yandex sends us to passport', async () => {
+  const wordstat = require('../core/wordstat');
+  const fake = { goto: async () => {}, url: () => 'https://passport.yandex.ru/pwl-yandex/auth/add?retpath=x', evaluate: async (fn, arg) => { globalThis.document = doc('captcha.html'); try { return fn(arg); } finally { delete globalThis.document; } }, waitForTimeout: async () => {}, on: () => {}, off: () => {} };
+  process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
+  await assert.rejects(wordstat.top('реклама у блогеров', { page: fake }), (e) => e instanceof NeedHuman && e.reason === 'login');
+  delete process.env.CF_STATE;
+});
+
+test('wordstat.parseTable reads phrase/count rows from the table view', () => {
+  const wordstat = require('../core/wordstat');
+  const d = parseHTML('<table class="table"><tr><td>Запрос</td><td>Число запросов</td></tr><tr><td><a>реклама у блогеров</a></td><td>12 345</td></tr><tr><td><a>реклама у блогеров цена</a></td><td>2 100</td></tr></table>').document;
+  const r = wordstat.parseTable(d);
+  assert.deepEqual(r.top[0], { phrase: 'реклама у блогеров', count: 12345 });
+  assert.equal(r.total, 12345);
+});

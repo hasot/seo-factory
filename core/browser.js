@@ -37,8 +37,14 @@ async function alive() {
   }
 }
 
+// Chrome на маке живёт и без окон, но тогда к нему не подключиться — открываем пустую вкладку.
+async function ensureWindow() {
+  const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+  if (!list.some((t) => t.type === 'page')) await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' });
+}
+
 async function ensureChrome() {
-  if (await alive()) return;
+  if (await alive()) return ensureWindow();
   const profile = path.join(state.base(), 'chrome-profile');
   execFileSync('open', ['-gna', 'Google Chrome', '--args', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', 'about:blank']);
   for (let i = 0; i < 30; i += 1) {
@@ -48,16 +54,18 @@ async function ensureChrome() {
   throw new Error(`Chrome завода не поднялся на порту ${PORT}`);
 }
 
-// Своя вкладка на время работы, закрывается в finally.
+// Работаем в уже открытой вкладке Chrome завода (там вход в Яндекс), ничего не закрываем:
+// Дмитрий видит одно окно, а не новые вкладки на каждый запрос.
 async function withBrowser(fn) {
   await ensureChrome();
   const { chromium } = require('playwright-core');
   const browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
-  const page = await browser.contexts()[0].newPage();
+  const ctx = browser.contexts()[0];
+  const page = ctx.pages().find((p) => !p.url().startsWith('chrome')) || (await ctx.newPage());
   try {
     return await fn(page);
   } finally {
-    await page.close().catch(() => {});
+    // Отключаемся от CDP, браузер и вкладка остаются.
     await browser.close().catch(() => {});
   }
 }
