@@ -199,6 +199,9 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
       if (gate.pass) break;
       if (rounds >= MAX_ROUNDS) return reject(`не прошла ворота за ${MAX_ROUNDS} круга: ${gate.reasons.slice(0, 3).join('; ')}`, { report, rounds, gate });
       rounds += 1;
+      // Снимок до правки — для «было / стало» в превью.
+      fs.mkdirSync(path.join(workDir, 'history'), { recursive: true });
+      if (fs.existsSync(path.join(workDir, 'page.json'))) fs.copyFileSync(path.join(workDir, 'page.json'), path.join(workDir, 'history', `page.r${round}.before.json`));
       const [e] = await run([P.editor], { ROUND: String(round) });
       if (!e.ok) notes.push(`редактор, круг ${rounds}: ${e.reason}`);
       responses = { ...responses, ...readJson(workDir, 'responses.json', {}) };

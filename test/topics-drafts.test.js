@@ -128,3 +128,24 @@ test('reject asks the app to discard the site draft', async () => {
   await drafts.reject({ name: 'fake3', topicsFile: topicsFile([]), discard: async (dir) => seen.push(dir) }, '2026-12-17-x', 'нет');
   assert.equal(seen.length, 1);
 });
+
+test('diffParagraphs pairs rewritten paragraphs as before/after', () => {
+  const { diffParagraphs } = require('../core/preview');
+  const before = { lead: 'Важно отметить, что акрил — идеальное решение.', blocks: [{ t: 'p', text: 'Без изменений.' }, { t: 'p', text: 'Старый абзац про цены.' }] };
+  const after = { lead: 'Детали из акрила склеивают, и стык почти не видно.', blocks: [{ t: 'p', text: 'Без изменений.' }, { t: 'p', text: 'Новый абзац про цены с ссылкой.' }] };
+  const d = diffParagraphs(before, after);
+  assert.equal(d.length, 2);
+  assert.equal(d[0].before, 'Важно отметить, что акрил — идеальное решение.');
+  assert.equal(d[0].after, 'Детали из акрила склеивают, и стык почти не видно.');
+});
+
+test('preview shows the before/after section when history exists', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-p-'));
+  fs.mkdirSync(path.join(d, 'history'));
+  fs.writeFileSync(path.join(d, 'history', 'page.r1.before.json'), JSON.stringify({ title: 'Т', lead: 'Было так.', blocks: [] }));
+  fs.writeFileSync(path.join(d, 'page.json'), JSON.stringify({ title: 'Т', lead: 'Стало эдак.', blocks: [] }));
+  const html = fs.readFileSync(require('../core/preview').render(d), 'utf8');
+  assert.match(html, /Было так\./);
+  assert.match(html, /Стало эдак\./);
+  assert.match(html, /до и после редактуры/i);
+});
