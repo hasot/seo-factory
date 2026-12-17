@@ -113,7 +113,7 @@ async function existing({ api = apiDefault() } = {}) {
 
 const keywords = {
   async expand(seed) {
-    const found = await kw.expand(seed, { quick: true });
+    const found = await kw.expand(typeof seed === 'string' ? seed : seed.phrase, { quick: true });
     return [...found].map(([phrase, v]) => ({ phrase, score: v.score, engines: [...v.engines], intent: kw.intent(phrase) }));
   },
   cluster: (rows) => kw.cluster(rows),

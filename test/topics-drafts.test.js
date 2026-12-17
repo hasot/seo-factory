@@ -93,3 +93,9 @@ test('cli status runs', () => {
   assert.equal(r.status, 0);
   assert.match(r.stdout, /bloggerbase: темы/);
 });
+
+test('addProposed drops service suggestions like «алиса ai ⋅ …»', () => {
+  const f = topicsFile([]);
+  const added = topics.addProposed(f, [{ main: 'алиса ai ⋅ поиск блогеров', queries: [] }, { main: 'поиск блогеров бесплатно', queries: [] }], []);
+  assert.deepEqual(added.map((t) => t.mainQuery), ['поиск блогеров бесплатно']);
+});

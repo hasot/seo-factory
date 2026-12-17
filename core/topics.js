@@ -14,6 +14,7 @@ function addProposed(file, clusters, existingPages = []) {
   const data = load(file);
   const added = [];
   for (const c of clusters) {
+    if (/[⋅·•]|^(алиса|yandex gpt|нейро)\b/i.test(c.main)) continue; // служебные подсказки поисковика, не запросы людей
     const known = data.topics.some((t) => t.id === slugify(c.main) || coverage(c.main, `${t.mainQuery || ''} ${t.query || ''} ${t.topic || ''}`) === 1);
     if (known || pickDuplicate(existingPages, c.main)) continue;
     const t = { id: slugify(c.main), kind: 'list', mainQuery: c.main, phrases: (c.queries || []).slice(0, 20), wordstat: c.wordstat ?? null, quickWin: !!c.quickWin, gscPage: c.gscPage || null, status: 'proposed', addedAt: new Date().toISOString().slice(0, 10) };

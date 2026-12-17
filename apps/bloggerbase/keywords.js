@@ -619,4 +619,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { normalize, slugify, stems, intent, score, coveredBy, pageAudience, cluster, dropOneWord, related, onTopic, angle, withWordstat, wordstatLine, FOREIGN };
+module.exports = { expand, suggest, normalize, slugify, stems, intent, score, coveredBy, pageAudience, cluster, dropOneWord, related, onTopic, angle, withWordstat, wordstatLine, FOREIGN };
