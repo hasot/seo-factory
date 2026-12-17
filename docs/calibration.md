@@ -1,8 +1,17 @@
 # Калибровка проверок — BloggerBase, 2026-12-17
 
-Общие проверки + проверки BloggerBase на 10 последних опубликованных страницах старого завода (`~/.bloggerbase-autopublish/published`). Без брифа (запросовые проверки молчат), без реестра фактов (у старых страниц его не было), без дублей и ссылок.
-
-
+| Страница | Пройдено | Блок | Замечаний | Что сработало |
+|---|---|---|---|---|
+| 2026-12-01-list | 23/26 | 23 | 0 | facts-numbers!, bb-not-first!, bb-competitor-price-sourced! |
+| 2026-12-01-niche | 26/26 | 0 | 1 | dashes |
+| 2026-12-02-list | 23/26 | 15 | 1 | facts-numbers!, bb-not-first!, bb-competitor-price-sourced!, dashes |
+| 2026-12-02-niche | 26/26 | 0 | 1 | dashes |
+| 2026-12-03-list | 23/26 | 12 | 2 | facts-numbers!, bb-not-first!, bb-competitor-price-sourced!, rhythm, dashes |
+| 2026-12-03-niche | 25/26 | 1 | 1 | facts-numbers!, dashes |
+| 2026-12-04-niche | 25/26 | 1 | 1 | facts-numbers!, dashes |
+| 2026-12-05-niche | 26/26 | 0 | 1 | dashes |
+| 2026-12-06-niche | 25/26 | 1 | 1 | facts-numbers!, dashes |
+| 2026-12-07-niche | 26/26 | 0 | 1 | dashes |
 
 Что поменяли после первого прогона:
 - тире: порог 12 → 20 на 1000 слов (было замечание на 10 из 10 страниц; осталось на 9 — у подборок реально ~27 на 1000);
