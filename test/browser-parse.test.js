@@ -45,7 +45,7 @@ test('wordstat.top raises NeedHuman("login") when Yandex sends us to passport', 
   const wordstat = require('../core/wordstat');
   const fake = { goto: async () => {}, url: () => 'https://passport.yandex.ru/pwl-yandex/auth/add?retpath=x', evaluate: async (fn, arg) => { globalThis.document = doc('captcha.html'); try { return fn(arg); } finally { delete globalThis.document; } }, waitForTimeout: async () => {}, on: () => {}, off: () => {} };
   process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
-  await assert.rejects(wordstat.top('реклама у блогеров', { page: fake }), (e) => e instanceof NeedHuman && e.reason === 'login');
+  await assert.rejects(wordstat.top('реклама у блогеров', { page: fake, creds: null }), (e) => e instanceof NeedHuman && e.reason === 'login');
   delete process.env.CF_STATE;
 });
 
@@ -55,4 +55,33 @@ test('wordstat.parseTable reads phrase/count rows from the table view', () => {
   const r = wordstat.parseTable(d);
   assert.deepEqual(r.top[0], { phrase: 'реклама у блогеров', count: 12345 });
   assert.equal(r.total, 12345);
+});
+
+test('wordstat.top uses the Yandex Cloud API when a key is configured', async () => {
+  const wordstat = require('../core/wordstat');
+  process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
+  let body = null;
+  const fetchFn = async (url, opts) => {
+    body = JSON.parse(opts.body);
+    assert.match(opts.headers.Authorization, /^Api-Key k1$/);
+    return { ok: true, json: async () => ({ totalCount: '5286', results: [{ phrase: 'реклама у блогеров', count: '5286' }, { phrase: 'сколько стоит реклама у блогеров', count: '710' }], associations: [{ phrase: 'ad blogger', count: '1335' }] }) };
+  };
+  const r = await wordstat.top('Реклама у блогеров', { creds: { key: 'k1', folder: 'f1' }, fetchFn });
+  assert.equal(body.folderId, 'f1');
+  assert.equal(body.phrase, 'реклама у блогеров');
+  assert.equal(r.total, 5286);
+  assert.deepEqual(r.top[1], { phrase: 'сколько стоит реклама у блогеров', count: 710 });
+  assert.equal(r.similar[0].count, 1335);
+  assert.equal(r.source, 'api');
+  delete process.env.CF_STATE;
+});
+
+test('wordstat.top falls back to the browser when the API fails', async () => {
+  const wordstat = require('../core/wordstat');
+  process.env.CF_STATE = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cf-'));
+  const fake = { goto: async () => {}, url: () => 'https://wordstat.yandex.ru/?words=x', evaluate: async (fn, arg) => { globalThis.document = parseHTML('<table><tr><td>реклама у блогеров</td><td>5 000</td></tr></table>').document; try { return fn(arg); } finally { delete globalThis.document; } }, waitForTimeout: async () => {} };
+  const r = await wordstat.top('реклама у блогеров', { creds: { key: 'k', folder: 'f' }, fetchFn: async () => ({ ok: false, status: 500, text: async () => 'boom' }), page: fake });
+  assert.equal(r.total, 5000);
+  assert.equal(r.source, 'browser');
+  delete process.env.CF_STATE;
 });

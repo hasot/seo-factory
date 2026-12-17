@@ -1,9 +1,39 @@
 'use strict';
-// Яндекс Wordstat через Chrome завода (вход в Яндекс — один раз руками в профиле завода).
-// Без входа или при капче — NeedHuman. Интерфейс top() один и тот же, чтобы позже
-// подставить API Yandex Cloud, ничего не меняя выше.
+// Яндекс Wordstat: сначала API Yandex Cloud (YC_SEARCH_API_KEY + YC_FOLDER_ID в
+// ~/.bloggerbase-autopublish/env), при ошибке API — Chrome завода (вход в Яндекс один раз руками).
+// Без входа или при капче в браузере — NeedHuman.
 const { evalDoc, guard, withBrowser, pause } = require('./browser');
 const cache = require('./cache');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const API = 'https://searchapi.api.cloud.yandex.net/v2/wordstat/topRequests';
+
+function apiCreds() {
+  const env = { ...process.env };
+  const f = path.join(os.homedir(), '.bloggerbase-autopublish', 'env');
+  if (fs.existsSync(f)) {
+    for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+      const m = line.match(/^\s*(YC_SEARCH_API_KEY|YC_FOLDER_ID)=(.*)$/);
+      if (m && !env[m[1]]) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
+    }
+  }
+  return env.YC_SEARCH_API_KEY && env.YC_FOLDER_ID ? { key: env.YC_SEARCH_API_KEY, folder: env.YC_FOLDER_ID } : null;
+}
+
+async function viaApi(phrase, creds, fetchFn) {
+  const r = await fetchFn(API, {
+    method: 'POST',
+    headers: { Authorization: `Api-Key ${creds.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phrase, numPhrases: '50', devices: ['DEVICE_ALL'], folderId: creds.folder }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error(`Wordstat API ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const raw = await r.json();
+  const rows = (list) => (list || []).map((x) => ({ phrase: x.phrase, count: Number(x.count) || 0 }));
+  return { total: Number(raw.totalCount) || 0, top: rows(raw.results), similar: rows(raw.associations), source: 'api' };
+}
 
 // Табличный вид Wordstat: строки «фраза — число». Чистая функция над document.
 function parseTable(document) {
@@ -27,11 +57,19 @@ async function topOn(page, phrase) {
   return r;
 }
 
-// { phrase, total, top:[{phrase,count}], similar, fetchedAt }. Кэш 30 дней.
-async function top(phrase, { page } = {}) {
+// { phrase, total, top:[{phrase,count}], similar, source, fetchedAt }. Кэш 30 дней.
+async function top(rawPhrase, { page, creds = apiCreds(), fetchFn = fetch } = {}) {
+  const phrase = String(rawPhrase).toLowerCase().replace(/\s+/g, ' ').trim();
   const hit = cache.get('wordstat', phrase, 30);
   if (hit) return hit;
-  const run = async (p) => ({ phrase, ...(await topOn(p, phrase)), fetchedAt: new Date().toISOString() });
+  if (creds) {
+    try {
+      return cache.put('wordstat', phrase, { phrase, ...(await viaApi(phrase, creds, fetchFn)), fetchedAt: new Date().toISOString() });
+    } catch (e) {
+      console.error(`${e.message} — пробую браузер`);
+    }
+  }
+  const run = async (p) => ({ phrase, ...(await topOn(p, phrase)), source: 'browser', fetchedAt: new Date().toISOString() });
   const res = page ? await run(page) : await withBrowser(async (p) => {
     await pause(4000, 9000);
     return run(p);
