@@ -77,4 +77,37 @@ async function top(rawPhrase, { page, creds = apiCreds(), fetchFn = fetch } = {}
   return cache.put('wordstat', phrase, res);
 }
 
-module.exports = { top, parseTable };
+// Динамика спроса по месяцам за год (API Yandex Cloud). Кэш 30 дней.
+const DYN = 'https://searchapi.api.cloud.yandex.net/v2/wordstat/dynamics';
+
+function trendOf(months) {
+  if (!months || months.length < 6) return null;
+  const avg = (xs) => Math.round(xs.reduce((a, m) => a + m.count, 0) / xs.length);
+  const last = months.slice(-3);
+  const prev = months.slice(-6, -3);
+  const lastAvg = avg(last);
+  const prevAvg = avg(prev);
+  const peak = months.reduce((a, m) => (m.count > a.count ? m : a), months[0]);
+  return { lastAvg, prevAvg, changePct: prevAvg ? Math.round(((lastAvg - prevAvg) / prevAvg) * 100) : null, peakMonth: peak.date.slice(0, 7) };
+}
+
+async function dynamics(rawPhrase, { creds = apiCreds(), fetchFn = fetch } = {}) {
+  const phrase = String(rawPhrase).toLowerCase().replace(/\s+/g, ' ').trim();
+  const hit = cache.get('wordstat-dyn', phrase, 30);
+  if (hit) return hit;
+  if (!creds) return null;
+  const from = new Date();
+  from.setUTCMonth(from.getUTCMonth() - 12, 1);
+  const r = await fetchFn(DYN, {
+    method: 'POST',
+    headers: { Authorization: `Api-Key ${creds.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phrase, period: 'PERIOD_MONTHLY', fromDate: `${from.toISOString().slice(0, 10)}T00:00:00Z`, devices: ['DEVICE_ALL'], folderId: creds.folder }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error(`Wordstat dynamics ${r.status}`);
+  const raw = await r.json();
+  const months = (raw.results || []).map((m) => ({ date: String(m.date).slice(0, 10), count: Number(m.count) || 0 }));
+  return cache.put('wordstat-dyn', phrase, { phrase, months, trend: trendOf(months) });
+}
+
+module.exports = { top, parseTable, dynamics, trendOf };

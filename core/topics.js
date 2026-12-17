@@ -52,4 +52,17 @@ function afterRun(file, id, status) {
   return t;
 }
 
-module.exports = { load, addProposed, setStatus, nextApproved, afterRun, slugify };
+// Совет стратега: приоритет, ценность, сложность, действие. Статус не меняем — решает Дмитрий.
+function applyStrategy(file, strategy) {
+  const data = load(file);
+  for (const s of strategy || []) {
+    const t = data.topics.find((x) => x.id === s.id);
+    if (!t) continue;
+    t.priority = Number(s.priority) || null;
+    t.strategy = { action: s.action || null, value: s.value || '', difficulty: s.difficulty ?? null, why: s.why || '' };
+  }
+  save(file, data);
+  return data.topics;
+}
+
+module.exports = { load, addProposed, setStatus, nextApproved, afterRun, applyStrategy, slugify };

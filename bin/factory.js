@@ -6,6 +6,7 @@ const path = require('path');
 const USAGE = `usage: factory <command> [args]
 
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
+  performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
@@ -38,6 +39,15 @@ function findDraft(id) {
   throw new Error(`нет черновика ${id} (factory drafts — список)`);
 }
 
+// Запуск одного агента приложения вне статьи (стратег тем, жизненный цикл, аналитик проекта).
+async function runAppAgent(app, agentId, workDir, vars = {}) {
+  const { loadAgents, runAgents } = require('../core/agents');
+  const agent = loadAgents(app.agentsDir).find((a) => a.id === agentId);
+  if (!agent) throw new Error(`нет агента ${agentId}`);
+  const [r] = await runAgents([agent], { workDir, vars: { TODAY: lazy.state().today(), WORK: workDir, ...vars }, runRole: require('../core/roles').runRole, concurrency: 1, disallowedTools: app.disallowedTools ? app.disallowedTools() : [] });
+  return r;
+}
+
 const commands = {
   async wordstat([phrase]) {
     console.log(JSON.stringify(await require('../core/wordstat').top(phrase), null, 2));
@@ -52,6 +62,22 @@ const commands = {
     const map = await require('../core/project').analyze(app);
     console.log(`${name}: страниц на сайте ${map.allPaths.length}, разобрано посадочных ${map.pages ? map.pages.length : 0}, правил ссылок ${(map.rules || []).length}`);
     console.log(`Карта: ${require('path').join(require('../core/project').dir(name), 'project-map.md')}`);
+  },
+
+  async performance([name]) {
+    const app = lazy.app().loadApp(name);
+    const { rows, file } = await require('../core/performance').collect(app);
+    const work = lazy.state().dir(name, 'lifecycle', lazy.state().today());
+    require('fs').copyFileSync(file, path.join(work, 'performance.json'));
+    require('fs').writeFileSync(path.join(work, 'existing.json'), JSON.stringify(await app.existing(), null, 2));
+    const r = await runAppAgent(app, 'lifecycle', work);
+    const f = path.join(work, 'lifecycle.json');
+    const plan = r.ok && require('fs').existsSync(f) ? JSON.parse(require('fs').readFileSync(f, 'utf8')) : [];
+    const act = plan.filter((x) => x.action && x.action !== 'keep' && x.action !== 'wait');
+    const top = rows.slice(0, 5).map((x) => `${x.slug}: ${x.clicks} кл. / ${x.impressions} пок. (было ${x.prev.clicks}/${x.prev.impressions}), поз. ${x.position ?? '—'}`);
+    const msg = `📈 ${name}: неделя блога\n${top.join('\n')}\n\nЧто сделать (${act.length}):\n${act.slice(0, 10).map((x) => `• ${x.slug} — ${x.action}: ${x.why}`).join('\n') || '—'}\n\nПодробно: ${f}`;
+    console.log(msg);
+    await require('../core/notify').tg(msg);
   },
 
   async import([name, ...files]) {
@@ -80,11 +106,43 @@ const commands = {
       await require('../core/notify').tg(`✋ ${name}: ${why}. Темы собраны без частоты (подсказки, импорт, Search Console).`);
       clusters = await collect(app, app.seeds(), { imported, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
-    const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), await app.existing());
-    console.log(`Новых тем: ${added.length}\n`);
-    console.log('| id | запрос | в месяц (Вордстат) | показы сайта | уже в выдаче | фраз |\n|---|---|---|---|---|---|');
-    for (const t of added) console.log(`| ${t.id} | ${t.mainQuery} | ${t.wordstat ?? '—'} | ${t.impressions || '—'} | ${t.quickWin ? `${t.quickWinEngine || 'google'} ~${t.quickWinPosition ?? ''}` : '—'} | ${t.phrases.length} |`);
+    const existingPages = await app.existing();
+    const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), existingPages);
+    // Динамика спроса за год — по главным запросам новых и ещё не утверждённых тем.
+    const proposed = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed');
+    const ws = require('../core/wordstat');
+    const data = lazy.topics().load(topicsFile(name));
+    for (const t of data.topics.filter((x) => x.status === 'proposed').slice(0, 40)) {
+      try {
+        const dyn = await ws.dynamics(t.mainQuery);
+        if (dyn) t.trend = dyn.trend;
+        if (t.wordstat == null) t.wordstat = (await ws.top(t.mainQuery)).total;
+      } catch (e) {
+        console.error(`динамика «${t.mainQuery}»: ${e.message}`);
+      }
+    }
+    require('fs').writeFileSync(topicsFile(name), `${JSON.stringify(data, null, 2)}\n`);
+    // Стратег расставляет приоритеты по ценности для бизнеса; решение остаётся за Дмитрием.
+    if (app.agentsDir && proposed.length) {
+      const work = lazy.state().dir(name, 'strategy', lazy.state().today());
+      require('fs').writeFileSync(path.join(work, 'candidates.json'), JSON.stringify(lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed'), null, 2));
+      require('fs').writeFileSync(path.join(work, 'existing.json'), JSON.stringify(existingPages, null, 2));
+      try {
+        require('fs').writeFileSync(path.join(work, 'llms.txt'), await (await fetch(`${app.site}/llms.txt`)).text());
+      } catch {
+        /* без llms.txt */
+      }
+      const r = await runAppAgent(app, 'strategist', work);
+      const f = path.join(work, 'strategy.json');
+      if (r.ok && require('fs').existsSync(f)) lazy.topics().applyStrategy(topicsFile(name), JSON.parse(require('fs').readFileSync(f, 'utf8')));
+      else console.error(`стратег: ${r.reason}`);
+    }
+    const all = lazy.topics().load(topicsFile(name)).topics.filter((t) => t.status === 'proposed').sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    console.log(`Новых тем: ${added.length}, всего предложено: ${all.length}\n`);
+    console.log('| приоритет | id | запрос | в месяц | тренд | показы сайта | уже в выдаче | совет стратега |\n|---|---|---|---|---|---|---|---|');
+    for (const t of all) console.log(`| ${t.priority ?? '—'} | ${t.id} | ${t.mainQuery} | ${t.wordstat ?? '—'} | ${t.trend && t.trend.changePct != null ? `${t.trend.changePct > 0 ? '+' : ''}${t.trend.changePct}%` : '—'} | ${t.impressions || '—'} | ${t.quickWin ? `${t.quickWinEngine || 'google'} ~${t.quickWinPosition ?? ''}` : '—'} | ${t.strategy ? `${t.strategy.action}: ${t.strategy.why}` : '—'} |`);
     console.log(`\nУтвердить: factory topic ${name} approve <id> ...`);
+    return 0;
   },
 
   async topic([name, action, ...ids]) {

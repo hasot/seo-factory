@@ -10,6 +10,12 @@ LOG_DIR="$HOME/.content-factory/logs"; mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/$(TZ=Europe/Moscow date +%Y-%m-%d).log"
 exec >>"$LOG" 2>&1
 echo "=== $(date) daily ($DAY)"
+# По понедельникам — аналитика вышедших статей и советы, что обновить.
+if [ "$DAY" = mon ]; then
+  for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))'); do
+    node -e 'process.exit(require("./core/app").loadApp(process.argv[1]).gscSite?0:1)' "$app" && node bin/factory.js performance "$app"
+  done
+fi
 for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))'); do
   if node -e 'const a=require("./core/app").loadApp(process.argv[1]); process.exit((a.schedule||[]).includes(process.argv[2])?0:1)' "$app" "$DAY"; then
     echo "--- $app"

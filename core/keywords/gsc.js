@@ -47,4 +47,16 @@ async function queries({ site, days = 42 }) {
   return rowsFromApi(await r.json());
 }
 
-module.exports = { queries, rowsFromApi };
+// Страницы сайта за период: клики, показы, позиция.
+async function pages({ site, start, end }) {
+  const tok = await token();
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ startDate: start, endDate: end, dimensions: ['page'], rowLimit: 5000, type: 'web' }),
+  });
+  if (!r.ok) throw new Error(`GSC ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return ((await r.json()).rows || []).map((x) => ({ page: String(x.keys[0]).replace(/^https?:\/\/[^/]+/, '') || '/', clicks: x.clicks, impressions: x.impressions, position: x.position }));
+}
+
+module.exports = { queries, pages, rowsFromApi };
