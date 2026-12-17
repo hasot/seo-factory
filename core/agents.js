@@ -28,6 +28,7 @@ function loadAgents(dir) {
       output: meta.output || null,
       tools: (meta.tools || 'Read, Write').split(',').map((t) => t.trim()).filter(Boolean),
       gate: meta.gate === 'true',
+      required: meta.required === 'true',
       order: Number(meta.order || 0),
       file,
       body,

@@ -87,6 +87,129 @@ async function gatherSerp(query, workDir, d) {
   return { ...serp, texts: pages.map((p) => p.text) };
 }
 
+// Проверки кода по текущему page.json: общие + приложения + серверная проверка без публикации.
+async function codeReport(app, workDir, base, serp, d) {
+  const checks = [...(app.coreChecks || require('./checks/all')), ...(app.checks || [])];
+  const brief = readJson(workDir, 'brief.json', {});
+  const ledger = readJson(workDir, 'ledger.json', []);
+  const sources = await verifyLedger(ledger, d.fetchText);
+  const ctx = { ...base, app, brief, ledger, sources, serp, ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
+  const broken = parseError(workDir, 'page.json');
+  let article = null;
+  try {
+    article = broken ? null : app.toArticle(workDir);
+  } catch {
+    article = null;
+  }
+  if (!article) return { total: checks.length, passed: 0, blocks: [{ id: 'page-json', severity: 'block', where: 'page.json', message: broken || 'страницу не удалось разобрать' }], warns: [], ok: false };
+  const report = runChecks(article, ctx, checks);
+  const server = await app.validate(workDir);
+  if (!server.ok) {
+    report.blocks.push(...server.errors.map((e) => ({ id: 'server', severity: 'block', where: 'сервер', message: e })));
+    report.ok = false;
+    report.passed = Math.max(0, report.passed - 1);
+  }
+  return report;
+}
+
+// Вариант заголовка и вступления, выбранный судьёй, переносится в page.json.
+function applyVariant(workDir) {
+  const variants = readJson(workDir, 'variants.json', null);
+  const choice = readJson(workDir, 'variant-choice.json', null);
+  if (!Array.isArray(variants) || !choice || variants[choice.index] == null) return null;
+  const page = readJson(workDir, 'page.json', null);
+  if (!page) return null;
+  const v = variants[choice.index];
+  for (const k of ['title', 'seoTitle', 'seoDescription', 'lead']) if (v[k]) page[k] = v[k];
+  fs.writeFileSync(path.join(workDir, 'page.json'), JSON.stringify(page, null, 2));
+  return { index: choice.index, why: choice.why || '' };
+}
+
+// Отдел агентов: цепочка до письма → автор → судья вариантов → визуал → панель с кругами правок.
+async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
+  const { loadAgents, runAgents, parseReview } = require('./agents');
+  const panelLib = require('./panel');
+  const P = app.pipeline;
+  const agents = new Map(loadAgents(app.agentsDir).map((a) => [a.id, a]));
+  const get = (id) => {
+    if (!agents.has(id)) throw new Error(`нет агента ${id} в ${app.agentsDir}`);
+    return agents.get(id);
+  };
+  const disallowedTools = app.disallowedTools ? app.disallowedTools() : [];
+  const budget = P.maxSessions || 30;
+  let sessions = 0;
+  const notes = [];
+  const run = async (ids, extra = {}) => {
+    sessions += ids.length;
+    if (sessions > budget) throw Object.assign(new Error(`бюджет: больше ${budget} сессий ИИ на статью`), { budget: true });
+    return runAgents(ids.map(get), { workDir, vars, runRole: d.runRole, concurrency: P.concurrency || 3, disallowedTools, extraVars: () => extra });
+  };
+  const reject = async (reason, extra = {}) => {
+    await d.notify(`❌ ${app.name}: «${query}» — ${reason}`);
+    return { status: 'rejected', reason, rounds: 0, ...extra };
+  };
+
+  try {
+    for (const id of P.pre) {
+      const [r] = await run([id]);
+      if (!r.ok) {
+        if (get(id).required) return reject(`${id}: ${r.reason}`);
+        notes.push(`${id} не справился: ${r.reason}`);
+      }
+    }
+    if (fs.existsSync(path.join(workDir, 'ledger.json'))) fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
+
+    const writerId = agents.has(`${P.writer}-${topic.kind}`) ? `${P.writer}-${topic.kind}` : P.writer;
+    const [w] = await run([writerId]);
+    if (!w.ok) return reject(`автор: ${w.reason}`);
+    let variant = null;
+    if (P.judge && agents.has(P.judge) && fs.existsSync(path.join(workDir, 'variants.json'))) {
+      const [j] = await run([P.judge]);
+      if (j.ok) variant = applyVariant(workDir);
+    }
+    if (P.visual && agents.has(P.visual)) {
+      const [v] = await run([P.visual]);
+      if (!v.ok) notes.push(`visual не справился: ${v.reason}`);
+    }
+
+    fs.mkdirSync(path.join(workDir, 'reviews'), { recursive: true });
+    const reviews = new Map();
+    let responses = {};
+    let rounds = 0;
+    let report;
+    let gate;
+    for (let round = 1; ; round += 1) {
+      report = await codeReport(app, workDir, base, serp, d);
+      fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(report));
+      const ids = round === 1
+        ? P.panel
+        : P.panel.filter((id) => id === 'critic' || id === 'auditor' || !reviews.has(id) || reviews.get(id).verdict === 'error' || reviews.get(id).issues.some((i) => i.status !== 'resolved'));
+      if (round > 1) fs.writeFileSync(path.join(workDir, 'reviews', `all.r${round - 1}.json`), JSON.stringify([...reviews.values()], null, 2));
+      await run(ids, { ROUND: String(round) });
+      for (const id of ids) {
+        const f = path.join(workDir, 'reviews', `${id}.r${round}.json`);
+        reviews.set(id, parseReview(fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '{нет ответа', id));
+      }
+      const all = [...reviews.values()];
+      gate = panelLib.gate(all, report, P.thresholds);
+      const merged = panelLib.merge(all);
+      const md = [formatReport(report), '', panelLib.formatPanel(all, responses, merged.conflicts), '', gate.pass ? '**Ворота: пройдено.**' : `**Ворота не пройдены:**\n${gate.reasons.map((r) => `- ${r}`).join('\n')}`, notes.length ? `\nЗаметки оркестратора:\n${notes.map((n) => `- ${n}`).join('\n')}` : ''].join('\n');
+      fs.writeFileSync(path.join(workDir, 'report.md'), md);
+      fs.writeFileSync(path.join(workDir, 'panel.json'), JSON.stringify({ round, gate, reviews: all, conflicts: merged.conflicts, variant }, null, 2));
+      if (gate.pass) break;
+      if (rounds >= MAX_ROUNDS) return reject(`не прошла ворота за ${MAX_ROUNDS} круга: ${gate.reasons.slice(0, 3).join('; ')}`, { report, rounds, gate });
+      rounds += 1;
+      const [e] = await run([P.editor], { ROUND: String(round) });
+      if (!e.ok) notes.push(`редактор, круг ${rounds}: ${e.reason}`);
+      responses = { ...responses, ...readJson(workDir, 'responses.json', {}) };
+    }
+    return { status: 'ok', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
+  } catch (e) {
+    if (e.budget) return reject(e.message);
+    throw e;
+  }
+}
+
 async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
   const d = { ...defaultDeps(), ...deps };
   const unlock = lock(app.name);
@@ -114,61 +237,47 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
     const role = (name, promptPath) => d.runRole({ role: name, promptPath, vars, workDir, allowedTools: app.allowedTools(name), disallowedTools: app.disallowedTools ? app.disallowedTools() : [] });
 
-    const research = await role('researcher', app.prompts.researcher);
-    if (!research.ok) {
-      await d.notify(`❌ ${app.name}: «${query}» — исследователь: ${research.reason}`);
-      return finish('rejected', { reason: `исследователь: ${research.reason}`, rounds: 0 });
-    }
-    // Снимок реестра после исследователя: факты, которые потом добавили автор или редактор, помечаются.
-    fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
-    const writer = await role('writer', app.prompts.writer(topic.kind));
-    if (!writer.ok) {
-      await d.notify(`❌ ${app.name}: «${query}» — автор: ${writer.reason}`);
-      return finish('rejected', { reason: `автор: ${writer.reason}`, rounds: 0 });
-    }
-
-    const checks = [...(app.coreChecks || require('./checks/all')), ...(app.checks || [])];
     let report;
     let rounds = 0;
-    for (;;) {
-      const brief = readJson(workDir, 'brief.json', {});
-      const ledger = readJson(workDir, 'ledger.json', []);
-      const sources = await verifyLedger(ledger, d.fetchText);
-      const ctx = { ...base, app, brief, ledger, sources, serp, ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
-      const broken = parseError(workDir, 'page.json');
-      let article = null;
-      try {
-        article = broken ? null : app.toArticle(workDir);
-      } catch (e) {
-        article = null;
+    let panelSummary = '';
+    if (app.pipeline) {
+      const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query });
+      if (res.status === 'rejected') return finish('rejected', res);
+      ({ report, rounds } = res);
+      panelSummary = `\nПанель: ${res.reviews.map((r) => `${r.agent} ${r.score ?? '—'}`).join(', ')}${res.variant ? `\nЗаголовок: вариант ${res.variant.index + 1} — ${res.variant.why}` : ''}`;
+    } else {
+      const research = await role('researcher', app.prompts.researcher);
+      if (!research.ok) {
+        await d.notify(`❌ ${app.name}: «${query}» — исследователь: ${research.reason}`);
+        return finish('rejected', { reason: `исследователь: ${research.reason}`, rounds: 0 });
       }
-      if (!article) {
-        report = { total: checks.length, passed: 0, blocks: [{ id: 'page-json', severity: 'block', where: 'page.json', message: broken || 'страницу не удалось разобрать' }], warns: [], ok: false };
-      } else {
-        report = runChecks(article, ctx, checks);
-        const server = await app.validate(workDir);
-        if (!server.ok) {
-          report.blocks.push(...server.errors.map((e) => ({ id: 'server', severity: 'block', where: 'сервер', message: e })));
-          report.ok = false;
-          report.passed = Math.max(0, report.passed - 1);
+      // Снимок реестра после исследователя: факты, которые потом добавили автор или редактор, помечаются.
+      fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
+      const writer = await role('writer', app.prompts.writer(topic.kind));
+      if (!writer.ok) {
+        await d.notify(`❌ ${app.name}: «${query}» — автор: ${writer.reason}`);
+        return finish('rejected', { reason: `автор: ${writer.reason}`, rounds: 0 });
+      }
+      for (;;) {
+        report = await codeReport(app, workDir, base, serp, d);
+        fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(report));
+        fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));
+        if (report.ok) break;
+        if (rounds >= MAX_ROUNDS) {
+          await d.notify(`❌ ${app.name}: «${query}» не прошла проверки за ${MAX_ROUNDS} круга правок\n\n${formatReport(report).slice(0, 1500)}`);
+          return finish('rejected', { report, rounds });
         }
+        rounds += 1;
+        const edit = await role('editor', app.prompts.editor);
+        if (!edit.ok) console.error(`редактор, круг ${rounds}: ${edit.reason}`);
       }
-      fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(report));
-      fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));
-      if (report.ok) break;
-      if (rounds >= MAX_ROUNDS) {
-        await d.notify(`❌ ${app.name}: «${query}» не прошла проверки за ${MAX_ROUNDS} круга правок\n\n${formatReport(report).slice(0, 1500)}`);
-        return finish('rejected', { report, rounds });
-      }
-      rounds += 1;
-      const edit = await role('editor', app.prompts.editor);
-      if (!edit.ok) console.error(`редактор, круг ${rounds}: ${edit.reason}`);
     }
+    fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));
 
     if (dry) return finish('dry', { report, rounds });
     const draftId = await app.saveDraft(workDir, report, topic);
     const page = readJson(workDir, 'page.json', {});
-    await d.notify(`📝 ${app.name}: черновик готов — «${page.title || query}»\nЗапрос: ${query}\nПроверки: ${report.passed}/${report.total}, кругов правки: ${rounds}, замечаний: ${report.warns.length}\nПосмотреть: /review, опубликовать: /approve ${draftId}`);
+    await d.notify(`📝 ${app.name}: черновик готов — «${page.title || query}»\nЗапрос: ${query}\nПроверки: ${report.passed}/${report.total}, кругов правки: ${rounds}, замечаний: ${report.warns.length}${panelSummary}\nПосмотреть: /review, опубликовать: /approve ${draftId}`);
     return finish('draft', { report, rounds, draftId });
   } catch (e) {
     if (e instanceof NeedHuman) {
@@ -182,4 +291,4 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
   }
 }
 
-module.exports = { runArticle, gatherSerp, MAX_ROUNDS };
+module.exports = { runArticle, gatherSerp, codeReport, applyVariant, MAX_ROUNDS };
