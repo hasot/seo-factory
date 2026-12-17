@@ -62,4 +62,16 @@ function autopilot(app, today = state.today()) {
   return !!(app.autopilot && app.autopilot.until && today <= app.autopilot.until);
 }
 
-module.exports = { approve, releaseQueued, wroteToday, markWritten, queue, autopilot };
+// Язык дня: языки по кругу с весами (en ×2, ru ×2, es/de/fr ×1 → неделя из 7 дней).
+function localeFor(app, today = state.today()) {
+  const ls = app.locales || ['ru'];
+  if (ls.length === 1) return ls[0];
+  const w = app.localeWeights || {};
+  const cycle = [];
+  const max = Math.max(...ls.map((l) => w[l] || 1));
+  for (let round = 0; round < max; round += 1) for (const l of ls) if ((w[l] || 1) > round) cycle.push(l);
+  const day = Math.floor(Date.parse(`${today}T12:00:00Z`) / 864e5);
+  return cycle[day % cycle.length];
+}
+
+module.exports = { approve, releaseQueued, wroteToday, markWritten, queue, autopilot, localeFor };

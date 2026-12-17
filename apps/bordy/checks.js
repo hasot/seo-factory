@@ -1,7 +1,7 @@
 'use strict';
 // Проверки, которые есть только у завода Bordy.
 
-const ru = (page) => (page && page.locales && page.locales.ru) || page || {};
+const loc = (page) => (page && page.locales && Object.values(page.locales)[0]) || page || {};
 
 // Pro-функции из llms.txt: если о них речь — рядом должно быть «Pro».
 const PRO = [
@@ -11,6 +11,12 @@ const PRO = [
   /(тип|регистрац|бортов[а-яё]*\s+номер)[а-яё]*\s+(самол|борта|воздушного)/i,
   /(где\s+сейчас|прилетающ|входящ)[а-яё]*\s+(самол|борт)/i,
   /время\s+руления/i,
+  /(gate|terminal)[^.]{0,80}(push|alert|notif|assign|chang)|(push|alert|notif)[^.]{0,80}(gate|terminal)/i,
+  /baggage\s+(belt|carousel|claim)/i,
+  /unlimited\s+flights/i,
+  /(aircraft\s+type|tail\s+number|registration)/i,
+  /inbound\s+(plane|aircraft)/i,
+  /taxi\s+times?/i,
 ];
 
 const proLabeled = {
@@ -21,7 +27,7 @@ const proLabeled = {
     const paras = [a.lead, ...a.sections.flatMap((s) => s.paragraphs), ...a.faq.map((f) => f.a)].filter(Boolean);
     paras.forEach((p, i) => {
       if (!/bordy/i.test(p)) return;
-      if (PRO.some((re) => re.test(p)) && !/\bpro\b|про-версии|подписк/i.test(p)) {
+      if (PRO.some((re) => re.test(p)) && !/\bpro\b|про-версии|подписк|subscription|suscripción|abonnement|abo\b/i.test(p)) {
         out.push({ severity: 'block', where: `абзац ${i + 1}`, message: `Pro-функция Bordy без пометки «Pro»: «${p.slice(0, 90)}…»` });
       }
     });
@@ -33,19 +39,20 @@ const cta = {
   id: 'bordy-cta',
   group: 'app',
   run(a, ctx) {
-    const c = ru(ctx.page).cta;
+    const c = loc(ctx.page).cta;
     return c && c.title && c.button ? [] : [{ severity: 'block', where: 'CTA', message: 'нет блока cta (title, body, button) — ссылка на приложение по теме статьи' }];
   },
 };
 
-// Только русская локаль: этот завод пишет для русского рынка.
-const ruOnly = {
-  id: 'bordy-ru-only',
+// Ровно одна локаль — та, на которой пишет этот прогон.
+const oneLocale = {
+  id: 'bordy-one-locale',
   group: 'app',
   run(a, ctx) {
     const ls = Object.keys((ctx.page && ctx.page.locales) || {});
-    return ls.length === 1 && ls[0] === 'ru' ? [] : [{ severity: 'block', where: 'locales', message: `ожидается только локаль ru, а есть: ${ls.join(', ') || 'нет'}` }];
+    const want = ctx.locale || 'ru';
+    return ls.length === 1 && ls[0] === want ? [] : [{ severity: 'block', where: 'locales', message: `ожидается только локаль ${want}, а есть: ${ls.join(', ') || 'нет'}` }];
   },
 };
 
-module.exports = [proLabeled, cta, ruOnly];
+module.exports = [proLabeled, cta, oneLocale];

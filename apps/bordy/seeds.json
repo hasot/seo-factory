@@ -1,9 +1,10 @@
 {
-  "_readme": "Стартовые фразы тем Bordy для русского рынка: вопросы пассажиров, на которые отвечает трекер рейсов и журнал перелётов.",
-  "seeds": [
-    "задержка рейса", "компенсация за задержку рейса", "отмена рейса что делать", "как узнать гейт",
-    "статус рейса", "отследить рейс", "где сейчас самолет", "багаж не прилетел",
-    "регистрация на рейс", "сколько миль я налетал", "пересадка в аэропорту", "время до посадки",
-    "турбулентность", "авиарежим в самолете", "ручная кладь", "приложение для отслеживания рейсов"
-  ]
+  "_readme": "Стартовые фразы тем Bordy по рынкам: вопросы пассажиров, на которые отвечает трекер рейсов и журнал перелётов.",
+  "seeds": {
+    "ru": ["задержка рейса", "компенсация за задержку рейса", "отмена рейса что делать", "как узнать гейт", "статус рейса", "отследить рейс", "где сейчас самолет", "багаж не прилетел", "регистрация на рейс", "сколько миль я налетал", "пересадка в аэропорту", "время до посадки", "турбулентность", "авиарежим в самолете", "ручная кладь", "приложение для отслеживания рейсов"],
+    "en": ["flight delay compensation", "flight cancelled what to do", "how to find my gate", "flight status", "track a flight", "where is my plane", "lost luggage", "online check-in", "how many miles have i flown", "tight layover", "when does boarding start", "turbulence", "airplane mode on a plane", "carry-on size", "best flight tracker app", "flight log app"],
+    "es": ["retraso de vuelo indemnización", "vuelo cancelado qué hacer", "puerta de embarque", "estado de vuelo", "seguir un vuelo", "dónde está mi avión", "equipaje perdido", "facturación online", "escala corta", "turbulencias", "modo avión en el avión", "equipaje de mano medidas", "aplicación para seguir vuelos"],
+    "de": ["flugverspätung entschädigung", "flug annulliert was tun", "gate herausfinden", "flugstatus", "flug verfolgen", "wo ist mein flugzeug", "gepäck verloren", "online check-in", "umstieg knapp", "turbulenzen", "flugmodus im flugzeug", "handgepäck maße", "flug tracker app"],
+    "fr": ["retard de vol indemnisation", "vol annulé que faire", "porte d'embarquement", "statut de vol", "suivre un vol", "où est mon avion", "bagage perdu", "enregistrement en ligne", "correspondance courte", "turbulences", "mode avion dans l'avion", "bagage cabine dimensions", "application suivi de vol"]
+  }
 }

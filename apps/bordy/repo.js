@@ -22,10 +22,16 @@ async function sync() {
   return dir();
 }
 
+// Если страница с таким id уже есть — добавляем к ней новую языковую версию (дата первой публикации остаётся).
 function placeFiles(file, imgDir) {
   const contentPath = path.join(dir(), 'content', file.kind, `${file.id}.json`);
   fs.mkdirSync(path.dirname(contentPath), { recursive: true });
-  fs.writeFileSync(contentPath, `${JSON.stringify(file, null, 2)}\n`);
+  let out = file;
+  if (fs.existsSync(contentPath)) {
+    const old = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
+    out = { ...old, updated: file.updated, related: [...new Set([...(old.related || []), ...(file.related || [])])], locales: { ...old.locales, ...file.locales } };
+  }
+  fs.writeFileSync(contentPath, `${JSON.stringify(out, null, 2)}\n`);
   const assets = path.join(dir(), 'assets', 'articles', file.id);
   fs.mkdirSync(assets, { recursive: true });
   if (fs.existsSync(imgDir)) for (const f of fs.readdirSync(imgDir).filter((x) => x.endsWith('.webp'))) fs.copyFileSync(path.join(imgDir, f), path.join(assets, f));
@@ -37,7 +43,10 @@ function withTopic(topic, fn) {
   const tf = path.join(dir(), 'autopublish', 'topics.json');
   const orig = fs.readFileSync(tf, 'utf8');
   const data = JSON.parse(orig);
-  data.topics = data.topics.filter((t) => t.id !== topic.id).concat([{ id: topic.slugId || topic.id, kind: topic.kind || 'guide', hub: topic.hub || 'guides', locales: ['ru'], angle: topic.mainQuery || '' }]);
+  // Сайт проверяет все локали файла; при слиянии с существующей страницей — её локали плюс новая.
+  const cf = path.join(dir(), 'content', topic.kind || 'guide', `${topic.slugId || topic.id}.json`);
+  const locales = fs.existsSync(cf) ? Object.keys(JSON.parse(fs.readFileSync(cf, 'utf8')).locales || {}) : [topic.locale || 'ru'];
+  data.topics = data.topics.filter((t) => t.id !== (topic.slugId || topic.id)).concat([{ id: topic.slugId || topic.id, kind: topic.kind || 'guide', hub: topic.hub || 'guides', locales, angle: topic.mainQuery || '' }]);
   fs.writeFileSync(tf, JSON.stringify(data, null, 2));
   try {
     return fn();
@@ -46,20 +55,36 @@ function withTopic(topic, fn) {
   }
 }
 
+// Вернуть копию репозитория к HEAD для файлов статьи: новые — удалить, существующие — восстановить.
 function cleanup(file) {
-  fs.rmSync(path.join(dir(), 'content', file.kind, `${file.id}.json`), { force: true });
-  fs.rmSync(path.join(dir(), 'assets', 'articles', file.id), { recursive: true, force: true });
+  const rel = [`content/${file.kind}/${file.id}.json`, `assets/articles/${file.id}`];
+  try {
+    git('clean', '-fdq', '--', ...rel);
+  } catch {
+    /* нечего чистить */
+  }
+  for (const r of rel) {
+    try {
+      git('checkout', '-q', 'HEAD', '--', r);
+    } catch {
+      /* файла не было в HEAD */
+    }
+  }
 }
 
 async function validate(file, topic, imgDir) {
   await sync();
+  const merging = fs.existsSync(path.join(dir(), 'content', file.kind, `${file.id}.json`));
   placeFiles(file, imgDir);
   try {
     withTopic(topic, () => execFileSync('node', ['autopublish/validate.js', file.id], { cwd: dir(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
     return { ok: true, errors: [] };
   } catch (e) {
     const out = `${e.stdout || ''}\n${e.stderr || ''}`;
-    const errors = out.split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter((l) => l && !/NOT publishable|^validate:/.test(l));
+    let errors = out.split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter((l) => l && !/NOT publishable|^validate:/.test(l));
+    // Новая языковая версия старой страницы: дата первой публикации остаётся — правило «published = сегодня» не для неё.
+    if (merging) errors = errors.filter((l) => !/^published is ".*", expected/.test(l));
+    if (!errors.length && merging) return { ok: true, errors: [] };
     return { ok: false, errors: errors.length ? errors.slice(0, 20) : [out.slice(0, 300)] };
   } finally {
     cleanup(file);
@@ -89,7 +114,7 @@ async function publish(file, topic, imgDir) {
   placeFiles(file, imgDir);
   const rel = [`content/${file.kind}/${file.id}.json`, `assets/articles/${file.id}`];
   git('add', ...rel);
-  git('commit', '-q', '-m', `content: ${file.id} (ru) — контент-завод`, '--', ...rel);
+  git('commit', '-q', '-m', `content: ${file.id} (${Object.keys(file.locales).join(', ')}) — контент-завод`, '--', ...rel);
   git('fetch', '-q', REMOTE, 'HEAD');
   try {
     git('rebase', '-q', 'FETCH_HEAD');
@@ -105,7 +130,8 @@ async function publish(file, topic, imgDir) {
   git('bundle', 'create', bundle, 'main');
   execFileSync('scp', ['-q', bundle, `${SERVER}:/root/landing.bundle`]);
   execFileSync('ssh', [SERVER, 'cd /root/bordy-landing && git pull -q /root/landing.bundle main && docker compose up -d --build 2>&1 | tail -2'], { encoding: 'utf8' });
-  const url = `${ORIGIN}/ru/${file.locales.ru.slug}/`;
+  const locale = Object.keys(file.locales)[0];
+  const url = `${ORIGIN}${locale === 'en' ? '' : `/${locale}`}/${file.locales[locale].slug}/`;
   if (!(await check200(url))) throw new Error(`${url} не отвечает 200 после выкатки`);
   const key = fs.readFileSync(path.join(dir(), 'indexnow.key'), 'utf8').trim();
   for (const endpoint of ['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow']) {

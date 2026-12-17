@@ -75,3 +75,22 @@ test('autoPick without strategist priorities falls back to impressions and quick
   fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'a', status: 'proposed', impressions: 10 }, { id: 'b', status: 'proposed', impressions: 44, quickWin: true }] }));
   assert.equal(topics.autoPick(f).id, 'b');
 });
+
+test('localeFor rotates languages by weight: en and ru twice a week, es/de/fr once', () => {
+  const app = { locales: ['en', 'ru', 'es', 'de', 'fr'], localeWeights: { en: 2, ru: 2, es: 1, de: 1, fr: 1 } };
+  const week = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'].map((d) => pace.localeFor(app, d));
+  const count = (l) => week.filter((x) => x === l).length;
+  assert.deepEqual([count('en'), count('ru'), count('es'), count('de'), count('fr')], [2, 2, 1, 1, 1]);
+  assert.equal(pace.localeFor({ locales: ['ru'] }, '2026-12-14'), 'ru');
+});
+
+test('topics: nextApproved and autoPick respect the locale', () => {
+  const topics = require('../core/topics');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cf-loc-')), 'topics.json');
+  fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'ru1', status: 'approved' }, { id: 'en1', locale: 'en', status: 'proposed', priority: 5 }, { id: 'de1', locale: 'de', status: 'approved' }] }));
+  assert.equal(topics.nextApproved(f, { locale: 'ru' }).id, 'ru1', 'no locale means ru');
+  assert.equal(topics.nextApproved(f, { locale: 'de' }).id, 'de1');
+  assert.equal(topics.nextApproved(f, { locale: 'en' }), null);
+  assert.equal(topics.autoPick(f, { locale: 'en' }).id, 'en1');
+  assert.equal(topics.autoPick(f, { locale: 'fr' }), null);
+});

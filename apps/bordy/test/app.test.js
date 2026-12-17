@@ -19,16 +19,15 @@ const ruOnly = (over = {}) => {
   return { ...p, locales: { ru: { ...p.locales.ru, ...over } } };
 };
 
-test('Bordy app is a Russian-market factory with the agent department and one article a day', () => {
+test('Bordy app runs the agent department with one article a day', () => {
   assert.equal(app.name, 'bordy');
-  assert.deepEqual(app.locales, ['ru']);
   assert.equal(app.perDay, 1);
   assert.ok(app.pipeline.panel.includes('critic'));
   assert.ok(fs.existsSync(path.join(app.agentsDir, 'writer.md')));
 });
 
 test('toArticle reads the ru locale of a real Bordy page', () => {
-  const a = app.toArticle(workWith(read('page.json')));
+  const a = app.toArticle(workWith(ruOnly()));
   assert.match(a.title, /Авиарежим/);
   assert.ok(a.sections.length >= 5);
   assert.ok(a.faq.length >= 3);
@@ -68,4 +67,53 @@ test('contentFile builds a ru-only content file for the repo', () => {
   assert.equal(f.id, 'x-test');
   assert.equal(f.published, '2026-12-18');
   assert.match(f.cover.src, /^\/assets\/articles\/x-test\//);
+});
+
+test('Bordy covers all site languages with weighted rotation', () => {
+  assert.deepEqual(app.locales, ['en', 'ru', 'es', 'de', 'fr']);
+  assert.equal(app.localeWeights.en, 2);
+  for (const l of app.locales) assert.ok(app.seeds(l).length >= 8, l);
+});
+
+test('relevant() works per language', () => {
+  assert.ok(app.keywords.relevant('flight delay compensation', 'en'));
+  assert.ok(app.keywords.relevant('retraso vuelo indemnización', 'es'));
+  assert.ok(app.keywords.relevant('flugverspätung entschädigung', 'de'));
+  assert.ok(app.keywords.relevant('vol retardé indemnisation', 'fr'));
+  assert.ok(!app.keywords.relevant('cheap flights to paris', 'en'));
+});
+
+test('toArticle and checks read the single locale the writer produced', () => {
+  const p = read('page.json');
+  const en = { ...p, locales: { en: p.locales.en } };
+  const a = app.toArticle(workWith(en));
+  assert.equal(a.title, p.locales.en.title);
+  assert.deepEqual(run('bordy-one-locale', a, { page: en, locale: 'en' }), []);
+  assert.equal(run('bordy-one-locale', a, { page: p, locale: 'en' })[0].severity, 'block');
+});
+
+test('English forbidden promises', () => {
+  const f = app.factsFrom(fs.readFileSync(path.join(FX, 'llms.txt'), 'utf8'), 'en');
+  for (const t of ['Bordy sends a push when boarding starts', 'available on Android', 'syncs with your calendar', 'checks your flight every two minutes', 'predicts delays']) {
+    assert.ok(f.forbidden.some((x) => (x instanceof RegExp ? x.test(t) : t.includes(x))), t);
+  }
+});
+
+test('pageUrl: English has no prefix, others do', () => {
+  assert.equal(app.pageUrl('en', 'flight-delay'), 'https://bordy.space/flight-delay/');
+  assert.equal(app.pageUrl('de', 'flugverspaetung'), 'https://bordy.space/de/flugverspaetung/');
+});
+
+test('social posts only for ru and en articles', () => {
+  assert.deepEqual(app.socialLangs('ru'), ['ru']);
+  assert.deepEqual(app.socialLangs('en'), ['en']);
+  assert.deepEqual(app.socialLangs('de'), []);
+});
+
+test('mergeLocales adds a new language version to an existing page', () => {
+  const p = read('page.json');
+  const existing = { ...p, locales: { en: p.locales.en } };
+  const merged = app.mergeLocales(existing, { ...p, published: '2026-12-18', locales: { de: p.locales.de } });
+  assert.deepEqual(Object.keys(merged.locales).sort(), ['de', 'en']);
+  assert.equal(merged.published, p.published, 'first publication date stays');
 });

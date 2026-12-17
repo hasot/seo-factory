@@ -1,6 +1,7 @@
 'use strict';
-// Завод Bordy (bordy.space — iPhone-трекер рейсов и журнал перелётов). Срез 1 — русский рынок:
-// темы из Вордстата и выдачи Яндекса, страницы только с локалью ru. Мир (en/es/de/fr) — следующий срез.
+// Завод Bordy (bordy.space — iPhone-трекер рейсов и журнал перелётов). Все языки сайта: en, ru, es, de, fr.
+// Каждый день — одна статья на языке дня (по кругу с весами), полным циклом отдела агентов для своего рынка:
+// ru — Вордстат и Яндекс, остальные — подсказки Google своей страны и выдача DuckDuckGo/Google.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -11,16 +12,28 @@ const { keyStems, coverage } = require('../../core/checks/util');
 const repo = require('./repo');
 
 const SITE = 'https://bordy.space';
-const APP_STORE = 'https://apps.apple.com/ru/app/flight-log-tracker-bordy/id6759792585';
+const APP_STORE = {
+  ru: 'https://apps.apple.com/ru/app/flight-log-tracker-bordy/id6759792585',
+  en: 'https://apps.apple.com/us/app/flight-log-tracker-bordy/id6759792585',
+  es: 'https://apps.apple.com/es/app/flight-log-tracker-bordy/id6759792585',
+  de: 'https://apps.apple.com/de/app/flight-log-tracker-bordy/id6759792585',
+  fr: 'https://apps.apple.com/fr/app/flight-log-tracker-bordy/id6759792585',
+};
+const LANG = {
+  ru: { name: 'русский', market: 'Россия и русскоязычные пассажиры (СНГ)', hub: ['instrukcii', 'sravnenie', 'aeroporty'] },
+  en: { name: 'английский', market: 'США, Великобритания и англоязычные путешественники по миру', hub: ['guides', 'compare', 'airports'] },
+  es: { name: 'испанский', market: 'Испания и Латинская Америка', hub: ['guias', 'comparativas', 'aeropuertos'] },
+  de: { name: 'немецкий', market: 'Германия, Австрия, Швейцария', hub: ['anleitungen', 'vergleiche', 'flughaefen'] },
+  fr: { name: 'французский', market: 'Франция, Бельгия, Швейцария, Канада (Квебек)', hub: ['guides', 'comparatifs', 'aeroports'] },
+};
 const readJson = (dir, n, fb = null) => (fs.existsSync(path.join(dir, n)) ? JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')) : fb);
-const ru = (page) => (page && page.locales && page.locales.ru) || {};
+const localeOf = (page) => Object.keys((page && page.locales) || {})[0] || 'ru';
+const loc = (page, l) => (page && page.locales && page.locales[l || localeOf(page)]) || {};
+const pageUrl = (locale, slug) => `${SITE}${locale === 'en' ? '' : `/${locale}`}/${slug}/`;
 
-// Факты: числа из llms.txt; запреты — то, чего в приложении нет (раздел «Not in the app»), по-русски.
-function factsFrom(llms) {
-  const numbers = extractNumbers(llms).filter((n) => n.unit).map((n) => ({ value: n.value, unit: n.unit, about: 'llms.txt' }));
-  // «5 new flights a month» — английское «month» парсер не видит, добавляем явно.
-  numbers.push({ value: 5, unit: null, about: 'бесплатно: 5 новых рейсов в месяц' });
-  const forbidden = [
+// Факты: числа из llms.txt; запреты — то, чего в приложении нет («Not in the app»), на языке статьи.
+const FORBIDDEN = {
+  ru: [
     /(пуш|уведомлени)[а-яё]*\s+(о|об|про)\s+(начал[а-яё]*\s+)?(посадк|приземлени)/i,
     /(android|андроид)/i,
     /синхрониз[а-яё]*\s+с\s+календар/i,
@@ -31,22 +44,42 @@ function factsFrom(llms) {
     /(текущ|живую|в реальном времени)[а-яё]*\s+высот/i,
     /(бесплатн[а-яё]*)\s+(без\s+ограничений|безлимит)/i,
     /bordy\s+(заменяет|вместо)\s+посадочн/i,
-  ];
-  return { numbers, forbidden };
+  ],
+  en: [
+    /(push|notif|alert)\w*\s+(\w+\s+){0,3}(boarding\s+(starts|begins|opens)|you\s+land|landing)/i,
+    /\bandroid\b/i,
+    /(sync|syncs|syncing)\s+(with|to)\s+(your\s+)?calendar/i,
+    /every\s+(two|2|five|5|ten|10)\s+minutes/i,
+    /predict\w*\s+(the\s+)?delays?|delay\s+predict/i,
+    /apple\s*watch/i,
+    /live\s+(altitude|ground\s*speed)/i,
+    /free\s+(plan\s+)?(is\s+)?unlimited|unlimited\s+flights\s+for\s+free/i,
+  ],
+  es: [/\bandroid\b/i, /apple\s*watch/i, /predic\w*\s+(de\s+)?(los\s+)?retras/i, /cada\s+(dos|2|cinco|5)\s+minutos/i, /sincroniz\w*\s+con\s+(el\s+|tu\s+)?calendario/i],
+  de: [/\bandroid\b/i, /apple\s*watch/i, /verspätungs?prognose|prognostiziert\s+verspätung/i, /alle\s+(zwei|2|fünf|5)\s+minuten/i, /kalender\s*(sync|synchronis)/i],
+  fr: [/\bandroid\b/i, /apple\s*watch/i, /prédi\w*\s+(les\s+)?retards?/i, /toutes\s+les\s+(deux|2|cinq|5)\s+minutes/i, /synchronis\w*\s+avec\s+(votre\s+|le\s+)?calendrier/i],
+};
+
+function factsFrom(llms, locale = 'ru') {
+  const numbers = extractNumbers(llms, { locale: 'en' }).filter((n) => n.unit).map((n) => ({ value: n.value, unit: n.unit, about: 'llms.txt' }));
+  // «5 new flights a month» — у «month» после числа стоит «new flights», парсер не видит единицы.
+  numbers.push({ value: 5, unit: null, about: 'free: 5 new flights a month' });
+  return { numbers, forbidden: FORBIDDEN[locale] || FORBIDDEN.en };
 }
 
 function toArticle(workDir) {
   const page = readJson(workDir, 'page.json', {});
-  const l = ru(page);
+  const l = loc(page);
   return fromBlocks({ title: l.title || '', seoTitle: l.title || '', seoDescription: l.description || '', h1: String(l.h1 || l.title || '').replace(/<br>/g, ' '), lead: l.lede || '', blocks: l.blocks || [], faq: l.faq || [] });
 }
 
-// Файл content/<kind>/<id>.json для репозитория сайта, только локаль ru.
+// Файл content/<kind>/<id>.json: одна локаль статьи, картинки в /assets/articles/<id>/.
 function contentFile(page, topic, today) {
   const id = topic.slugId || topic.id;
+  const locale = topic.locale || localeOf(page);
   // Картинки статьи всегда лежат в /assets/articles/<id>/ — писатель даёт только имя файла.
   const fix = (src) => (src ? `/assets/articles/${id}/${path.basename(src)}` : src);
-  const l = { ...ru(page) };
+  const l = { ...loc(page, locale) };
   l.blocks = (l.blocks || []).map((b) => (b.t === 'img' ? { ...b, src: fix(b.src) } : b));
   return {
     id,
@@ -56,17 +89,22 @@ function contentFile(page, topic, today) {
     updated: today,
     related: page.related || [],
     cover: { src: fix((page.cover && page.cover.src) || 'cover.webp') },
-    locales: { ru: l },
+    locales: { [locale]: l },
   };
 }
 
-function existingPages(repoDir) {
+// Новая языковая версия существующей страницы: локали складываются, дата первой публикации остаётся.
+function mergeLocales(existing, add) {
+  return { ...existing, updated: add.updated || existing.updated, related: [...new Set([...(existing.related || []), ...(add.related || [])])], locales: { ...existing.locales, ...add.locales } };
+}
+
+function existingPages(repoDir, locale = 'ru') {
   const out = [];
   for (const kind of fs.readdirSync(path.join(repoDir, 'content'))) {
     for (const f of fs.readdirSync(path.join(repoDir, 'content', kind)).filter((x) => x.endsWith('.json'))) {
       const p = JSON.parse(fs.readFileSync(path.join(repoDir, 'content', kind, f), 'utf8'));
-      const l = ru(p);
-      out.push({ id: p.id, kind, hub: p.hub, slug: l.slug || p.id, title: l.title || '', seoTitle: l.title || '', url: l.slug ? `/ru/${l.slug}/` : null });
+      const l = (p.locales || {})[locale];
+      out.push({ id: p.id, kind, hub: p.hub, locales: Object.keys(p.locales || {}), slug: l ? l.slug : null, title: l ? l.title : '', seoTitle: l ? l.title : '', url: l ? pageUrl(locale, l.slug).replace(SITE, '') : null });
     }
   }
   return out;
@@ -74,22 +112,26 @@ function existingPages(repoDir) {
 
 async function prepare(topic, workDir) {
   const dir = await repo.sync();
+  const locale = topic.locale || 'ru';
+  const L = LANG[locale] || LANG.en;
+  const prefix = locale === 'en' ? '' : `/${locale}`;
   fs.copyFileSync(path.join(__dirname, 'services.md'), path.join(workDir, 'services.md'));
   const llms = fs.readFileSync(path.join(dir, 'llms.txt'), 'utf8');
   fs.writeFileSync(path.join(workDir, 'llms.txt'), llms);
-  const existing = existingPages(dir);
+  const existing = existingPages(dir, locale);
   fs.writeFileSync(path.join(workDir, 'existing.json'), JSON.stringify(existing, null, 2));
   const id = topic.slugId || topic.id;
   return {
     existing,
     existingUrls: new Set(existing.map((p) => p.url).filter(Boolean).flatMap((u) => [u, u.replace(/\/$/, '')])),
-    allowedPaths: [/^\/ru\/(instrukcii|sravnenie|aeroporty)\/?$/, /^\/ru\/?$/],
-    facts: factsFrom(llms),
+    allowedPaths: [new RegExp(`^${prefix}/(${L.hub.join('|')})/?$`), new RegExp(`^${prefix}/?$`)],
+    facts: factsFrom(llms, locale),
     slug: id,
+    locale,
     today: state.today(),
     flat: false,
     limits: { seoTitle: 75, descMin: 100, descMax: 180, minWords: 450 },
-    vars: { ID: id, HUB: topic.hub || 'guides', APP_STORE, REPO: dir },
+    vars: { ID: id, HUB: topic.hub || 'guides', APP_STORE: APP_STORE[locale] || APP_STORE.en, REPO: dir, LOCALE: locale, LANG: L.name, MARKET: L.market },
   };
 }
 
@@ -98,7 +140,7 @@ async function validate(workDir) {
   const page = readJson(workDir, 'page.json', null);
   const topic = readJson(workDir, 'topic.json', null) || { id: page && page.id };
   if (!page || !topic.id) return { ok: false, errors: ['нет page.json или темы'] };
-  return repo.validate(contentFile(page, topic, state.today()), topic, path.join(workDir, 'img'));
+  return repo.validate(contentFile(page, topic, state.today()), { ...topic, locale: topic.locale || localeOf(page) }, path.join(workDir, 'img'));
 }
 
 async function saveDraft(workDir, report, topic, { needsHuman = false } = {}) {
@@ -115,17 +157,23 @@ async function saveDraft(workDir, report, topic, { needsHuman = false } = {}) {
 async function publish(draftDir) {
   const page = readJson(draftDir, 'page.json');
   const topic = readJson(draftDir, 'topic.json');
-  return repo.publish(contentFile(page, topic, state.today()), topic, path.join(draftDir, 'img'));
+  return repo.publish(contentFile(page, topic, state.today()), { ...topic, locale: topic.locale || localeOf(page) }, path.join(draftDir, 'img'));
 }
 
 async function existing() {
   return existingPages(await repo.sync());
 }
 
-// Темы: вопросы пассажиров про перелёты, без продажи билетов и вакансий.
-const RELEVANT = /рейс|перел[её]т|самол[её]т|аэропорт|гейт|выход на посадк|посадк|багаж|задержк|отмен|компенсац|регистрац|пересадк|стыковк|налет|миль|авиа|бортов|турбулент|табло|вылет|прил[её]т|пассажир|ручн[аоу]я? клад/;
-const NOISE = /билет[а-яё]*\s+(дешев|купить|цен)|купить\s+билет|ваканси|работа\s|игр[аы]\s|симулятор/;
-const relevant = (q) => RELEVANT.test(q) && !NOISE.test(q);
+// Темы: вопросы пассажиров на языке рынка; без продажи билетов, вакансий и игр.
+const RELEVANT = {
+  ru: /рейс|перел[её]т|самол[её]т|аэропорт|гейт|выход на посадк|посадк|багаж|задержк|отмен|компенсац|регистрац|пересадк|стыковк|налет|миль|авиа|бортов|турбулент|табло|вылет|прил[её]т|пассажир|ручн[аоу]я? клад/,
+  en: /flight|plane|airport|gate|boarding|baggage|luggage|delay|cancel|compensation|check-in|layover|connection|miles flown|turbulence|airline|departure|arrival|passenger|carry-on|tracker/,
+  es: /vuelo|avión|aeropuerto|puerta de embarque|embarque|equipaje|retraso|cancelad|indemnizaci|facturaci|escala|conexión|turbulencia|aerolínea|salida|llegada|pasajero/,
+  de: /flug|flugzeug|flughafen|gate|boarding|gepäck|koffer|verspätung|annullier|ausfall|entschädigung|check-in|umstieg|anschluss|turbulenz|airline|fluggesellschaft|abflug|ankunft|passagier|handgepäck/,
+  fr: /\bvols?\b|avion|aéroport|porte d'embarquement|embarquement|bagage|retard|annul|indemnisation|enregistrement|escale|correspondance|turbulence|compagnie aérienne|départ|arrivée|passager/,
+};
+const NOISE = /билет[а-яё]*\s+(дешев|купить|цен)|купить\s+билет|ваканси|работа\s|игр[аы]\s|симулятор|cheap\s+flights?|flights?\s+to\s|book\w*\s+(a\s+)?flight|vuelos?\s+baratos|billig\w*\s+fl[üu]|vols?\s+pas\s+cher|\bjobs?\b|empleo|simulator/;
+const relevant = (q, locale = 'ru') => (RELEVANT[locale] || RELEVANT.en).test(q) && !NOISE.test(q);
 
 function cluster(rows) {
   const out = [];
@@ -141,13 +189,15 @@ function cluster(rows) {
 
 const keywords = {
   relevant,
-  async expand(seed) {
-    const found = await require('../bloggerbase/keywords').expand(typeof seed === 'string' ? seed : seed.phrase, { quick: true });
-    return [...found].filter(([phrase]) => relevant(phrase)).map(([phrase, v]) => ({ phrase, score: v.score, engines: [...v.engines] }));
+  async expand(seed, locale = 'ru') {
+    const rows = await require('../../core/keywords/suggest').expand(typeof seed === 'string' ? seed : seed.phrase, { locale, quick: true });
+    return rows.filter((r) => relevant(r.phrase, locale));
   },
   cluster,
   tag: (r) => r,
 };
+
+const socialLangs = (locale) => (locale === 'ru' || locale === 'en' ? [locale] : []);
 
 const TOOLS_DISALLOW = () => [
   `Read(/${os.homedir()}/.bloggerbase-autopublish/**)`,
@@ -159,7 +209,9 @@ const TOOLS_DISALLOW = () => [
 module.exports = {
   name: 'bordy',
   site: SITE,
-  locales: ['ru'],
+  locales: ['en', 'ru', 'es', 'de', 'fr'],
+  // Неделя: en ×2, ru ×2, es/de/fr ×1 — одна статья в день на сайт.
+  localeWeights: { en: 2, ru: 2, es: 1, de: 1, fr: 1 },
   limits: { seoTitle: 75, descMin: 100, descMax: 180, minWords: 450 },
   mode: 'draft',
   // Одна статья в день; автопилот — как у BloggerBase, неделю.
@@ -167,7 +219,7 @@ module.exports = {
   perDay: 1,
   autopilot: { until: '2026-12-24' },
   gscSite: 'sc-domain:bordy.space',
-  seeds: () => require('./seeds.json').seeds,
+  seeds: (locale = 'ru') => require('./seeds.json').seeds[locale] || [],
   agentsDir: path.join(__dirname, 'agents'),
   pipeline: {
     pre: ['serp-analyst', 'competition-analyst', 'gap-analyst', 'info-gain', 'researcher', 'architect'],
@@ -185,18 +237,22 @@ module.exports = {
   project: {
     sitemap: `${SITE}/sitemap.xml`,
     llms: true,
-    skip: [/^\/(en|es|de|fr)\//, /^\/(privacy|terms|support)(\.html)?$/, /^\/[a-z0-9-]+\/$/],
-    groups: [{ prefix: '/ru/', label: 'Русские страницы Bordy: гайды, сравнения, аэропорты' }],
+    skip: [/^\/(privacy|terms|support)(\.html)?$/],
+    groups: ['ru', 'es', 'de', 'fr'].map((l) => ({ prefix: `/${l}/`, label: `Страницы Bordy на языке ${l}` })),
     maxAgeDays: 14,
   },
   projectFiles: { 'services.md': path.join(__dirname, 'services.md') },
   social: { postsDir: path.join(os.homedir(), 'Library', 'Mobile Documents', 'iCloud~md~obsidian', 'Documents', 'posts'), langs: ['ru'] },
+  socialLangs,
   allowedTools: () => [],
   disallowedTools: TOOLS_DISALLOW,
   factsFrom,
   prepare,
   toArticle,
   contentFile,
+  mergeLocales,
+  pageUrl,
+  localeOf,
   checks: require('./checks'),
   validate,
   saveDraft,
@@ -204,4 +260,5 @@ module.exports = {
   existing,
   keywords,
   APP_STORE,
+  LANG,
 };
