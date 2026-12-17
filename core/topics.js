@@ -65,4 +65,23 @@ function applyStrategy(file, strategy) {
   return data.topics;
 }
 
-module.exports = { load, addProposed, setStatus, nextApproved, afterRun, applyStrategy, slugify };
+// Автопилот: нет утверждённых тем — берём лучшую предложенную. Стратег отклонил или советует обновить
+// существующую страницу — пропускаем. Порядок: приоритет стратега, быстрая победа, показы сайта.
+function autoPick(file) {
+  const data = load(file);
+  const ok = (t) => t.status === 'proposed' && !(t.strategy && /^(reject|update)/.test(String(t.strategy.action || '')));
+  const score = (t) => [t.priority || 0, t.quickWin ? 1 : 0, t.impressions || 0, t.wordstat || 0];
+  const best = data.topics.filter(ok).sort((a, b) => {
+    const x = score(a);
+    const y = score(b);
+    for (let i = 0; i < x.length; i += 1) if (x[i] !== y[i]) return y[i] - x[i];
+    return 0;
+  })[0];
+  if (!best) return null;
+  best.status = 'approved';
+  best.approvedBy = 'autopilot';
+  save(file, data);
+  return best;
+}
+
+module.exports = { load, addProposed, setStatus, nextApproved, afterRun, applyStrategy, autoPick, slugify };

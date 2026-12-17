@@ -192,7 +192,12 @@ const commands = {
       console.log(`${name}: сегодня статья уже написана — следующая завтра`);
       return 0;
     }
-    const topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file);
+    let topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file);
+    // Автопилот: нет утверждённых — завод сам берёт лучшую предложенную тему.
+    if (!topic && !id && pace.autopilot(app)) {
+      topic = lazy.topics().autoPick(file);
+      if (topic) await require('../core/notify').tg(`🤖 ${name}: автопилот взял тему «${topic.mainQuery}»${topic.strategy ? ` — ${topic.strategy.why}` : ''}`);
+    }
     if (!topic) {
       const msg = id ? `нет темы ${id}` : 'нет утверждённых тем';
       console.log(`${name}: ${msg}`);
@@ -207,6 +212,11 @@ const commands = {
     if (r.status === 'draft' || r.status === 'rejected') {
       lazy.topics().afterRun(file, topic.id, r.status);
       pace.markWritten(app, lazy.state().today(), topic.id);
+    }
+    // Автопилот: статья прошла все ворота → публикация без одобрения (одна в день, сверх — очередь).
+    if (r.status === 'draft' && pace.autopilot(app)) {
+      const p = await pace.approve(app, r.draftId, { publishNow: (x) => publishAndAnnounce(app, x, false) });
+      if (p.status === 'queued') await require('../core/notify').tg(`🕐 ${name}: автопилот — статья выйдет ${p.date} (одна в день)`);
     }
     console.log(`${name}: ${r.status}${r.draftId ? ` — черновик ${r.draftId}` : ''}${r.reason ? ` — ${r.reason}` : ''}${r.rounds != null ? `, кругов правки: ${r.rounds}` : ''}\n${r.dir || ''}`);
     if (r.report) console.log(`\n${require('../core/checks').formatReport(r.report)}`);

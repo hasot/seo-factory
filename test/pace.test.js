@@ -46,3 +46,32 @@ test('writing: one article per day — wroteToday after a run', () => {
   assert.equal(pace.wroteToday(app, '2026-12-17'), true);
   assert.equal(pace.wroteToday(app, '2026-12-18'), false);
 });
+
+test('autopilot is active only up to its end date', () => {
+  assert.equal(pace.autopilot({ autopilot: { until: '2026-12-24' } }, '2026-12-24'), true);
+  assert.equal(pace.autopilot({ autopilot: { until: '2026-12-24' } }, '2026-12-25'), false);
+  assert.equal(pace.autopilot({}, '2026-12-20'), false);
+});
+
+test('autoPick takes the best proposed topic, skipping strategist rejects and updates', () => {
+  const topics = require('../core/topics');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cf-ap-')), 'topics.json');
+  fs.writeFileSync(f, JSON.stringify({ topics: [
+    { id: 'low', status: 'proposed', priority: 3, impressions: 10 },
+    { id: 'rej', status: 'proposed', priority: 10, strategy: { action: 'reject' } },
+    { id: 'upd', status: 'proposed', priority: 9, strategy: { action: 'update:/skolko-stoit-bloger' } },
+    { id: 'best', status: 'proposed', priority: 8, impressions: 5, strategy: { action: 'new' } },
+    { id: 'noprio', status: 'proposed', impressions: 300, quickWin: true },
+  ] }));
+  const t = topics.autoPick(f);
+  assert.equal(t.id, 'best');
+  assert.equal(topics.load(f).topics.find((x) => x.id === 'best').status, 'approved');
+  assert.equal(topics.load(f).topics.find((x) => x.id === 'best').approvedBy, 'autopilot');
+});
+
+test('autoPick without strategist priorities falls back to impressions and quick wins', () => {
+  const topics = require('../core/topics');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cf-ap-')), 'topics.json');
+  fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'a', status: 'proposed', impressions: 10 }, { id: 'b', status: 'proposed', impressions: 44, quickWin: true }] }));
+  assert.equal(topics.autoPick(f).id, 'b');
+});

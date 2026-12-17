@@ -57,4 +57,9 @@ function markWritten(app, today, topicId) {
 
 const queue = (app) => load(app).queue;
 
-module.exports = { approve, releaseQueued, wroteToday, markWritten, queue };
+// Автопилот: до даты app.autopilot.until завод публикует прошедшую ворота статью сам (по одной в день).
+function autopilot(app, today = state.today()) {
+  return !!(app.autopilot && app.autopilot.until && today <= app.autopilot.until);
+}
+
+module.exports = { approve, releaseQueued, wroteToday, markWritten, queue, autopilot };
