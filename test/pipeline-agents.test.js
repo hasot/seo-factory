@@ -196,3 +196,13 @@ test('resume continues an existing work folder: no analysts, no writer, fresh pa
   assert.ok(!log2.some((x) => PRE.includes(x) || x === 'writer' || x === 'headline-judge' || x === 'visual'), log2.join(','));
   assert.ok(log2.includes('critic'), 'panel runs again');
 });
+
+test('Claude limit pauses the article: no wasted rounds, work folder kept for --resume', async () => {
+  const log = [];
+  const scenario = { critic: () => ({ ok: false, reason: 'claude-limit' }) };
+  const r = await runArticle(fakeApp(agentsDir()), { ...TOPIC, id: 'lim1' }, { deps: deps(log, scenario) });
+  assert.equal(r.status, 'paused');
+  assert.ok(!log.includes('editor'), 'no editor rounds after the limit');
+  assert.match(r.dir, /work/);
+  assert.ok(log.some((x) => /лимит/.test(x)));
+});

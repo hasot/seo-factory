@@ -12,7 +12,10 @@ function fill(template, vars) {
   return out;
 }
 
+const LIMIT = /you've hit your (session|usage|weekly) limit|usage limit reached|rate limit exceeded/i;
+
 function verdict(output) {
+  if (LIMIT.test(output) && !/RESULT: OK/.test(output)) return { ok: false, reason: 'claude-limit' };
   const last = output.trim().split('\n').map((l) => l.trim()).filter(Boolean).pop() || '';
   if (/^RESULT: OK\b/.test(last)) return { ok: true, reason: null };
   const m = last.match(/^RESULT: FAIL\s*(.*)$/);

@@ -165,7 +165,10 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
   const run = async (ids, extra = {}) => {
     sessions += ids.length;
     if (sessions > budget) throw Object.assign(new Error(`бюджет: больше ${budget} сессий ИИ на статью`), { budget: true });
-    return runAgents(ids.map(get), { workDir, vars, runRole: d.runRole, concurrency: P.concurrency || 3, disallowedTools, extraVars: () => extra });
+    const res = await runAgents(ids.map(get), { workDir, vars, runRole: d.runRole, concurrency: P.concurrency || 3, disallowedTools, extraVars: () => extra });
+    // Лимит Claude: дальше круги впустую — ставим статью на паузу, продолжим через --resume.
+    if (res.some((r) => r.reason === 'claude-limit')) throw Object.assign(new Error('лимит Claude'), { claudeLimit: true });
+    return res;
   };
   const reject = async (reason, extra = {}) => {
     await d.notify(`❌ ${app.name}: «${query}» — ${reason}`);
@@ -244,6 +247,7 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
     return { status: 'ok', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
   } catch (e) {
     if (e.budget) return reject(e.message);
+    if (e.claudeLimit) return { status: 'paused', reason: 'claude-limit', rounds: 0 };
     throw e;
   }
 }
@@ -298,9 +302,23 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
     if (!app.pipeline || !app.agentsDir) throw new Error(`${app.name}: нет отдела агентов (app.pipeline / app.agentsDir)`);
     const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query, resume: !!resume });
     if (res.status === 'rejected') return finish('rejected', res);
+    if (res.status === 'paused') {
+      await d.notify(`⏸ ${app.name}: «${query}» — упёрлись в лимит Claude, статья на паузе. Продолжить: factory article ${app.name} --topic ${topic.id} --resume ${workDir}`);
+      return finish('paused', res);
+    }
     if (res.status === 'needs-human') {
       fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(res.report, null, 2));
-      const draftId = dry ? null : await app.saveDraft(workDir, res.report, topic, { needsHuman: true });
+      let draftId = null;
+      if (!dry) {
+        try {
+          draftId = await app.saveDraft(workDir, res.report, topic, { needsHuman: true });
+        } catch (err) {
+          // Сервер не принял даже черновик — оставляем черновик в заводе (rejected/ с отчётом).
+          console.error(`черновик на сайт не лёг: ${err.message}`);
+          await d.notify(`✋ ${app.name}: «${query}» не готова за ${res.rounds} кругов, а сайт не принял черновик (${err.message.slice(0, 200)}) — лежит в заводе`);
+          return finish('rejected', { ...res, reason: err.message });
+        }
+      }
       await d.notify(`✋ ${app.name}: «${query}» не дошла до готовности за ${res.rounds} кругов правки — черновик ждёт тебя\nОсталось: ${res.gate.reasons.slice(0, 4).join('; ')}\nПосмотреть: /review`);
       return finish('needs-human', { ...res, draftId });
     }

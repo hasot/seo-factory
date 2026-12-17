@@ -62,3 +62,8 @@ test('a hook error on stderr after RESULT: OK does not spoil the verdict', async
   assert.equal(r.ok, true);
   assert.match(fs.readFileSync(r.transcriptPath, 'utf8'), /SessionEnd hook/);
 });
+
+test('a Claude usage limit is recognised as its own reason', async () => {
+  const r = await go({ FAKE_OUT: "You've hit your session limit · resets 10:20pm (Europe/Moscow)" });
+  assert.deepEqual([r.ok, r.reason], [false, 'claude-limit']);
+});

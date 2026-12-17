@@ -237,7 +237,7 @@ const commands = {
     }
     console.log(`${name}: ${r.status}${r.draftId ? ` — черновик ${r.draftId}` : ''}${r.reason ? ` — ${r.reason}` : ''}${r.rounds != null ? `, кругов правки: ${r.rounds}` : ''}\n${r.dir || ''}`);
     if (r.report) console.log(`\n${require('../core/checks').formatReport(r.report)}`);
-    return ['draft', 'busy', 'dry', 'needs-human'].includes(r.status) ? 0 : 3;
+    return ['draft', 'busy', 'dry', 'needs-human', 'paused'].includes(r.status) ? 0 : 3;
   },
 
   async drafts([name, ...rest]) {
