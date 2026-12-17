@@ -1,0 +1,91 @@
+'use strict';
+// Разбор русского текста: предложения, слова, грубый стемминг и числа с единицами.
+
+const ABBR = ['т. е.', 'т. д.', 'т. п.', 'т. к.', 'и т. д.', 'тыс.', 'млн.', 'млрд.', 'руб.', 'др.', 'пр.', 'г.', 'гг.', 'мин.', 'макс.', 'ч.', 'см.', 'напр.', 'ок.', 'стр.'];
+
+function sentences(text) {
+  let s = String(text);
+  ABBR.forEach((a, i) => {
+    s = s.split(a).join(a.replace(/\./g, `\u0000${i}\u0000`));
+  });
+  return s
+    .split(/(?<=[.!?…])\s+(?=[«"(A-ZА-ЯЁ0-9—-])/u)
+    .map((x) => x.replace(/\u0000\d+\u0000/g, '.').trim())
+    .filter(Boolean);
+}
+
+function words(text) {
+  return (String(text).toLowerCase().match(/[a-zа-яё0-9]+(?:-[a-zа-яё0-9]+)*/giu) || []);
+}
+
+const ENDINGS = ['ями', 'ами', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ией', 'иях', 'ьях', 'ов', 'ев', 'ей', 'ий', 'ый', 'ой', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ую', 'юю', 'ам', 'ям', 'ах', 'ях', 'ом', 'ем', 'ть', 'ы', 'и', 'а', 'я', 'о', 'е', 'у', 'ю', 'ь', 'й'];
+
+function stem(word) {
+  const w = String(word).toLowerCase().replace(/ё/g, 'е');
+  if (w.length <= 4) return w;
+  for (const e of ENDINGS) {
+    if (w.endsWith(e) && w.length - e.length >= 3) return w.slice(0, -e.length);
+  }
+  return w;
+}
+
+const WORD_NUM = {
+  один: 1, одна: 1, одного: 1, два: 2, две: 2, двух: 2, три: 3, трёх: 3, трех: 3, четыре: 4, четырёх: 4, четырех: 4,
+  пять: 5, пяти: 5, шесть: 6, шести: 6, семь: 7, семи: 7, восемь: 8, восьми: 8, девять: 9, девяти: 9,
+  десять: 10, десяти: 10, двадцать: 20, тридцать: 30, сорок: 40, пятьдесят: 50, сто: 100,
+};
+
+// Единица по первому слову после числа (после «тыс./млн»).
+const UNITS = [
+  [/^(год|года|лет|годы)$/, 'year'],
+  [/^(день|дня|дней|сутки|суток)$/, 'day'],
+  [/^(месяц|месяца|месяцев|мес)$/, 'month'],
+  [/^(час|часа|часов|ч)$/, 'hour'],
+  [/^(₽|руб|рубль|рубля|рублей|р)$/, 'rub'],
+  [/^(%|процент|процента|процентов)$/, 'percent'],
+  [/^подписчик/, 'subscribers'],
+  [/^просмотр/, 'views'],
+];
+const MULT = [[/^(тыс|тысяч|тысячи|тысяча)$/, 1000], [/^(млн|миллион|миллиона|миллионов)$/, 1e6], [/^(млрд|миллиард|миллиарда|миллиардов)$/, 1e9]];
+
+const NUM_RE = /(\d{1,3}(?:[\s  ]\d{3})+|\d+)(?:[.,](\d+))?|(?<![а-яёa-z])(один|одна|одного|два|две|двух|три|тр[её]х|четыре|четыр[её]х|пять|пяти|шесть|шести|семь|семи|восемь|восьми|девять|девяти|десять|десяти|двадцать|тридцать|сорок|пятьдесят|сто)(?![а-яёa-z])/giu;
+
+function tokensAfter(text, from, n) {
+  return (text.slice(from, from + 60).match(/₽|%|[a-zа-яё]+/giu) || []).slice(0, n).map((t) => t.toLowerCase());
+}
+
+function contextAround(text, start, end) {
+  const before = text.slice(0, start).split(/\s+/).slice(-6).join(' ');
+  const after = text.slice(end).split(/\s+/).slice(0, 7).join(' ');
+  return `${before} ${text.slice(start, end)} ${after}`.replace(/\s+/g, ' ').trim();
+}
+
+function extractNumbers(text) {
+  const src = String(text);
+  const out = [];
+  for (const m of src.matchAll(NUM_RE)) {
+    let value;
+    if (m[3]) value = WORD_NUM[m[3].toLowerCase().replace('ё', 'е')] ?? WORD_NUM[m[3].toLowerCase()];
+    else value = Number(m[1].replace(/[\s  ]/g, '') + (m[2] ? `.${m[2]}` : ''));
+    if (value === undefined || Number.isNaN(value)) continue;
+    const end = m.index + m[0].length;
+    const after = tokensAfter(src, end, 3);
+    let unit = null;
+    let i = 0;
+    const mult = MULT.find(([re]) => re.test(after[0] || ''));
+    if (mult) {
+      value *= mult[1];
+      i = 1;
+    }
+    const u = UNITS.find(([re]) => re.test(after[i] || ''));
+    if (u) unit = u[1];
+    // Год (1900–2100) без единицы — это дата, а не количество.
+    if (!unit && !mult && !m[3] && value >= 1900 && value <= 2100 && !m[2]) continue;
+    if (!unit && !mult && /^(год|году|года)$/.test(after[0] || '') && value >= 1900) continue;
+    if (unit === 'year' && value >= 1900 && value <= 2100) continue;
+    out.push({ value, unit, raw: src.slice(m.index, end), context: contextAround(src, m.index, end), index: m.index });
+  }
+  return out;
+}
+
+module.exports = { sentences, words, stem, extractNumbers };
