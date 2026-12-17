@@ -197,12 +197,15 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
       fs.writeFileSync(path.join(workDir, 'report.md'), md);
       fs.writeFileSync(path.join(workDir, 'panel.json'), JSON.stringify({ round, gate, reviews: all, conflicts: merged.conflicts, variant }, null, 2));
       if (gate.pass) break;
-      if (rounds >= MAX_ROUNDS) return reject(`не прошла ворота за ${MAX_ROUNDS} круга: ${gate.reasons.slice(0, 3).join('; ')}`, { report, rounds, gate });
+      // Статья правится, пока не пройдёт ворота. Не вышло за maxRounds — черновик человеку, не отбраковка.
+      if (rounds >= (P.maxRounds || 8)) return { status: 'needs-human', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
       rounds += 1;
       // Снимок до правки — для «было / стало» в превью.
       fs.mkdirSync(path.join(workDir, 'history'), { recursive: true });
       if (fs.existsSync(path.join(workDir, 'page.json'))) fs.copyFileSync(path.join(workDir, 'page.json'), path.join(workDir, 'history', `page.r${round}.before.json`));
-      const [e] = await run([P.editor], { ROUND: String(round) });
+      // Застряли (те же замечания круг за кругом) — редактор переписывает проблемные разделы целиком.
+      const mode = rounds > (P.escalateAfter || 3) ? 'переписать разделы' : 'точечно';
+      const [e] = await run([P.editor], { ROUND: String(round), MODE: mode });
       if (!e.ok) notes.push(`редактор, круг ${rounds}: ${e.reason}`);
       responses = { ...responses, ...readJson(workDir, 'responses.json', {}) };
     }
@@ -252,6 +255,12 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     if (!app.pipeline || !app.agentsDir) throw new Error(`${app.name}: нет отдела агентов (app.pipeline / app.agentsDir)`);
     const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query });
     if (res.status === 'rejected') return finish('rejected', res);
+    if (res.status === 'needs-human') {
+      fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(res.report, null, 2));
+      const draftId = dry ? null : await app.saveDraft(workDir, res.report, topic, { needsHuman: true });
+      await d.notify(`✋ ${app.name}: «${query}» не дошла до готовности за ${res.rounds} кругов правки — черновик ждёт тебя\nОсталось: ${res.gate.reasons.slice(0, 4).join('; ')}\nПосмотреть: /review`);
+      return finish('needs-human', { ...res, draftId });
+    }
     ({ report, rounds } = res);
     panelSummary = `\nПанель: ${res.reviews.map((r) => `${r.agent} ${r.score ?? '—'}`).join(', ') || '—'}${res.variant ? `\nЗаголовок: вариант ${res.variant.index + 1} — ${res.variant.why}` : ''}`;
     fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));

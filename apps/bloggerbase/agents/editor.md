@@ -20,6 +20,11 @@ Today is {{TODAY}}. Your working folder is `{{WORK}}` (it is also the current di
 2. `{{WORK}}/page.json` — the page. Its format must stay exactly as it is (same keys, same block types).
 3. `{{WORK}}/brief.json` and `{{WORK}}/ledger.json` — the researcher's brief (groups, gaps the page must answer) and the confirmed facts. `{{WORK}}/llms.txt` — the only truth about BloggerBase. `{{WORK}}/input.json` (niche pages) — the channel data.
 
+## Mode: {{MODE}}
+
+- `точечно` — rewrite only the fragments the report points to.
+- `переписать разделы` — the same issues survived several rounds: point fixes do not work. Rewrite every section that has an open block issue **from scratch**, following `architecture.json` (its question, must-haves, visual) and the confirmed facts; keep the rest of the page as is. Then answer each issue in `responses.json`.
+
 ## How to fix
 
 - **Rewrite only the fragments the report points to** and what is around them if needed for flow. Do not rewrite the whole page: every rewrite risks new mistakes.

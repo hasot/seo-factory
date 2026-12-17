@@ -341,11 +341,17 @@
         "монетизация канала это",
         "монетизация канала в максе"
       ],
-      "wordstat": null,
+      "wordstat": 537,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 449,
+        "prevAvg": 297,
+        "changePct": 51,
+        "peakMonth": "2026-11"
+      }
     },
     {
       "id": "poisk-blogerov-yutub",
@@ -356,11 +362,17 @@
         "поиск блогеров",
         "найти блогера"
       ],
-      "wordstat": null,
+      "wordstat": 17,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "prodvizhenie-cherez-blogerov",
@@ -371,11 +383,17 @@
         "продвижение через блогеров озон",
         "продвижение товара через блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 196,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 130,
+        "prevAvg": 89,
+        "changePct": 46,
+        "peakMonth": "2026-04"
+      }
     },
     {
       "id": "poisk-blogerov-instagram",
@@ -388,11 +406,17 @@
         "поиск блогеров в инстаграм",
         "поиск блогеров в инсте"
       ],
-      "wordstat": null,
+      "wordstat": 12,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "nayti-blogera-po-foto",
@@ -403,11 +427,17 @@
         "поиск блогеров по фото",
         "найти блогера по фото в яндексе"
       ],
-      "wordstat": null,
+      "wordstat": 43,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 41,
+        "prevAvg": 27,
+        "changePct": 52,
+        "peakMonth": "2026-01"
+      }
     },
     {
       "id": "skolko-stoit-reklama-u-blogerov-na",
@@ -418,11 +448,17 @@
         "реклама у блогеров ютуб цена",
         "сколько стоит реклама в ютубе у блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 16,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 19,
+        "prevAvg": 20,
+        "changePct": -5,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "monetizatsiya-kanala-na-yutube",
@@ -433,11 +469,17 @@
         "монетизация канала ютуб",
         "монетизация канала ютуб проверить"
       ],
-      "wordstat": null,
+      "wordstat": 923,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 810,
+        "prevAvg": 639,
+        "changePct": 27,
+        "peakMonth": "2026-11"
+      }
     },
     {
       "id": "inflyuens-marketing-eto-prostymi-slovami",
@@ -447,11 +489,17 @@
         "инфлюенс маркетинг это простыми словами",
         "инфлюенс маркетинг что это простыми словами"
       ],
-      "wordstat": null,
+      "wordstat": 27,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 33,
+        "prevAvg": 43,
+        "changePct": -23,
+        "peakMonth": "2026-06"
+      }
     },
     {
       "id": "nayti-blogera-po-video",
@@ -460,11 +508,17 @@
       "phrases": [
         "найти блогера по видео"
       ],
-      "wordstat": null,
+      "wordstat": 130,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 88,
+        "prevAvg": 68,
+        "changePct": 29,
+        "peakMonth": "2026-03"
+      }
     },
     {
       "id": "skolko-stoit-reklama-u-blogera-millionnika",
@@ -474,11 +528,17 @@
         "сколько стоит реклама у блогера миллионника",
         "сколько стоит реклама у блогера миллионника"
       ],
-      "wordstat": null,
+      "wordstat": 7,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 11,
+        "prevAvg": 7,
+        "changePct": 57,
+        "peakMonth": "2026-04"
+      }
     },
     {
       "id": "skolko-stoit-reklama-u-blogerov-v",
@@ -490,11 +550,17 @@
         "сколько стоит реклама у блогеров в тг",
         "сколько стоит реклама у блогера в телеграм"
       ],
-      "wordstat": null,
+      "wordstat": 4,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 5,
+        "changePct": -100,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "nayti-blogera-na-hutore-u-larisy",
@@ -503,11 +569,17 @@
       "phrases": [
         "найти блогера на хуторе у ларисы"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 3,
+        "changePct": -100,
+        "peakMonth": "2026-08"
+      }
     },
     {
       "id": "chto-takoe-integratsiya-u-blogera",
@@ -516,11 +588,17 @@
       "phrases": [
         "что такое интеграция у блогера"
       ],
-      "wordstat": null,
+      "wordstat": 9,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "inflyuens-marketing-vakansii",
@@ -529,11 +607,17 @@
       "phrases": [
         "инфлюенс маркетинг вакансии"
       ],
-      "wordstat": null,
+      "wordstat": 22,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 20,
+        "prevAvg": 12,
+        "changePct": 67,
+        "peakMonth": "2026-09"
+      }
     },
     {
       "id": "markirovka-reklamy-u-blogerov-zakon",
@@ -542,11 +626,17 @@
       "phrases": [
         "маркировка рекламы у блогеров закон"
       ],
-      "wordstat": null,
+      "wordstat": 12,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "blogery-dlya-reklamy-tovarov-na-vayldberriz",
@@ -555,11 +645,17 @@
       "phrases": [
         "блогеры для рекламы товаров на вайлдберриз"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "nayti-blogera-yur-tv",
@@ -568,11 +664,17 @@
       "phrases": [
         "найти блогера юр-тв"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 2,
+        "changePct": -100,
+        "peakMonth": "2026-05"
+      }
     },
     {
       "id": "skolko-stoit-reklamnaya-integratsiya-u-blogerov",
@@ -581,11 +683,17 @@
       "phrases": [
         "сколько стоит рекламная интеграция у блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 26,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 11,
+        "prevAvg": 19,
+        "changePct": -42,
+        "peakMonth": "2026-06"
+      }
     },
     {
       "id": "nayti-blogera-po-opisaniyu",
@@ -594,11 +702,17 @@
       "phrases": [
         "найти блогера по описанию"
       ],
-      "wordstat": null,
+      "wordstat": 22,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 19,
+        "prevAvg": 21,
+        "changePct": -10,
+        "peakMonth": "2026-06"
+      }
     },
     {
       "id": "nayti-blogera-buskina-mat",
@@ -607,11 +721,17 @@
       "phrases": [
         "найти блогера буськина мать"
       ],
-      "wordstat": null,
+      "wordstat": 1,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 41,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2026-11"
+      }
     },
     {
       "id": "reklama-yutub-kanala-u-blogerov",
@@ -620,11 +740,17 @@
       "phrases": [
         "реклама ютуб канала у блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 4,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "poisk-blogerov-besplatno",
@@ -633,11 +759,17 @@
       "phrases": [
         "поиск блогеров бесплатно"
       ],
-      "wordstat": null,
+      "wordstat": 34,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "posev-v-telegram-kanalah-chto-eto",
@@ -647,11 +779,17 @@
         "посев в телеграм каналах что это такое",
         "что такое посевы в телеграм каналах"
       ],
-      "wordstat": null,
+      "wordstat": 2,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 2,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2026-01"
+      }
     },
     {
       "id": "nayti-blogera-zaimka-na-urale",
@@ -660,11 +798,17 @@
       "phrases": [
         "найти блогера заимка на урале"
       ],
-      "wordstat": null,
+      "wordstat": 2,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 1,
+        "prevAvg": 1,
+        "changePct": 0,
+        "peakMonth": "2026-06"
+      }
     },
     {
       "id": "monetizatsiya-kanala-v-mahachkale",
@@ -673,11 +817,17 @@
       "phrases": [
         "монетизация канала в махачкале"
       ],
-      "wordstat": null,
+      "wordstat": 14,
       "quickWin": false,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 10,
+        "prevAvg": 5,
+        "changePct": 100,
+        "peakMonth": "2026-09"
+      }
     },
     {
       "id": "reklama-v-telegramme-tsena-u-bloggerov",
@@ -705,14 +855,20 @@
         "реклама в telegram стоимость в месяц",
         "сколько стоит купить рекламу в telegram"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 16.2,
       "impressions": 296,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "reklama-v-yutube-tsena-u-blogerov",
@@ -740,14 +896,20 @@
         "сколько стоит реклама на ютубе у блогеров",
         "сколько стоит показ рекламы на youtube"
       ],
-      "wordstat": null,
+      "wordstat": 1,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 8.2,
       "impressions": 225,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "kupit-reklamu-u-bloggerov-yutub",
@@ -767,14 +929,20 @@
         "купить рекламу у блогеров на ютубе москва",
         "купить рекламу у ютуберов"
       ],
-      "wordstat": null,
+      "wordstat": 1,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 13.1,
       "impressions": 71,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "pokupka-reklamy-u-blogerov-yutub",
@@ -791,14 +959,20 @@
         "покупка рекламы у блоггеров ютуб",
         "покупка рекламы у блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 2,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 15.3,
       "impressions": 60,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "podobrat-blogerov",
@@ -808,14 +982,20 @@
         "подобрать блогеров",
         "подобрать блогера"
       ],
-      "wordstat": null,
+      "wordstat": 581,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 5.2,
       "impressions": 44,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 319,
+        "prevAvg": 145,
+        "changePct": 120,
+        "peakMonth": "2026-02"
+      }
     },
     {
       "id": "podbor-blogerov-bez-nakrutok",
@@ -825,14 +1005,20 @@
         "подбор блогеров без накруток",
         "подбор блогеров"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 5.8,
       "impressions": 33,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "nayti-avtora-bloga",
@@ -850,14 +1036,20 @@
         "поиск в блоггере",
         "что за блогер найти"
       ],
-      "wordstat": null,
+      "wordstat": 163,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 6.3,
       "impressions": 31,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "zakazat-reklamu-u-yutub-blogera",
@@ -873,14 +1065,20 @@
         "заказать рекламу у блогеров обзоры на ютубе",
         "заказать рекламу у ютубера"
       ],
-      "wordstat": null,
+      "wordstat": 2,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 9,
       "impressions": 31,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "nayti-bloggera-dlya-reklamy-v-telegramm",
@@ -889,14 +1087,20 @@
       "phrases": [
         "найти блоггера для рекламы в телеграмм"
       ],
-      "wordstat": null,
+      "wordstat": 0,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 7.2,
       "impressions": 24,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
     },
     {
       "id": "moto-bloggery",
@@ -913,14 +1117,20 @@
         "electron motors",
         "мото блоггеры россии"
       ],
-      "wordstat": null,
+      "wordstat": 594,
       "quickWin": true,
       "quickWinEngine": "google",
       "quickWinPosition": 9.33,
       "impressions": 23,
       "gscPage": null,
       "status": "proposed",
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 809,
+        "prevAvg": 1054,
+        "changePct": -23,
+        "peakMonth": "2026-08"
+      }
     },
     {
       "id": "baza-kontaktov-bloggerov",
@@ -932,11 +1142,330 @@
         "база блоггер",
         "блоггеры база"
       ],
-      "wordstat": null,
+      "wordstat": 3,
       "quickWin": true,
       "quickWinEngine": "yandex",
       "quickWinPosition": 6,
       "impressions": 20,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2026-03"
+      }
+    },
+    {
+      "id": "blogery-sayt",
+      "kind": "list",
+      "mainQuery": "блогеры сайт",
+      "phrases": [
+        "блогеры сайт",
+        "выбрать блогеров сайт",
+        "от блогеров ком сайт",
+        "сайт блогеров",
+        "сайт где блогеров искать",
+        "сайт по подбору блоггеров",
+        "сайты блогеров"
+      ],
+      "wordstat": 2915,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 6,
+      "impressions": 8,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "baza-blogerov",
+      "kind": "list",
+      "mainQuery": "база блогеров",
+      "phrases": [
+        "база блогеров",
+        "база блогеров инстаграм",
+        "база блогеров купить",
+        "бесплатная база блогеров"
+      ],
+      "wordstat": 1103,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 5.9,
+      "impressions": 14,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 764,
+        "prevAvg": 665,
+        "changePct": 15,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "igrovye-blogery",
+      "kind": "list",
+      "mainQuery": "игровые блогеры",
+      "phrases": [
+        "игровые блогеры",
+        "игровые блогеры россии",
+        "игровые блоггеры россии"
+      ],
+      "wordstat": 722,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 15,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "vse-blogery-multik",
+      "kind": "list",
+      "mainQuery": "все блогеры мультик",
+      "phrases": [
+        "все блогеры мультик",
+        "блогеры мультики",
+        "мультики блогеры"
+      ],
+      "wordstat": 386,
+      "quickWin": true,
+      "quickWinEngine": "google",
+      "quickWinPosition": 8.36,
+      "impressions": 17,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17",
+      "trend": {
+        "lastAvg": 0,
+        "prevAvg": 0,
+        "changePct": null,
+        "peakMonth": "2025-12"
+      }
+    },
+    {
+      "id": "hozyaeva-blogery",
+      "kind": "list",
+      "mainQuery": "хозяева блогеры",
+      "phrases": [
+        "хозяева блогеры",
+        "блогеры хозяева"
+      ],
+      "wordstat": 333,
+      "quickWin": true,
+      "quickWinEngine": "google",
+      "quickWinPosition": 8.44,
+      "impressions": 14,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "detskie-blogery-dlya-detey",
+      "kind": "list",
+      "mainQuery": "детские блогеры для детей",
+      "phrases": [
+        "детские блогеры для детей"
+      ],
+      "wordstat": 65,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 13,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "platforma-dlya-poiska-blogerov",
+      "kind": "list",
+      "mainQuery": "платформа для поиска блогеров",
+      "phrases": [
+        "платформа для поиска блогеров",
+        "платформа по поиску блоггеров",
+        "платформы для поиска блоггеров"
+      ],
+      "wordstat": 60,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 7.5,
+      "impressions": 6,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "bloggery-raspakovschiki",
+      "kind": "list",
+      "mainQuery": "блоггеры распаковщики",
+      "phrases": [
+        "блоггеры распаковщики",
+        "блоггеры с распаковками",
+        "список блогеров по распаковкам"
+      ],
+      "wordstat": 31,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 10,
+      "impressions": 4,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "agregator-bloggerov",
+      "kind": "list",
+      "mainQuery": "агрегатор блоггеров",
+      "phrases": [
+        "агрегатор блоггеров",
+        "агрегатор блогеров",
+        "агрегатор блогеры"
+      ],
+      "wordstat": 23,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 9.2,
+      "impressions": 8,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "ischem-bloggerov-dlya-sotrudnichestva",
+      "kind": "list",
+      "mainQuery": "ищем блоггеров для сотрудничества",
+      "phrases": [
+        "ищем блоггеров для сотрудничества",
+        "ищем блогеров",
+        "ищу блоггера"
+      ],
+      "wordstat": 22,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 8.2,
+      "impressions": 9,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "kupit-reklamu-u-bloggerov-instagram",
+      "kind": "list",
+      "mainQuery": "купить рекламу у блоггеров инстаграм",
+      "phrases": [
+        "купить рекламу у блоггеров инстаграм",
+        "купить рекламу у блогеров в инстаграм",
+        "купить рекламу у блогеров инстаграм"
+      ],
+      "wordstat": 16,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 13,
+      "impressions": 14,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "blogery-po-hokkeyu",
+      "kind": "list",
+      "mainQuery": "блогеры по хоккею",
+      "phrases": [
+        "блогеры по хоккею",
+        "хоккей блоггеры",
+        "хоккейные блоггеры россии",
+        "хоккейные блогеры"
+      ],
+      "wordstat": 10,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 11,
+      "impressions": 8,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "agentstva-po-podboru-bloggerov",
+      "kind": "list",
+      "mainQuery": "агентства по подбору блоггеров",
+      "phrases": [
+        "агентства по подбору блоггеров",
+        "агентство по подбору блоггеров",
+        "блогерское агентство"
+      ],
+      "wordstat": 10,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 3,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "skolko-platyat-bloggeram-za-reklamu-v",
+      "kind": "list",
+      "mainQuery": "сколько платят блоггерам за рекламу в инстаграм",
+      "phrases": [
+        "сколько платят блоггерам за рекламу в инстаграм",
+        "сколько платят за рекламу блоггерам в инстаграм"
+      ],
+      "wordstat": 7,
+      "quickWin": true,
+      "quickWinEngine": "yandex",
+      "quickWinPosition": 18.2,
+      "impressions": 17,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "izvestnye-bloggery-intervyuery",
+      "kind": "list",
+      "mainQuery": "известные блоггеры интервьюеры",
+      "phrases": [
+        "известные блоггеры интервьюеры"
+      ],
+      "wordstat": 7,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 14,
+      "gscPage": null,
+      "status": "proposed",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "bloger-kotoryy-reklamiruet-chay",
+      "kind": "list",
+      "mainQuery": "блогер который рекламирует чай",
+      "phrases": [
+        "блогер который рекламирует чай",
+        "новостной блоггер из питера который рекламирует чай",
+        "новостной блоггер который рекламирует свой чай",
+        "новостной блоггер который рекламирует чай"
+      ],
+      "wordstat": 6,
+      "quickWin": false,
+      "quickWinEngine": null,
+      "quickWinPosition": null,
+      "impressions": 4,
       "gscPage": null,
       "status": "proposed",
       "addedAt": "2026-12-17"

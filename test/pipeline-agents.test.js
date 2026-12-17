@@ -31,14 +31,14 @@ function fakeApp(dir) {
     name: 'fakeagents',
     limits: { seoTitle: 60, descMin: 10, descMax: 300, minWords: 1 },
     agentsDir: dir,
-    pipeline: { pre: PRE, writer: 'writer', judge: 'headline-judge', visual: 'visual', panel: PANEL, editor: 'editor', thresholds: { auditor: 8, reader: 8 }, maxSessions: 40 },
+    pipeline: { pre: PRE, writer: 'writer', judge: 'headline-judge', visual: 'visual', panel: PANEL, editor: 'editor', thresholds: { auditor: 8, reader: 8 }, maxSessions: 80, maxRounds: 6, escalateAfter: 3 },
     prepare: async () => ({ existing: [], existingUrls: new Set(), facts: { numbers: [], forbidden: [] } }),
     allowedTools: () => ['Read'],
     toArticle: (d) => require('../core/article').fromBlocks(JSON.parse(fs.readFileSync(path.join(d, 'page.json'), 'utf8'))),
     checks: [],
     coreChecks: [],
     validate: async () => ({ ok: true, errors: [] }),
-    saveDraft: async () => 'd1',
+    saveDraft: async (dir, report, topic, opts = {}) => ((dir && fs.writeFileSync(path.join(dir, 'saved-as.txt'), opts.needsHuman ? 'needs-human' : 'ready')), 'd1'),
   };
 }
 
@@ -122,20 +122,41 @@ test('panel blocks → editor answers → agent resolves → draft', async () =>
   assert.match(fs.readFileSync(path.join(r.dir, 'report.md'), 'utf8'), /reader/);
 });
 
-test('critic insists for 3 rounds → rejected with the panel report', async () => {
+test('the article keeps being fixed until it passes: critic resolves on round 5 → draft', async () => {
   const log = [];
   const scenario = {
     critic: ({ w, vars }) => {
       fs.mkdirSync(path.join(vars.WORK, 'reviews'), { recursive: true });
-      if (Number(vars.ROUND) > 1) assert.ok(fs.existsSync(path.join(vars.WORK, `reviews/all.r${Number(vars.ROUND) - 1}.json`)), 'critic sees all previous reviews');
-      w(`reviews/critic.r${vars.ROUND}.json`, { score: 4, verdict: 'block', summary: 'вода', issues: [{ id: 'critic-1', where: 'всё', problem: 'нет пользы', severity: 'block', status: Number(vars.ROUND) > 1 ? 'insist' : 'new' }] });
+      const n = Number(vars.ROUND);
+      w(`reviews/critic.r${n}.json`, n < 5 ? { score: 4, verdict: 'block', summary: 'вода', issues: [{ id: 'critic-1', where: 'всё', problem: 'нет пользы', severity: 'block', status: n > 1 ? 'insist' : 'new' }] } : { score: 8, verdict: 'pass', issues: [{ id: 'critic-1', where: 'всё', problem: 'нет пользы', severity: 'block', status: 'resolved' }] });
       return { ok: true, reason: null };
     },
   };
   const r = await runArticle(fakeApp(agentsDir()), { ...TOPIC, id: 'a4' }, { deps: deps(log, scenario) });
-  assert.equal(r.status, 'rejected');
-  assert.equal(r.rounds, 3);
-  assert.equal(log.filter((x) => x === 'editor').length, 3);
+  assert.equal(r.status, 'draft');
+  assert.equal(r.rounds, 4);
+  assert.equal(log.filter((x) => x === 'editor').length, 4);
+});
+
+test('after `escalateAfter` stuck rounds the editor switches to rewriting whole sections', async () => {
+  const log = [];
+  const modes = [];
+  const scenario = {
+    critic: ({ w, vars }) => {
+      fs.mkdirSync(path.join(vars.WORK, 'reviews'), { recursive: true });
+      w(`reviews/critic.r${vars.ROUND}.json`, { score: 4, verdict: 'block', issues: [{ id: 'critic-1', where: 'всё', problem: 'нет пользы', severity: 'block', status: Number(vars.ROUND) > 1 ? 'insist' : 'new' }] });
+      return { ok: true, reason: null };
+    },
+    editor: ({ w, vars }) => {
+      modes.push(vars.MODE);
+      w('responses.json', {});
+      return { ok: true, reason: null };
+    },
+  };
+  const r = await runArticle(fakeApp(agentsDir()), { ...TOPIC, id: 'a4b' }, { deps: deps(log, scenario) });
+  assert.deepEqual(modes, ['точечно', 'точечно', 'точечно', 'переписать разделы', 'переписать разделы', 'переписать разделы']);
+  assert.equal(r.status, 'needs-human', 'never passed → draft for a human, not rejected, not published');
+  assert.equal(fs.readFileSync(path.join(r.dir, 'saved-as.txt'), 'utf8'), 'needs-human');
   assert.match(fs.readFileSync(path.join(r.dir, 'report.md'), 'utf8'), /критик блокирует/);
 });
 

@@ -31,7 +31,7 @@ function fakeApp(log, { checkFails = 0 } = {}) {
   return {
     name: 'fake',
     agentsDir: DEPT,
-    pipeline: { pre: ['researcher'], writer: 'writer', panel: [], editor: 'editor', thresholds: {} },
+    pipeline: { pre: ['researcher'], writer: 'writer', panel: [], editor: 'editor', thresholds: {}, maxRounds: 3 },
     limits: { seoTitle: 60, descMin: 10, descMax: 300, minWords: 1 },
     prepare: async () => ({ existing: [], existingUrls: new Set(), facts: { numbers: [], forbidden: [] }, slug: 'new' }),
     prompts: { researcher: 'r', writer: () => 'w', editor: 'e' },
@@ -79,15 +79,15 @@ test('all checks pass first time → draft, no editor', async () => {
   assert.ok(log.includes('draft'));
 });
 
-test('checks keep failing → rejected after 3 editor rounds with a report', async () => {
+test('checks keep failing → after maxRounds the draft goes to a human, not rejected', async () => {
   const log = [];
   const r = await runArticle(fakeApp(log, { checkFails: 99 }), { ...TOPIC, id: 't2' }, { deps: deps(log) });
-  assert.equal(r.status, 'rejected');
+  assert.equal(r.status, 'needs-human');
   assert.equal(r.rounds, 3);
   assert.equal(log.filter((x) => x === 'editor').length, 3);
   assert.ok(fs.existsSync(path.join(r.dir, 'report.md')));
-  assert.match(r.dir, /rejected/);
-  assert.ok(!log.includes('draft'));
+  assert.ok(log.includes('draft'), 'saved as a draft for review');
+  assert.ok(log.some((x) => /нужен|ждёт/.test(x)), 'Dmitry is told');
 });
 
 test('editor fixes on round 1 → draft after one round', async () => {

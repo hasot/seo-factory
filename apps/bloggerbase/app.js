@@ -102,7 +102,7 @@ async function validate(workDir, { api = apiDefault() } = {}) {
 
 // Черновик кладётся на сайт BloggerBase со статусом draft (видно в админке, не видно читателям)
 // и копией в заводе: ~/.content-factory/drafts/bloggerbase/<id>/ (site.json — id страницы на сайте).
-async function saveDraft(workDir, report, topic, { api = apiDefault() } = {}) {
+async function saveDraft(workDir, report, topic, { api = apiDefault(), needsHuman = false } = {}) {
   const r = await api.publish(workDir, { dryRun: false, status: 'draft' });
   if (!r.ok) throw new Error(`черновик на сайт не лёг: ${r.errors.join('; ')}`);
   const id = path.basename(workDir);
@@ -110,7 +110,7 @@ async function saveDraft(workDir, report, topic, { api = apiDefault() } = {}) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.cpSync(workDir, dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'topic.json'), JSON.stringify(topic, null, 2));
-  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: r.id, slug: r.slug, url: r.url || `${SITE}/blog/${r.slug}` }, null, 2));
+  fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: r.id, slug: r.slug, url: r.url || `${SITE}/blog/${r.slug}`, needsHuman }, null, 2));
   return id;
 }
 
@@ -196,7 +196,10 @@ module.exports = {
     editor: 'editor',
     thresholds: { auditor: 8, reader: 8 },
     concurrency: 3,
-    maxSessions: 40,
+    // Правим, пока не готова: до 8 кругов, с 4-го — переписываем проблемные разделы целиком.
+    maxRounds: 8,
+    escalateAfter: 3,
+    maxSessions: 80,
   },
   allowedTools: (role) => TOOLS[role],
   disallowedTools,

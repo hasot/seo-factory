@@ -209,8 +209,8 @@ const commands = {
       return 1;
     }
     const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry') });
-    if (r.status === 'draft' || r.status === 'rejected') {
-      lazy.topics().afterRun(file, topic.id, r.status);
+    if (r.status === 'draft' || r.status === 'rejected' || r.status === 'needs-human') {
+      lazy.topics().afterRun(file, topic.id, r.status === 'needs-human' ? 'draft' : r.status);
       pace.markWritten(app, lazy.state().today(), topic.id);
     }
     // Автопилот: статья прошла все ворота → публикация без одобрения (одна в день, сверх — очередь).
@@ -220,7 +220,7 @@ const commands = {
     }
     console.log(`${name}: ${r.status}${r.draftId ? ` — черновик ${r.draftId}` : ''}${r.reason ? ` — ${r.reason}` : ''}${r.rounds != null ? `, кругов правки: ${r.rounds}` : ''}\n${r.dir || ''}`);
     if (r.report) console.log(`\n${require('../core/checks').formatReport(r.report)}`);
-    return r.status === 'draft' || r.status === 'busy' || r.status === 'dry' ? 0 : 3;
+    return ['draft', 'busy', 'dry', 'needs-human'].includes(r.status) ? 0 : 3;
   },
 
   async drafts([name, ...rest]) {
