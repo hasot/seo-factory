@@ -73,7 +73,8 @@ const NUM_BY_LOCALE = {
 
 // Слова сразу после числа — до следующей цифры: «Шаг 2: 5000 ₽» не даёт двойке рубли.
 function tokensAfter(text, from, n) {
-  return (text.slice(from, from + 60).split(/\d/)[0].match(/₽|%|€|\$|£|[\p{L}]+/gu) || []).slice(0, n).map((t) => t.toLowerCase());
+  // Окно — до следующей цифры и до знаков, после которых начинается другая мысль (: = · — | ( ;).
+  return (text.slice(from, from + 60).split(/\d|[:=·—|(;]/)[0].match(/₽|%|€|\$|£|[\p{L}]+/gu) || []).slice(0, n).map((t) => t.toLowerCase());
 }
 
 function contextAround(text, start, end) {
@@ -102,6 +103,8 @@ function extractNumbers(text, { locale = 'ru' } = {}) {
       }
     } else value = Number(m[1].replace(/[^\d]/g, '') + (m[2] ? `.${m[2]}` : ''));
     if (value === undefined || Number.isNaN(value)) continue;
+    // «один/одного» словами — оборот речи («цена одного просмотра»), не факт.
+    if (m[3] && value === 1) continue;
     const after = tokensAfter(src, end, 3);
     let unit = null;
     let i = 0;

@@ -59,3 +59,12 @@ test('review I-7: thousands separator does not cross a newline', () => {
 test('review I-7: compound number words', () => {
   assert.deepEqual([one('двадцать пять лет').value, one('двадцать пять лет').unit], [25, 'year']);
 });
+
+test('a unit is not taken across a colon, equals sign or dash', () => {
+  assert.equal(extractNumbers('Причин четыре: просмотры, ниша, доля').filter((n) => n.unit).length, 0);
+  assert.equal(extractNumbers('прайс ÷ просмотры × 1 000 = ___ ₽').filter((n) => n.unit).length, 0);
+  assert.equal(one('медиана 42 тыс. просмотров').unit, 'views', 'ordinary case still works');
+});
+test('«один/одного» in words is not a checkable fact', () => {
+  assert.equal(extractNumbers('цена одного просмотра').length, 0);
+});
