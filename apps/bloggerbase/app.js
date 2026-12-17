@@ -49,6 +49,7 @@ function toArticle(workDir) {
 }
 
 async function prepare(topic, workDir, { api = apiDefault() } = {}) {
+  fs.copyFileSync(path.join(__dirname, 'services.md'), path.join(workDir, 'services.md'));
   const llms = await api.text(`${SITE}/llms.txt`);
   fs.writeFileSync(path.join(workDir, 'llms.txt'), llms);
   const existing = await api.get('/admin/blog/existing');
@@ -144,7 +145,19 @@ module.exports = {
   schedule: ['mon', 'wed', 'fri'],
   gscSite: 'sc-domain:blogger-base.ru',
   seeds: () => require('./seeds.json').seeds,
-  prompts: { researcher: P('researcher.md'), writer: (kind) => P(kind === 'niche' ? 'writer-niche.md' : 'writer-list.md'), editor: P('editor.md') },
+  // Отдел агентов: прогоняется для каждой статьи (см. docs/design.md, «Отдел агентов»).
+  agentsDir: path.join(__dirname, 'agents'),
+  pipeline: {
+    pre: ['serp-analyst', 'competition-analyst', 'gap-analyst', 'info-gain', 'researcher', 'architect'],
+    writer: 'writer',
+    judge: 'headline-judge',
+    visual: 'visual',
+    panel: ['domain-expert', 'semantic-seo', 'conversion', 'reader', 'auditor', 'critic'],
+    editor: 'editor',
+    thresholds: { auditor: 8, reader: 8 },
+    concurrency: 3,
+    maxSessions: 40,
+  },
   allowedTools: (role) => TOOLS[role],
   disallowedTools,
   factsFrom,

@@ -18,10 +18,20 @@ const PAGE = {
   faq: [],
 };
 
+const DEPT = (() => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-dept-'));
+  for (const [id, stage, req] of [['researcher', 'pre', true], ['writer', 'write', true], ['editor', 'edit', false]]) {
+    fs.writeFileSync(path.join(dir, `${id}.md`), `---\nid: ${id}\nstage: ${stage}\ntools: Read, Write\n${req ? 'required: true\n' : ''}---\nпромпт\n`);
+  }
+  return dir;
+})();
+
 function fakeApp(log, { checkFails = 0 } = {}) {
   let left = checkFails;
   return {
     name: 'fake',
+    agentsDir: DEPT,
+    pipeline: { pre: ['researcher'], writer: 'writer', panel: [], editor: 'editor', thresholds: {} },
     limits: { seoTitle: 60, descMin: 10, descMax: 300, minWords: 1 },
     prepare: async () => ({ existing: [], existingUrls: new Set(), facts: { numbers: [], forbidden: [] }, slug: 'new' }),
     prompts: { researcher: 'r', writer: () => 'w', editor: 'e' },

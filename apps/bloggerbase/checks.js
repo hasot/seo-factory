@@ -59,4 +59,22 @@ const channelsAlive = {
   },
 };
 
-module.exports = [notFirst, honestCons, priceSourced, channelsAlive];
+// Статья про цены обязана вести на бесплатную оценку цены блогера — и не в самом конце.
+const PRICE = /цен|стоит|стоимост|прайс|бюджет|расцен|платят|cpm|сколько берут/i;
+const TOOL = '/skolko-stoit-bloger';
+const priceTool = {
+  id: 'bb-price-tool-link',
+  group: 'app',
+  run(a, ctx) {
+    const q = `${(ctx.brief && ctx.brief.mainQuery) || ''} ${a.title}`;
+    if (!PRICE.test(q)) return [];
+    const blocks = (ctx.page && (ctx.page.blocks || (ctx.page.items || []).map((i) => ({ t: 'p', text: i.text })))) || [];
+    const at = blocks.findIndex((b) => JSON.stringify(b).includes(TOOL));
+    const inLead = String((ctx.page && ctx.page.lead) || '').includes(TOOL);
+    if (at < 0 && !inLead) return [{ severity: 'block', where: 'ссылки', message: `статья про цены без ссылки на бесплатную оценку цены блогера ${TOOL} — поставить в первой половине, где читатель хочет узнать цену своего блогера` }];
+    if (!inLead && at > blocks.length / 2) return [{ severity: 'warn', where: 'ссылки', message: `ссылка на ${TOOL} только во второй половине — поднять туда, где впервые говорится о цене` }];
+    return [];
+  },
+};
+
+module.exports = [notFirst, honestCons, priceSourced, channelsAlive, priceTool];

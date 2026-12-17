@@ -129,3 +129,27 @@ test('review I-8: roles cannot read BloggerBase secrets or curl arbitrary URLs',
   }
   assert.ok(app.disallowedTools().some((t) => t.includes('.bloggerbase-autopublish')));
 });
+
+test('bb-price-tool-link: a price article must link the free price estimator early', () => {
+  const blocks = (link, at) => {
+    const ps = Array.from({ length: 8 }, (_, i) => ({ t: 'p', text: `Абзац ${i} про цены рекламы у блогеров.` }));
+    if (link) ps[at] = { t: 'p', text: 'Цену у конкретного канала проверьте в [бесплатной оценке](/skolko-stoit-bloger).' };
+    return [{ t: 'h2', text: 'Цены' }, ...ps];
+  };
+  const ctx = (page) => ({ page, brief: { mainQuery: 'сколько стоит реклама у блогера' } });
+  const pageNo = { title: 'Сколько стоит реклама у блогера', lead: 'x', blocks: blocks(false) };
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(pageNo)), ctx(pageNo))[0].severity, 'block');
+  const pageEarly = { ...pageNo, blocks: blocks(true, 1) };
+  assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(pageEarly)), ctx(pageEarly)), []);
+  const pageLate = { ...pageNo, blocks: blocks(true, 7) };
+  assert.equal(run('bb-price-tool-link', app.toArticle(workWith(pageLate)), ctx(pageLate))[0].severity, 'warn');
+  const other = { title: 'Как найти блогера', lead: 'x', blocks: blocks(false) };
+  assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(other)), { page: other, brief: { mainQuery: 'как найти блогера' } }), []);
+});
+
+test('prepare copies the BloggerBase services list for the agents', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-'));
+  const api = { get: async () => read('existing.json'), text: async () => '' };
+  await app.prepare({ id: 'x', kind: 'list' }, dir, { api });
+  assert.match(fs.readFileSync(path.join(dir, 'services.md'), 'utf8'), /skolko-stoit-bloger/);
+});

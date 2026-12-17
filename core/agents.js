@@ -53,7 +53,9 @@ async function runAgents(list, { workDir, vars, runRole, concurrency = 3, disall
       const i = next;
       next += 1;
       const a = list[i];
-      const r = await runRole({ role: a.id, promptPath: promptFile(a, workDir), vars: { ...vars, ...extraVars(a) }, workDir, allowedTools: a.tools, disallowedTools });
+      const v = { ...vars, ...extraVars(a) };
+      const tools = a.tools.map((t) => t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in v ? v[k] : m)));
+      const r = await runRole({ role: a.id, promptPath: promptFile(a, workDir), vars: v, workDir, allowedTools: tools, disallowedTools });
       results[i] = { agent: a.id, ...r };
     }
   }

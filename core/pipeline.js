@@ -235,43 +235,16 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     const base = await app.prepare(topic, workDir);
     const serp = await gatherSerp(query, workDir, d);
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
-    const role = (name, promptPath) => d.runRole({ role: name, promptPath, vars, workDir, allowedTools: app.allowedTools(name), disallowedTools: app.disallowedTools ? app.disallowedTools() : [] });
 
     let report;
     let rounds = 0;
     let panelSummary = '';
-    if (app.pipeline) {
-      const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query });
-      if (res.status === 'rejected') return finish('rejected', res);
-      ({ report, rounds } = res);
-      panelSummary = `\nПанель: ${res.reviews.map((r) => `${r.agent} ${r.score ?? '—'}`).join(', ')}${res.variant ? `\nЗаголовок: вариант ${res.variant.index + 1} — ${res.variant.why}` : ''}`;
-    } else {
-      const research = await role('researcher', app.prompts.researcher);
-      if (!research.ok) {
-        await d.notify(`❌ ${app.name}: «${query}» — исследователь: ${research.reason}`);
-        return finish('rejected', { reason: `исследователь: ${research.reason}`, rounds: 0 });
-      }
-      // Снимок реестра после исследователя: факты, которые потом добавили автор или редактор, помечаются.
-      fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
-      const writer = await role('writer', app.prompts.writer(topic.kind));
-      if (!writer.ok) {
-        await d.notify(`❌ ${app.name}: «${query}» — автор: ${writer.reason}`);
-        return finish('rejected', { reason: `автор: ${writer.reason}`, rounds: 0 });
-      }
-      for (;;) {
-        report = await codeReport(app, workDir, base, serp, d);
-        fs.writeFileSync(path.join(workDir, 'report.md'), formatReport(report));
-        fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));
-        if (report.ok) break;
-        if (rounds >= MAX_ROUNDS) {
-          await d.notify(`❌ ${app.name}: «${query}» не прошла проверки за ${MAX_ROUNDS} круга правок\n\n${formatReport(report).slice(0, 1500)}`);
-          return finish('rejected', { report, rounds });
-        }
-        rounds += 1;
-        const edit = await role('editor', app.prompts.editor);
-        if (!edit.ok) console.error(`редактор, круг ${rounds}: ${edit.reason}`);
-      }
-    }
+    // Каждая статья проходит через отдел агентов приложения (apps/<app>/agents) — другого пути нет.
+    if (!app.pipeline || !app.agentsDir) throw new Error(`${app.name}: нет отдела агентов (app.pipeline / app.agentsDir)`);
+    const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query });
+    if (res.status === 'rejected') return finish('rejected', res);
+    ({ report, rounds } = res);
+    panelSummary = `\nПанель: ${res.reviews.map((r) => `${r.agent} ${r.score ?? '—'}`).join(', ') || '—'}${res.variant ? `\nЗаголовок: вариант ${res.variant.index + 1} — ${res.variant.why}` : ''}`;
     fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(report, null, 2));
 
     if (dry) return finish('dry', { report, rounds });
