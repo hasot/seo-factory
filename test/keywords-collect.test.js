@@ -43,3 +43,10 @@ test('collect works without Wordstat and without GSC', async () => {
   assert.equal(out.length, 2);
   assert.equal(out[0].wordstat, null);
 });
+
+test('collect drops imported queries the app marks irrelevant', async () => {
+  let seen = [];
+  const app = { keywords: { expand: async () => [], relevant: (p) => !p.includes('бобёр'), cluster: (rows) => ((seen = rows.map((r) => r.phrase)), []) } };
+  await collect(app, [], { imported: [{ query: 'алина бобёр', engine: 'google', impressions: 33 }, { query: 'подобрать блогеров', engine: 'yandex', impressions: 44 }] });
+  assert.deepEqual(seen, ['подобрать блогеров']);
+});

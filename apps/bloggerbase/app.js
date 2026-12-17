@@ -111,12 +111,20 @@ async function existing({ api = apiDefault() } = {}) {
   return api.get('/admin/blog/existing');
 }
 
+// Тема для статьи — про рекламу у блогеров, цены, поиск и подбор, или ниша во множественном числе.
+// Запросы с именем одного блогера закрывают карточки /blogger/<id>, статья им не нужна.
+const BUSINESS = /реклам|интеграц|посев|инфлюенс|маркир|монетиз|продвиж|подбор|подобрат|найти|поиск|ищу|цен[аыуе]|стоимост|сколько стоит|купить|покупк|заказ|баз[аеуы]|каталог|бирж|сервис|платформ|сотрудничеств|бартер|агентств|автора блога|для бизнеса/;
+const NICHE = /(^|\s)(блогеры|блоггеры|блогеров|блоггеров|блогерам)(\s|$)/;
+const relevant = (q) => BUSINESS.test(q) || (NICHE.test(q) && !/\sи\s/.test(q));
+
 const keywords = {
+  relevant,
   async expand(seed) {
     const found = await kw.expand(typeof seed === 'string' ? seed : seed.phrase, { quick: true });
     return [...found].map(([phrase, v]) => ({ phrase, score: v.score, engines: [...v.engines], intent: kw.intent(phrase) }));
   },
   cluster: (rows) => kw.cluster(rows),
+  tag: (r) => ({ ...r, intent: kw.intent(r.phrase) }),
 };
 
 module.exports = {

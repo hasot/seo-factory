@@ -5,7 +5,8 @@ const path = require('path');
 
 const USAGE = `usage: factory <command> [args]
 
-  topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC)
+  topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
+  import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
   article <app> [--topic <id>] [--dry]  написать статью по следующей утверждённой теме → черновик
   drafts [app]                          черновики с итогами проверок; открыть превью
@@ -45,14 +46,22 @@ const commands = {
     console.log(JSON.stringify(await require('../core/serp').top(query, engine), null, 2));
   },
 
+  async import([name, ...files]) {
+    lazy.app().loadApp(name);
+    const n = require('../core/keywords/imports').importFiles(name, files.map((f) => path.resolve(f)));
+    console.log(`${name}: загружено запросов — ${n}. Они пойдут в следующий factory topics ${name}.`);
+  },
+
   async topics([name]) {
     const app = lazy.app().loadApp(name);
     const { collect } = require('../core/keywords/collect');
     const wordstat = require('../core/wordstat');
     const gsc = require('../core/keywords/gsc');
+    const imported = require('../core/keywords/imports').load(name);
     let clusters;
     try {
       clusters = await collect(app, app.seeds(), {
+        imported,
         wordstat: (p) => wordstat.top(p),
         gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null,
       });
@@ -60,12 +69,12 @@ const commands = {
       if (e.reason !== 'login' && e.reason !== 'captcha') throw e;
       console.error(`Вордстат: ${e.message} — собираю без частоты`);
       await require('../core/notify').tg(`✋ ${name}: Вордстат требует вход в Яндекс в Chrome завода — темы собраны без частоты`);
-      clusters = await collect(app, app.seeds(), { wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
+      clusters = await collect(app, app.seeds(), { imported, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
     const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), await app.existing());
     console.log(`Новых тем: ${added.length}\n`);
-    console.log('| id | запрос | в месяц | позиция в Google | фраз |\n|---|---|---|---|---|');
-    for (const t of added) console.log(`| ${t.id} | ${t.mainQuery} | ${t.wordstat ?? '—'} | ${t.quickWin ? `быстрая победа: ${t.gscPage}` : '—'} | ${t.phrases.length} |`);
+    console.log('| id | запрос | в месяц (Вордстат) | показы сайта | уже в выдаче | фраз |\n|---|---|---|---|---|---|');
+    for (const t of added) console.log(`| ${t.id} | ${t.mainQuery} | ${t.wordstat ?? '—'} | ${t.impressions || '—'} | ${t.quickWin ? `${t.quickWinEngine || 'google'} ~${t.quickWinPosition ?? ''}` : '—'} | ${t.phrases.length} |`);
     console.log(`\nУтвердить: factory topic ${name} approve <id> ...`);
   },
 

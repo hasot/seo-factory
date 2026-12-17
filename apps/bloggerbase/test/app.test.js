@@ -108,3 +108,10 @@ test('prepare sets niche limits and flat structure', async () => {
   assert.equal(ctx.flat, true);
   assert.ok(ctx.limits.minWords < 900);
 });
+
+test('keywords.relevant keeps business and niche queries, drops single-person names', () => {
+  const ok = ['реклама в телеграмме цена у блоггеров', 'подобрать блогеров', 'мото блоггеры', 'база контактов блоггеров', 'найти автора блога', 'фитнес блогеры'];
+  const no = ['добряк блогер', 'алина бобёр', 'саня во флориде -- telegram', 'блогерши дуброва и комарова', 'сколько подписчиков у а4 на ютубе', 'серверные технологии', 'илья пригожин блогер'];
+  for (const q of ok) assert.ok(app.keywords.relevant(q), q);
+  for (const q of no) assert.ok(!app.keywords.relevant(q), q);
+});
