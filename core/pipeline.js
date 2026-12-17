@@ -149,7 +149,7 @@ function applyVariant(workDir) {
 }
 
 // Отдел агентов: цепочка до письма → автор → судья вариантов → визуал → панель с кругами правок.
-async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
+async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resume = false }) {
   const { loadAgents, runAgents, parseReview } = require('./agents');
   const panelLib = require('./panel');
   const P = app.pipeline;
@@ -173,7 +173,10 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
   };
 
   try {
+    // Продолжение прогона: агент, чей вывод уже есть, не запускается заново.
+    const done = (id) => resume && get(id).output && fs.existsSync(path.join(workDir, get(id).output));
     for (const id of P.pre) {
+      if (done(id)) continue;
       const [r] = await run([id]);
       if (!r.ok) {
         if (get(id).required) return reject(`${id}: ${r.reason}`);
@@ -183,18 +186,24 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
     if (fs.existsSync(path.join(workDir, 'ledger.json'))) fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
 
     const writerId = agents.has(`${P.writer}-${topic.kind}`) ? `${P.writer}-${topic.kind}` : P.writer;
-    const [w] = await run([writerId]);
-    if (!w.ok) return reject(`автор: ${w.reason}`);
+    if (!(resume && fs.existsSync(path.join(workDir, 'page.json')))) {
+      const [w] = await run([writerId]);
+      if (!w.ok) return reject(`автор: ${w.reason}`);
+    }
     let variant = null;
-    if (P.judge && agents.has(P.judge) && fs.existsSync(path.join(workDir, 'variants.json'))) {
+    if (P.judge && agents.has(P.judge) && fs.existsSync(path.join(workDir, 'variants.json')) && !(resume && fs.existsSync(path.join(workDir, 'variant-choice.json')))) {
       const [j] = await run([P.judge]);
       if (j.ok) variant = applyVariant(workDir);
     }
-    if (P.visual && agents.has(P.visual)) {
+    const visualDone = path.join(workDir, '.visual-done');
+    if (P.visual && agents.has(P.visual) && !(resume && (fs.existsSync(visualDone) || fs.existsSync(path.join(workDir, `${P.visual}.log`))))) {
       const [v] = await run([P.visual]);
       if (!v.ok) notes.push(`visual не справился: ${v.reason}`);
+      fs.writeFileSync(visualDone, '');
     }
 
+    // Продолжение: прошлые отзывы панели — в сторону, круги начинаются заново по текущим правилам.
+    if (resume && fs.existsSync(path.join(workDir, 'reviews'))) fs.renameSync(path.join(workDir, 'reviews'), path.join(workDir, `reviews.prev-${Date.now()}`));
     fs.mkdirSync(path.join(workDir, 'reviews'), { recursive: true });
     const reviews = new Map();
     let responses = {};
@@ -239,7 +248,7 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query }) {
   }
 }
 
-async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
+async function runArticle(app, topic, { dry = false, deps = {}, resume = null } = {}) {
   const d = { ...defaultDeps(), ...deps };
   const unlock = lock(app.name);
   if (!unlock) {
@@ -248,7 +257,15 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
   }
   const id = `${state.today()}-${topic.id}`;
   const workDir = path.join(state.dir('work', app.name), id);
-  fs.rmSync(workDir, { recursive: true, force: true });
+  if (resume) {
+    // Продолжаем существующую папку (из work/ или rejected/): ничего не стираем.
+    if (path.resolve(resume) !== workDir) {
+      fs.rmSync(workDir, { recursive: true, force: true });
+      fs.renameSync(resume, workDir);
+    }
+  } else {
+    fs.rmSync(workDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(path.join(workDir, 'img'), { recursive: true });
   const finish = async (status, extra = {}) => {
     let dir = workDir;
@@ -269,7 +286,9 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
       base.project = project;
       base.existingUrls = new Set([...(base.existingUrls || []), ...project.allPaths]);
     }
-    const serp = await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
+    const serp = resume && fs.existsSync(path.join(workDir, 'serp.json'))
+      ? { ...readJson(workDir, 'serp.json', {}), texts: fs.existsSync(path.join(workDir, 'top')) ? fs.readdirSync(path.join(workDir, 'top')).map((f) => fs.readFileSync(path.join(workDir, 'top', f), 'utf8').split('Текст:\n')[1] || '') : [] }
+      : await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
     const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
 
     let report;
@@ -277,7 +296,7 @@ async function runArticle(app, topic, { dry = false, deps = {} } = {}) {
     let panelSummary = '';
     // Каждая статья проходит через отдел агентов приложения (apps/<app>/agents) — другого пути нет.
     if (!app.pipeline || !app.agentsDir) throw new Error(`${app.name}: нет отдела агентов (app.pipeline / app.agentsDir)`);
-    const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query });
+    const res = await agentFlow({ app, topic, workDir, base, serp, vars, d, query, resume: !!resume });
     if (res.status === 'rejected') return finish('rejected', res);
     if (res.status === 'needs-human') {
       fs.writeFileSync(path.join(workDir, 'report.json'), JSON.stringify(res.report, null, 2));

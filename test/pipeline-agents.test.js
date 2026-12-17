@@ -185,3 +185,14 @@ test('an optional pre agent may fail; a required one rejects the article', async
   assert.equal(r2.status, 'rejected');
   assert.ok(!log2.includes('writer'));
 });
+
+test('resume continues an existing work folder: no analysts, no writer, fresh panel rounds', async () => {
+  const log = [];
+  const first = await runArticle(fakeApp(agentsDir()), { ...TOPIC, id: 'r1' }, { deps: deps(log) });
+  assert.equal(first.status, 'draft');
+  const log2 = [];
+  const r = await runArticle(fakeApp(agentsDir()), { ...TOPIC, id: 'r1' }, { deps: deps(log2), resume: first.dir });
+  assert.equal(r.status, 'draft');
+  assert.ok(!log2.some((x) => PRE.includes(x) || x === 'writer' || x === 'headline-judge' || x === 'visual'), log2.join(','));
+  assert.ok(log2.includes('critic'), 'panel runs again');
+});

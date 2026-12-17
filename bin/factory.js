@@ -10,7 +10,7 @@ const USAGE = `usage: factory <command> [args]
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
-  article <app> [--topic <id>] [--dry]  написать статью по следующей утверждённой теме → черновик
+  article <app> [--topic <id>] [--dry] [--resume <папка>]  статья по следующей теме → черновик (--resume: продолжить прогон)
   drafts [app]                          черновики с итогами проверок; открыть превью
   approve <draftId> [--announce] [--force]  опубликовать черновик (одна статья в день, лишние — в очередь) + пост-анонс
   release <app>                         выпустить одну одобренную статью из очереди (ежедневно)
@@ -222,7 +222,9 @@ const commands = {
       console.log(`${name}: тема ${topic.id} уже ${topic.status === 'published' ? 'опубликована' : 'в черновиках'}`);
       return 1;
     }
-    const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry') });
+    // --resume <папка>: продолжить прогон (аналитики и автор уже отработали) — только цикл правок по текущим правилам.
+    const resumeDir = flag(rest, '--resume');
+    const r = await require('../core/pipeline').runArticle(app, topic, { dry: rest.includes('--dry'), resume: resumeDir ? path.resolve(resumeDir) : null });
     // Пометки — только если статья реально получилась (капча или сбой до письма темы не тратят).
     if (r.status === 'draft' || r.status === 'rejected' || (r.status === 'needs-human' && r.draftId)) {
       lazy.topics().afterRun(file, topic.id, r.status === 'needs-human' ? 'draft' : r.status);
