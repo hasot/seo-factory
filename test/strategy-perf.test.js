@@ -48,3 +48,21 @@ test('performance merges two windows per blog page', () => {
   assert.ok(rows.find((r) => r.slug === 'c'), 'a page without data is still listed (age matters)');
   assert.ok(!rows.find((r) => r.slug === 'pricing'));
 });
+
+test('performance: below 30 impressions is «early», positions 8–20 are «striking»', () => {
+  const cur = [{ page: '/blog/a', clicks: 1, impressions: 500, position: 12 }, { page: '/blog/b', clicks: 0, impressions: 12, position: 9 }];
+  const rows = perf.merge(cur, [], [{ slug: 'a' }, { slug: 'b' }]);
+  const a = rows.find((r) => r.slug === 'a');
+  const b = rows.find((r) => r.slug === 'b');
+  assert.deepEqual([a.early, a.striking], [false, true]);
+  assert.deepEqual([b.early, b.striking], [true, false]);
+});
+
+test('performance: Bordy pages are keyed by path in every language (not only /blog/)', () => {
+  const bordy = require('../apps/bordy/app');
+  assert.equal(bordy.perfKey('/ru/zaderzhka-reysa/'), '/ru/zaderzhka-reysa/');
+  assert.equal(bordy.perfKey('/airport-lounge-access/'), '/airport-lounge-access/');
+  assert.equal(bordy.perfKey('/de/'), null);
+  const rows = perf.merge([{ page: '/ru/zaderzhka-reysa/', clicks: 3, impressions: 90, position: 6 }], [], [{ slug: '/ru/zaderzhka-reysa/', publishedAt: '2026-11-01' }], bordy.perfKey);
+  assert.equal(rows[0].impressions, 90);
+});

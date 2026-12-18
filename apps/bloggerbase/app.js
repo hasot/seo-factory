@@ -114,17 +114,42 @@ async function saveDraft(workDir, report, topic, { api = apiDefault(), needsHuma
   return id;
 }
 
-// Публикация = перевод черновика на сайте в published. Повторно статью не загружаем.
-async function publish(draftDir, { api = apiDefault() } = {}) {
+// Ключ IndexNow сайта (файл <ключ>.txt лежит в корне blogger-base.ru): секреты завода, затем старый автопостинг.
+function indexNowKey() {
+  const home = require('os').homedir();
+  for (const f of [path.join(home, '.bloggerbase-autopublish', 'indexnow.key'), path.join(home, 'bloggerbase-autopublish', 'autopublish', 'indexnow.key')]) {
+    if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8').trim();
+  }
+  return null;
+}
+
+// Вышла статья → IndexNow (Яндекс подхватит за часы, а не недели) и пометка «отправлено» в site.json.
+async function submit(draftDir, url, { ping = require('../../core/indexnow').ping, key = indexNowKey() } = {}) {
+  if (!key) return null;
+  const res = await ping({ host: 'blogger-base.ru', key, urls: [url, `${SITE}/blog`] });
   const f = path.join(draftDir, 'site.json');
+  if (fs.existsSync(f)) {
+    const site = JSON.parse(fs.readFileSync(f, 'utf8'));
+    fs.writeFileSync(f, JSON.stringify({ ...site, submitted: { at: new Date().toISOString(), indexnow: res } }, null, 2));
+  }
+  return res;
+}
+
+// Публикация = перевод черновика на сайте в published. Повторно статью не загружаем.
+async function publish(draftDir, { api = apiDefault(), ping } = {}) {
+  const f = path.join(draftDir, 'site.json');
+  let url;
   if (!fs.existsSync(f)) {
     const r = await api.publish(draftDir, { dryRun: false });
     if (!r.ok) throw new Error(`публикация не прошла: ${r.errors.join('; ')}`);
-    return r.url || `${SITE}/blog/${r.slug}`;
+    url = r.url || `${SITE}/blog/${r.slug}`;
+  } else {
+    const site = JSON.parse(fs.readFileSync(f, 'utf8'));
+    await api.setStatus(site.id, 'published');
+    url = site.url;
   }
-  const site = JSON.parse(fs.readFileSync(f, 'utf8'));
-  await api.setStatus(site.id, 'published');
-  return site.url;
+  await submit(draftDir, url, ping ? { ping } : {}).catch(() => null);
+  return url;
 }
 
 // Отклонённый черновик прячем с сайта (hidden), чтобы не висел в админке как готовый.

@@ -167,6 +167,27 @@ async function publish(draftDir) {
   return repo.publish(contentFile(page, topic, state.today()), { ...topic, locale: topic.locale || localeOf(page) }, path.join(draftDir, 'img'));
 }
 
+// Аналитика (core/performance.js): ключ страницы — её путь (/slug/ для en, /ru/slug/ и т. д.), все языки сразу.
+const perfKey = (p) => {
+  const m = String(p).match(/^\/(?:(ru|es|de|fr)\/)?([a-z0-9-]+)\/?(?:[?#].*)?$/);
+  // Главные страниц языков (/de/) и хабы (/guides/, /ru/instrukcii/) — не статьи.
+  if (!m || LANG[m[2]] || Object.values(LANG).some((L) => L.hub.includes(m[2]))) return null;
+  return `/${m[1] ? `${m[1]}/` : ''}${m[2]}/`;
+};
+async function perfPages() {
+  const dir = await repo.sync();
+  const out = [];
+  for (const kind of fs.readdirSync(path.join(dir, 'content'))) {
+    for (const f of fs.readdirSync(path.join(dir, 'content', kind)).filter((x) => x.endsWith('.json'))) {
+      const p = JSON.parse(fs.readFileSync(path.join(dir, 'content', kind, f), 'utf8'));
+      for (const [l, v] of Object.entries(p.locales || {})) {
+        if (v && v.slug) out.push({ slug: pageUrl(l, v.slug).replace(SITE, ''), publishedAt: p.published || null, title: v.title || '' });
+      }
+    }
+  }
+  return out;
+}
+
 async function existing(locale = 'ru') {
   return existingPages(await repo.sync(), locale);
 }
@@ -280,6 +301,8 @@ module.exports = {
   saveDraft,
   publish,
   existing,
+  perfKey,
+  perfPages,
   keywords,
   APP_STORE,
   LANG,

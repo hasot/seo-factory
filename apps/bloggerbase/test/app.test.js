@@ -171,9 +171,16 @@ test('publish of a site draft flips its status to published', async () => {
   fs.writeFileSync(path.join(dir, 'site.json'), JSON.stringify({ id: 'post42', slug: 's', url: 'https://blogger-base.ru/blog/s' }));
   const calls = [];
   const api = { setStatus: async (id, st) => (calls.push([id, st]), { slug: 's', status: st }), publish: async () => { throw new Error('must not re-upload'); } };
-  const url = await app.publish(dir, { api });
+  const pinged = [];
+  const ping = async (o) => (pinged.push(o), [{ endpoint: 'https://yandex.com/indexnow', status: 202 }]);
+  const url = await app.publish(dir, { api, ping });
   assert.deepEqual(calls, [['post42', 'published']]);
   assert.equal(url, 'https://blogger-base.ru/blog/s');
+  // IndexNow: отправлено — и это записано как «отправлено», не «в индексе».
+  if (pinged.length) {
+    assert.deepEqual(pinged[0].urls, ['https://blogger-base.ru/blog/s', 'https://blogger-base.ru/blog']);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'site.json'), 'utf8')).submitted.indexnow[0].status, 202);
+  }
 });
 
 test('bb-price-tool-link: any article that talks about ad prices must link the estimator', () => {
