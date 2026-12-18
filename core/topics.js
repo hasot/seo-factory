@@ -74,9 +74,10 @@ function applyStrategy(file, strategy) {
 
 // Автопилот: нет утверждённых тем — берём лучшую предложенную. Стратег отклонил или советует обновить
 // существующую страницу — пропускаем. Порядок: приоритет стратега, быстрая победа, показы сайта.
-function autoPick(file, { locale } = {}) {
+// heldFormats — форматы на паузе (core/indexing.js: первая страница формата 28 дней не в индексе).
+function autoPick(file, { locale, heldFormats = new Set() } = {}) {
   const data = load(file);
-  const ok = (t) => t.status === 'proposed' && inLocale(t, locale) && !(t.strategy && /^(reject|update)/.test(String(t.strategy.action || '')));
+  const ok = (t) => t.status === 'proposed' && inLocale(t, locale) && !(t.strategy && /^(reject|update)/.test(String(t.strategy.action || ''))) && !(t.format && heldFormats.has(t.format));
   const score = (t) => [t.priority || 0, t.quickWin ? 1 : 0, t.impressions || 0, t.wordstat || 0];
   const best = data.topics.filter(ok).sort((a, b) => {
     const x = score(a);

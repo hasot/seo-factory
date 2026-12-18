@@ -59,4 +59,4 @@ async function pages({ site, start, end }) {
   return ((await r.json()).rows || []).map((x) => ({ page: String(x.keys[0]).replace(/^https?:\/\/[^/]+/, '') || '/', clicks: x.clicks, impressions: x.impressions, position: x.position }));
 }
 
-module.exports = { queries, pages, rowsFromApi };
+module.exports = { queries, pages, rowsFromApi, token };

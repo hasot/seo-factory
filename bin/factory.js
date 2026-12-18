@@ -8,6 +8,7 @@ const USAGE = `usage: factory <command> [args]
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
+  inspect <app>                         индексация вышедших статей (Search Console), гейт по формату
   painmap <app> [--locale xx] [--if-stale]  карта болей читателя (раз в 90 дней): боли, цитаты, цифры, форматы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
@@ -119,6 +120,19 @@ const commands = {
     return 1;
   },
 
+  async inspect([name]) {
+    const app = lazy.app().loadApp(name);
+    if (!app.gscSite) return 0;
+    const res = await require('../core/indexing').run(app);
+    for (const p of res) console.log(`${p.url}: ${p.inspection.error ? `ошибка — ${p.inspection.error}` : p.inspection.indexed ? 'в индексе' : `отправлено, ещё не в индексе (${p.inspection.coverage || p.inspection.verdict || '—'})`}`);
+    const held = [...require('../core/indexing').heldFormats(app)];
+    if (held.length) {
+      console.log(`Форматы на паузе (первая страница 28+ дней не в индексе): ${held.join(', ')}`);
+      await require('../core/notify').tg(`⏸ ${name}: форматы на паузе — первая страница 28+ дней не в индексе Google: ${held.join(', ')}`);
+    }
+    return 0;
+  },
+
   async performance([name]) {
     const app = lazy.app().loadApp(name);
     const { rows, file } = await require('../core/performance').collect(app);
@@ -228,10 +242,10 @@ const commands = {
     let topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file, { locale });
     // Автопилот: нет утверждённых — завод сам берёт лучшую предложенную тему; нет и предложенных — сначала собирает темы рынка.
     if (!topic && !id && pace.autopilot(app)) {
-      topic = lazy.topics().autoPick(file, { locale });
+      topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app) });
       if (!topic && locale) {
         await commands.topics([name, '--locale', locale]);
-        topic = lazy.topics().autoPick(file, { locale });
+        topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app) });
       }
       if (topic) await require('../core/notify').tg(`🤖 ${name}: автопилот взял тему «${topic.mainQuery}»${topic.strategy ? ` — ${topic.strategy.why}` : ''}`);
     }
