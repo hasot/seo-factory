@@ -82,8 +82,8 @@ test('headings: empty h2 is a block', () => {
   assert.equal(run('headings', page({ blocks: [{ t: 'h2', text: '' }, ...base.blocks] }), ctx())[0].severity, 'block');
 });
 
-test('length-vs-top: too short blocks, twice the top warns', () => {
-  assert.equal(run('length-vs-top', page(), ctx({ serp: { medianWords: 500, texts: [] } }))[0].severity, 'block');
+test('length-vs-top: the top\'s median only warns (length is never the fix), twice the top warns', () => {
+  assert.equal(run('length-vs-top', page(), ctx({ serp: { medianWords: 500, texts: [] } }))[0].severity, 'warn');
   assert.deepEqual(run('length-vs-top', page(), ctx({ serp: { medianWords: 60, texts: [] } })), []);
   const long = page({ blocks: [...base.blocks, { t: 'p', text: filler(300) }] });
   assert.equal(run('length-vs-top', long, ctx({ serp: { medianWords: 60, texts: [] } }))[0].severity, 'warn');
@@ -137,4 +137,11 @@ test('length-vs-top and title-desc use per-page ctx.limits when given', () => {
 
 test('headings are skipped for flat pages (no h2 by format)', () => {
   assert.deepEqual(run('headings', page({ blocks: [{ t: 'p', text: 'x' }] }), ctx({ flat: true })), []);
+});
+
+test('title-desc: seoTitle below seoTitleMin blocks, inside 30–60 passes', () => {
+  const L = { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 1 };
+  const short = run('title-desc', page({ seoTitle: 'Реклама у блогеров' }), ctx({ limits: L }));
+  assert.match(short.find((f) => f.where === 'seoTitle').message, /нужно 30–60/);
+  assert.equal(run('title-desc', page(), ctx({ limits: L })).filter((f) => f.where === 'seoTitle').length, 0);
 });

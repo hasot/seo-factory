@@ -1,6 +1,7 @@
 'use strict';
 // Панель ревью: сведение замечаний агентов, противоречия, ворота качества.
-// «Годно» решает код: проверки без блоков, нет неснятого block, аудитор и читатель ≥ порога, критик не блокирует.
+// «Годно» решает код: проверки без блоков, нет неснятого block, оценки ≥ порогов, рубрика аудитора ≥ 6/8 без нулей,
+// критик не блокирует.
 
 const norm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const ADD = /добав|встав|расшир|дописа|усил|оставить/;
@@ -41,7 +42,7 @@ function merge(reviews) {
   return { issues, conflicts };
 }
 
-function gate(reviews, report, thresholds = { auditor: 8, reader: 8 }) {
+function gate(reviews, report, thresholds = { reader: 8 }, rubric = null) {
   const reasons = [];
   if (!report.ok) reasons.push(`проверки кода: ${report.blocks.length} обязательных правок`);
   for (const r of reviews) {
@@ -54,6 +55,16 @@ function gate(reviews, report, thresholds = { auditor: 8, reader: 8 }) {
     const r = byAgent(id);
     if (r && r.score != null && r.score < min) reasons.push(`${id}: оценка ${r.score}/10, нужно ≥ ${min}`);
   }
+  // Рубрика полезности (seo-machine): сумма ≥ min и ни одной оси с нулём — нулевую ось не перекрыть высокими остальными.
+  const ra = rubric && byAgent(rubric.agent);
+  if (ra && ra.verdict !== 'error') {
+    if (!ra.rubric) reasons.push(`${rubric.agent}: нет рубрики полезности`);
+    else {
+      const sum = Object.values(ra.rubric).reduce((x, y) => x + y, 0);
+      const zeros = Object.entries(ra.rubric).filter(([, v]) => v === 0).map(([k]) => k);
+      if (sum < rubric.min || zeros.length) reasons.push(`${rubric.agent}: рубрика ${sum}/8${zeros.length ? `, ноль: ${zeros.join(', ')}` : ''} — нужно ≥ ${rubric.min} без нулей`);
+    }
+  }
   const critic = byAgent('critic');
   if (critic && critic.verdict === 'block') reasons.push(`критик блокирует: ${critic.summary || 'см. замечания'}`);
   return { pass: reasons.length === 0, reasons };
@@ -62,7 +73,8 @@ function gate(reviews, report, thresholds = { auditor: 8, reader: 8 }) {
 function formatPanel(reviews, responses = {}, conflicts = []) {
   const out = ['## Панель агентов', ''];
   out.push('| Агент | Оценка | Вердикт | Открытых замечаний |', '|---|---|---|---|');
-  for (const r of reviews) out.push(`| ${r.agent} | ${r.score == null ? '—' : `${r.score}/10`} | ${r.verdict} | ${r.issues.filter((i) => i.status !== 'resolved').length} |`);
+  const rub = (r) => (r.rubric ? ` · рубрика ${Object.values(r.rubric).reduce((x, y) => x + y, 0)}/8 (${Object.entries(r.rubric).map(([k, v]) => `${k} ${v}`).join(', ')})` : '');
+  for (const r of reviews) out.push(`| ${r.agent} | ${r.score == null ? '—' : `${r.score}/10`}${rub(r)} | ${r.verdict} | ${r.issues.filter((i) => i.status !== 'resolved').length} |`);
   for (const r of reviews) {
     const open = r.issues.filter((i) => i.status !== 'resolved');
     if (!open.length && !r.summary) continue;

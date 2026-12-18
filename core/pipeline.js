@@ -226,20 +226,21 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
         reviews.set(id, parseReview(fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '{нет ответа', id));
       }
       const all = [...reviews.values()];
-      gate = panelLib.gate(all, report, P.thresholds);
+      gate = panelLib.gate(all, report, P.thresholds, P.rubric);
       const merged = panelLib.merge(all);
       const md = [formatReport(report), '', panelLib.formatPanel(all, responses, merged.conflicts), '', gate.pass ? '**Ворота: пройдено.**' : `**Ворота не пройдены:**\n${gate.reasons.map((r) => `- ${r}`).join('\n')}`, notes.length ? `\nЗаметки оркестратора:\n${notes.map((n) => `- ${n}`).join('\n')}` : ''].join('\n');
       fs.writeFileSync(path.join(workDir, 'report.md'), md);
       fs.writeFileSync(path.join(workDir, 'panel.json'), JSON.stringify({ round, gate, reviews: all, conflicts: merged.conflicts, variant }, null, 2));
       if (gate.pass) break;
-      // Статья правится, пока не пройдёт ворота. Не вышло за maxRounds — черновик человеку, не отбраковка.
-      if (rounds >= (P.maxRounds || 8)) return { status: 'needs-human', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
+      // Не прошла ворота за maxRounds правок — черновик человеку, не отбраковка. Кругов мало намеренно (seo-machine:
+      // «две правки, потом стоп»): бесконечные правки раздувают текст, а слабую статью не спасают.
+      if (rounds >= (P.maxRounds || 2)) return { status: 'needs-human', report, rounds, gate, reviews: [...reviews.values()], variant, sessions };
       rounds += 1;
       // Снимок до правки — для «было / стало» в превью.
       fs.mkdirSync(path.join(workDir, 'history'), { recursive: true });
       if (fs.existsSync(path.join(workDir, 'page.json'))) fs.copyFileSync(path.join(workDir, 'page.json'), path.join(workDir, 'history', `page.r${round}.before.json`));
       // Застряли (те же замечания круг за кругом) — редактор переписывает проблемные разделы целиком.
-      const mode = rounds > (P.escalateAfter || 3) ? 'переписать разделы' : 'точечно';
+      const mode = rounds > (P.escalateAfter ?? 1) ? 'переписать разделы' : 'точечно';
       const [e] = await run([P.editor], { ROUND: String(round), MODE: mode });
       if (!e.ok) notes.push(`редактор, круг ${rounds}: ${e.reason}`);
       responses = { ...responses, ...readJson(workDir, 'responses.json', {}) };

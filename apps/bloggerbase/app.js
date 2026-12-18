@@ -73,7 +73,7 @@ async function prepare(topic, workDir, { api = apiDefault() } = {}) {
     slug: topic.kind === 'niche' ? (input && input.slug) : (topic.slug || topic.id),
     today: state.today(),
     flat: topic.kind === 'niche',
-    limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: topic.kind === 'niche' ? 450 : 900 },
+    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: topic.kind === 'niche' ? 450 : 900 },
     vars: {
       SLUG: topic.kind === 'niche' ? (input && input.slug) || '' : topic.slug || topic.id,
       CATEGORY: (input && input.category) || topic.category || '',
@@ -158,7 +158,8 @@ module.exports = {
   name: 'bloggerbase',
   site: SITE,
   locales: ['ru'],
-  limits: { seoTitle: 60, descMin: 100, descMax: 160, minWords: 900 },
+  // Сниппет (seo-machine): title 30–60 символов, описание 70–160 (у нас строже — от 100).
+  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 900 },
   mode: 'draft',
   // Одна статья в день — пишем и публикуем, чтобы не попасть под фильтры за поток страниц.
   schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
@@ -194,12 +195,15 @@ module.exports = {
     visual: 'visual',
     panel: ['domain-expert', 'semantic-seo', 'conversion', 'reader', 'auditor', 'critic'],
     editor: 'editor',
-    thresholds: { auditor: 8, reader: 8 },
+    // Аудитор проходит по рубрике полезности (4×0–2, ≥ 6 без нулей), читатель — по оценке.
+    thresholds: { reader: 8 },
+    rubric: { agent: 'auditor', min: 6 },
     concurrency: 3,
-    // Правим, пока не готова: до 8 кругов, с 4-го — переписываем проблемные разделы целиком.
-    maxRounds: 8,
-    escalateAfter: 3,
-    maxSessions: 80,
+    // Две правки после панели (как в seo-machine): 1-я точечная, 2-я переписывает застрявшие разделы целиком.
+    // Не прошла — черновик человеку. Длина и новые круги статью не спасают.
+    maxRounds: 2,
+    escalateAfter: 1,
+    maxSessions: 40,
   },
   allowedTools: (role) => TOOLS[role],
   disallowedTools,

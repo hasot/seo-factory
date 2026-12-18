@@ -53,3 +53,22 @@ test('parseReview clamps scores and rejects unknown verdicts', () => {
   assert.equal(r.score, 10);
   assert.equal(r.verdict, 'revise');
 });
+
+test('agent model from frontmatter goes to runRole; no field — default model', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-agents-'));
+  fs.writeFileSync(path.join(dir, 'critic.md'), '---\nid: critic\nmodel: sonnet\n---\nПромпт');
+  fs.writeFileSync(path.join(dir, 'writer.md'), '---\nid: writer\n---\nПромпт');
+  const list = agents.loadAgents(dir);
+  assert.equal(list.find((a) => a.id === 'critic').model, 'sonnet');
+  assert.equal(list.find((a) => a.id === 'writer').model, null);
+  const seen = {};
+  await agents.runAgents(list, { workDir: dir, vars: {}, runRole: async (o) => { seen[o.role] = o.model; return { ok: true }; } });
+  assert.equal(seen.critic, 'sonnet');
+  assert.equal('writer' in seen && seen.writer, undefined);
+});
+
+test('parseReview reads the 4×0–2 rubric and clamps it', () => {
+  const r = agents.parseReview(JSON.stringify({ score: 8, verdict: 'pass', rubric: { task: 2, gain: 5, sources: -1, product: '1' }, issues: [] }), 'auditor');
+  assert.deepEqual(r.rubric, { task: 2, gain: 2, sources: 0, product: 1 });
+  assert.equal(agents.parseReview(JSON.stringify({ score: 8 }), 'reader').rubric, null);
+});

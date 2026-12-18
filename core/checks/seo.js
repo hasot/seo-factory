@@ -63,7 +63,7 @@ const titleDesc = {
   run(a, ctx) {
     const l = ctx.limits || ctx.app.limits;
     const out = [];
-    if (a.seoTitle.length > l.seoTitle) out.push({ severity: 'block', where: 'seoTitle', message: `${a.seoTitle.length} символов, нужно ≤ ${l.seoTitle}` });
+    if (a.seoTitle.length > l.seoTitle || a.seoTitle.length < (l.seoTitleMin || 0)) out.push({ severity: 'block', where: 'seoTitle', message: `${a.seoTitle.length} символов, нужно ${l.seoTitleMin ? `${l.seoTitleMin}–` : '≤ '}${l.seoTitle}` });
     const d = a.description.length;
     if (d < l.descMin || d > l.descMax) out.push({ severity: 'block', where: 'description', message: `${d} символов, нужно ${l.descMin}–${l.descMax}` });
     if (main(ctx) && !hasQuery(main(ctx), a.description)) out.push({ severity: 'warn', where: 'description', message: 'в описании нет главного запроса' });
@@ -92,8 +92,11 @@ const length = {
   run(a, ctx) {
     const wc = words(a.fullText).length;
     const med = (ctx.serp && ctx.serp.medianWords) || 0;
-    const min = Math.max((ctx.limits || ctx.app.limits).minWords, Math.round(0.8 * med));
-    if (wc < min) return [{ severity: 'block', where: 'объём', message: `${wc} слов, нужно не меньше ${min}${med ? ` (медиана топа ${med})` : ''}` }];
+    // Обязателен только минимум сайта. Медиана топа — подсказка, не ворота: «дописать» не делает страницу
+    // полезнее (seo-machine: длина — никогда не правка), а раздувает текст.
+    const floor = (ctx.limits || ctx.app.limits).minWords;
+    if (wc < floor) return [{ severity: 'block', where: 'объём', message: `${wc} слов, минимум сайта ${floor}` }];
+    if (med && wc < 0.6 * med) return [{ severity: 'warn', where: 'объём', message: `${wc} слов при медиане топа ${med} — проверить, все ли вопросы читателя закрыты (не добивать водой)` }];
     if (med && wc > 2 * med) return [{ severity: 'warn', where: 'объём', message: `${wc} слов — вдвое больше топа (${med}): нет ли воды?` }];
     return [];
   },

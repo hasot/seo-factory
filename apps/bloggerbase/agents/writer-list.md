@@ -79,7 +79,7 @@ The topic was chosen because people search for it. Write for those searches:
 - Voice: an editor of a publication about advertising with bloggers. Plain, direct, short paragraphs (2–4 sentences), a bit of dry humour. No «в современном мире», no keyword stuffing, no filler.
 - At least 900 words of prose (lead, paragraphs, lists, tool texts, FAQ). The server rejects less than 700.
 - Text markup: plain text, only `**bold**` and `[label](url)` with `https://` or `/path`. No HTML, no emoji. Russian typography («ёлочки», — тире).
-- `title` 40–80 characters with the main query near the start (year only if time-sensitive). `seoTitle` ≤ 60 characters, a different wording from `title`. `seoDescription` 100–160 characters, concrete. `section` = the topic's `section`.
+- `title` 40–80 characters with the main query near the start (year only if time-sensitive). `seoTitle` 30–60 characters (the search snippet cuts the rest; put the main wording first), a different wording from `title`. `seoDescription` 100–160 characters, concrete. `section` = the topic's `section`.
 
 ## Pictures
 

@@ -61,7 +61,12 @@ const FORBIDDEN = {
 };
 
 function factsFrom(llms, locale = 'ru') {
-  const numbers = extractNumbers(llms, { locale: 'en' }).filter((n) => n.unit).map((n) => ({ value: n.value, unit: n.unit, about: 'llms.txt' }));
+  // llms.txt английский, но рублёвые цены в нём записаны по-русски («3 490 ₽»): разбор en видит только «490 ₽».
+  // Поэтому числа берутся обоими разборами — иначе настоящие цены Bordy не считаются известными.
+  const seen = new Set();
+  const numbers = ['en', 'ru'].flatMap((locale) => extractNumbers(llms, { locale }))
+    .filter((n) => n.unit && !seen.has(`${n.value}|${n.unit}`) && seen.add(`${n.value}|${n.unit}`))
+    .map((n) => ({ value: n.value, unit: n.unit, about: 'llms.txt' }));
   // «5 new flights a month» — у «month» после числа стоит «new flights», парсер не видит единицы.
   numbers.push({ value: 5, unit: null, about: 'free: 5 new flights a month' });
   return { numbers, forbidden: FORBIDDEN[locale] || FORBIDDEN.en };
@@ -130,7 +135,7 @@ async function prepare(topic, workDir) {
     locale,
     today: state.today(),
     flat: false,
-    limits: { seoTitle: 75, descMin: 100, descMax: 180, minWords: 450 },
+    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450 },
     vars: { ID: id, HUB: topic.hub || 'guides', APP_STORE: APP_STORE[locale] || APP_STORE.en, REPO: dir, LOCALE: locale, LANG: L.name, MARKET: L.market },
   };
 }
@@ -212,7 +217,8 @@ module.exports = {
   locales: ['en', 'ru', 'es', 'de', 'fr'],
   // Неделя: en ×2, ru ×2, es/de/fr ×1 — одна статья в день на сайт.
   localeWeights: { en: 2, ru: 2, es: 1, de: 1, fr: 1 },
-  limits: { seoTitle: 75, descMin: 100, descMax: 180, minWords: 450 },
+  // Сниппет (seo-machine): title 30–60, описание до 160; сайт пускает до 75/180, но поиск это обрезает.
+  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450 },
   mode: 'draft',
   // Одна статья в день; автопилот — как у BloggerBase, неделю.
   schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
@@ -228,11 +234,15 @@ module.exports = {
     visual: 'visual',
     panel: ['domain-expert', 'semantic-seo', 'conversion', 'reader', 'auditor', 'critic'],
     editor: 'editor',
-    thresholds: { auditor: 8, reader: 8 },
+    // Аудитор проходит по рубрике полезности (4×0–2, ≥ 6 без нулей), читатель — по оценке.
+    thresholds: { reader: 8 },
+    rubric: { agent: 'auditor', min: 6 },
     concurrency: 3,
-    maxRounds: 8,
-    escalateAfter: 3,
-    maxSessions: 80,
+    // Две правки после панели (как в seo-machine): 1-я точечная, 2-я переписывает застрявшие разделы целиком.
+    // Не прошла — черновик человеку. Длина и новые круги статью не спасают.
+    maxRounds: 2,
+    escalateAfter: 1,
+    maxSessions: 40,
   },
   project: {
     sitemap: `${SITE}/sitemap.xml`,

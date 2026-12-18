@@ -1,5 +1,7 @@
 'use strict';
-// Агенты приложения: apps/<app>/agents/<id>.md — frontmatter (id, title, stage, output, tools, gate) + промпт.
+// Агенты приложения: apps/<app>/agents/<id>.md — frontmatter (id, title, stage, output, tools, gate, model) + промпт.
+// model — модель Claude Code для этого агента (sonnet, haiku…): оценщики работают не на той модели, что пишет,
+// иначе панель разделяет слепые зоны автора. Без поля — модель по умолчанию (CF_MODEL или настройка claude).
 // Запуск — через runRole (отдельная сессия claude -p), панель — параллельно с ограничением.
 const fs = require('fs');
 const os = require('os');
@@ -30,6 +32,7 @@ function loadAgents(dir) {
       gate: meta.gate === 'true',
       required: meta.required === 'true',
       order: Number(meta.order || 0),
+      model: meta.model || null,
       file,
       body,
     };
@@ -55,7 +58,7 @@ async function runAgents(list, { workDir, vars, runRole, concurrency = 3, disall
       const a = list[i];
       const v = { ...vars, ...extraVars(a) };
       const tools = a.tools.map((t) => t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in v ? v[k] : m)));
-      const r = await runRole({ role: a.id, promptPath: promptFile(a, workDir), vars: v, workDir, allowedTools: tools, disallowedTools });
+      const r = await runRole({ role: a.id, promptPath: promptFile(a, workDir), vars: v, workDir, allowedTools: tools, disallowedTools, ...(a.model ? { model: a.model } : {}) });
       results[i] = { agent: a.id, ...r };
     }
   }
@@ -64,6 +67,7 @@ async function runAgents(list, { workDir, vars, runRole, concurrency = 3, disall
 }
 
 const VERDICTS = new Set(['pass', 'revise', 'block']);
+const RUBRIC = ['task', 'gain', 'sources', 'product'];
 const clamp = (n) => Math.max(1, Math.min(10, Math.round(Number(n) || 0)));
 
 // Ответ агента панели → нормальный отзыв. Мусор — отзыв с verdict 'error' (оркестратор решит, что делать).
@@ -84,9 +88,16 @@ function parseReview(raw, agent) {
   }));
   const scores = {};
   for (const [k, v] of Object.entries(j.scores || {})) scores[k] = clamp(v);
+  // Рубрика полезности seo-machine: 4 оси по 0–2 (task, gain, sources, product).
+  let rubric = null;
+  if (j.rubric && typeof j.rubric === 'object') {
+    rubric = {};
+    for (const k of RUBRIC) rubric[k] = Math.max(0, Math.min(2, Math.round(Number(j.rubric[k]) || 0)));
+  }
   return {
     agent,
     score: j.score == null ? null : clamp(j.score),
+    rubric,
     verdict: VERDICTS.has(j.verdict) ? j.verdict : 'revise',
     scores,
     issues,
@@ -94,4 +105,4 @@ function parseReview(raw, agent) {
   };
 }
 
-module.exports = { loadAgents, runAgents, parseReview, parseFrontmatter, promptFile };
+module.exports = { loadAgents, runAgents, parseReview, parseFrontmatter, promptFile, RUBRIC };
