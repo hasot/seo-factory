@@ -99,8 +99,10 @@ function contentFile(page, topic, today) {
 }
 
 // Новая языковая версия существующей страницы: локали складываются, дата первой публикации остаётся.
+// Дата изменения тоже: новый язык не меняет содержание других версий, а `updated` уходит в dateModified и lastmod
+// всех локалей (seo-machine: дата двигается только при существенной правке).
 function mergeLocales(existing, add) {
-  return { ...existing, updated: add.updated || existing.updated, related: [...new Set([...(existing.related || []), ...(add.related || [])])], locales: { ...existing.locales, ...add.locales } };
+  return { ...existing, updated: existing.updated || add.updated, related: [...new Set([...(existing.related || []), ...(add.related || [])])], locales: { ...existing.locales, ...add.locales } };
 }
 
 function existingPages(repoDir, locale = 'ru') {
@@ -256,6 +258,16 @@ module.exports = {
   socialLangs,
   allowedTools: () => [],
   disallowedTools: TOOLS_DISALLOW,
+  // Сравнение с конкурентами — с раскрытием, что Bordy наш (core/checks/geo.js, publisher-named).
+  disclosure: {
+    label: 'Bordy',
+    product: /\bbordy\b/i,
+    competitors: /flighty|flightradar|flightaware|app in the air|tripit|tripsy|plane ?finder|flio\b|яндекс[\s.]*путешеств/i,
+    disclosed: /(мы|я)\s+(делаем|сделали|разрабатываем|делаю|сделал)\s+bordy|bordy\s+(делаем|сделали|разрабатываем)\s+мы|наше\s+приложение|наш\s+трекер|we\s+(make|build|built|develop)\s+bordy|bordy\s+is\s+our|our\s+(own\s+)?app|(hacemos|creamos|desarrollamos)\s+bordy|nuestra\s+app|wir\s+(machen|entwickeln|bauen)\s+bordy|unsere\s+app|nous\s+(faisons|développons|créons)\s+bordy|notre\s+app/i,
+    example: 'Bordy делаем мы, так что учитывайте это',
+  },
+  // Факты о продукте: цена рядом с «Bordy» должна быть в llms.txt (core/checks/facts.js, product-prices).
+  productFacts: { name: /\bbordy\b/i, label: 'Bordy' },
   factsFrom,
   prepare,
   toArticle,

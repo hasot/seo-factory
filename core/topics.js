@@ -62,6 +62,8 @@ function applyStrategy(file, strategy) {
     const t = data.topics.find((x) => x.id === s.id);
     if (!t) continue;
     t.priority = Number(s.priority) || null;
+    // Линия (seo-machine): A — продукт честный следующий шаг читателя, B — страница зарабатывает доверие без продажи.
+    if (/^[AB]$/i.test(String(s.lane || '').trim())) t.lane = String(s.lane).trim().toUpperCase();
     t.strategy = { action: s.action || null, value: s.value || '', difficulty: s.difficulty ?? null, why: s.why || '' };
   }
   save(file, data);

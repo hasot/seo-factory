@@ -145,3 +145,11 @@ test('title-desc: seoTitle below seoTitleMin blocks, inside 30–60 passes', () 
   assert.match(short.find((f) => f.where === 'seoTitle').message, /нужно 30–60/);
   assert.equal(run('title-desc', page(), ctx({ limits: L })).filter((f) => f.where === 'seoTitle').length, 0);
 });
+
+test('publisher-named: comparing our product with rivals needs «we make it»', () => {
+  const app = { disclosure: { label: 'Bordy', product: /bordy/i, competitors: /flighty/i, disclosed: /мы\s+делаем\s+bordy/i, example: 'x' } };
+  const cmp = page({ lead: 'Bordy и Flighty показывают гейт.' });
+  assert.equal(run('publisher-named', cmp, ctx({ app }))[0].severity, 'block');
+  assert.deepEqual(run('publisher-named', page({ lead: 'Bordy и Flighty показывают гейт. Мы делаем Bordy, учитывайте это.' }), ctx({ app })), []);
+  assert.deepEqual(run('publisher-named', page({ lead: 'Flighty показывает гейт.' }), ctx({ app })), []);
+});

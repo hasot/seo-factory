@@ -88,3 +88,38 @@ test('review I-6: quote matches through tags and HTML entities', async () => {
   const sources = await verifyLedger(ledger, async () => '<p>тариф &laquo;Старт&raquo; &#8212; <b>990</b>&nbsp;&#8381; в месяц</p>');
   assert.deepEqual(run('facts-numbers', art('Тариф стоит 990 ₽.'), { facts: FACTS, ledger, sources }), []);
 });
+
+const LLMS = '- **Prices**: €44.99 a year. In Russia, paying by card: 199 ₽ a week, 3 490 ₽ a year, 29 990 ₽ lifetime.';
+const BORDY = { productFacts: { name: /\bbordy\b/i, label: 'Bordy' } };
+
+test('product-prices: a Bordy price that is not in llms.txt blocks even with an outside quote', () => {
+  const f = run('product-prices', art('Bordy Pro стоит 2 490 ₽ в год, пробный период три дня.'), { app: BORDY, llms: LLMS });
+  assert.equal(f.length, 1);
+  assert.equal(f[0].severity, 'block');
+  assert.match(f[0].message, /2 490 ₽/);
+  assert.deepEqual(run('product-prices', art('Bordy Pro стоит 3 490 ₽ в год или 29 990 ₽ навсегда.'), { app: BORDY, llms: LLMS }), []);
+});
+
+test('product-prices: a competitor price in another clause of the sentence is not checked', () => {
+  assert.deepEqual(run('product-prices', art('Flighty стоит 4 990 ₽ в год, а Bordy — 3 490 ₽.'), { app: BORDY, llms: LLMS }), []);
+  assert.deepEqual(run('product-prices', art('Bordy работает без цены в тексте.'), { app: BORDY, llms: LLMS }), []);
+});
+
+test('product-prices: an app context filter (BloggerBase tariffs) skips channel prices', () => {
+  const bb = { productFacts: { name: /bloggerbase/i, label: 'BloggerBase', context: /тариф|подписк|в месяц/i } };
+  const llms = '- Месяц — 2 999 ₽ / 30 дней';
+  assert.deepEqual(run('product-prices', art('По оценке BloggerBase интеграция у канала стоит 20 000 ₽.'), { app: bb, llms }), []);
+  assert.equal(run('product-prices', art('Подписка BloggerBase стоит 1 999 ₽ в месяц.'), { app: bb, llms }).length, 1);
+});
+
+test('ledger-quotes: a fact without a number whose quote is not on the source page blocks; missing level warns', async () => {
+  const ledger = [
+    { claim: 'запрет рекламы', value: null, unit: null, url: 'https://ex.com/law', quote: 'реклама на ресурсах иностранного агента запрещена с 1 марта', level: 'платформа' },
+    { claim: 'штраф', value: null, unit: null, url: 'https://ex.com/fine', quote: 'штраф для рекламодателя до пятисот тысяч рублей' },
+  ];
+  const sources = await verifyLedger(ledger, async (u) => (u.endsWith('law') ? '<p>Реклама на ресурсах иностранного агента запрещена с 1 марта</p>' : '<p>совсем другой текст страницы</p>'));
+  const f = run('ledger-quotes', art('x'), { ledger, sources });
+  assert.equal(f.filter((x) => x.severity === 'block').length, 1);
+  assert.match(f.find((x) => x.severity === 'block').message, /штраф/);
+  assert.match(f.find((x) => x.severity === 'warn').message, /1 из 2 записей без уровня/);
+});

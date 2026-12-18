@@ -63,10 +63,10 @@ Write `{{WORK}}/brief.json`:
 Write `{{WORK}}/ledger.json` — an array:
 
 ```json
-[{ "claim": "что утверждаем", "value": 10, "unit": "percent", "url": "https://официальный-источник", "quote": "дословная цитата со страницы, где есть это число", "checked": "{{TODAY}}" }]
+[{ "claim": "что утверждаем", "value": 10, "unit": "percent", "url": "https://официальный-источник", "quote": "дословная цитата со страницы, где есть это число", "level": "вендор", "checked": "{{TODAY}}" }]
 ```
 
-`unit` is one of `year|day|month|hour|rub|percent|subscribers|views|count` or `null`; `value` is the full number — «42 тыс. просмотров» → `42000`, unit `views`; «850 тыс.» without a noun → `850000`, unit `count`; `null` for a fact without a number. The quote must be at least 5 words long. The factory downloads every `url` and checks that `quote` is on the page and contains `value` — a paraphrased quote fails.
+`unit` is one of `year|day|month|hour|rub|percent|subscribers|views|count` or `null`; `value` is the full number — «42 тыс. просмотров» → `42000`, unit `views`; «850 тыс.» without a noun → `850000`, unit `count`; `null` for a fact without a number. `level` — where the fact comes from: `замерено` (a study or measurement), `платформа` (the platform's own statistics), `самоотчёт` (a survey, what people say), `вендор` (a company about itself or its prices), `продукт` (BloggerBase, from llms.txt or the channel data), `наш вывод` (our inference from the data — the page says «по нашей оценке», never «по данным X»). The writer labels every number by its level. The quote must be at least 5 words long, also for a fact without a number: the factory checks every quote. The factory downloads every `url` and checks that `quote` is on the page and contains `value` — a paraphrased quote fails.
 
 ## Finish
 

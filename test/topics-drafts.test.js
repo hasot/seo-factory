@@ -149,3 +149,16 @@ test('preview shows the before/after section when history exists', () => {
   assert.match(html, /Стало эдак\./);
   assert.match(html, /до и после редактуры/i);
 });
+
+test('applyStrategy keeps the strategist lane A/B on the topic', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const topics = require('../core/topics');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cf-lane-')), 'topics.json');
+  fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'a', status: 'proposed' }, { id: 'b', status: 'proposed' }] }));
+  topics.applyStrategy(f, [{ id: 'a', priority: 5, action: 'new', lane: 'b' }, { id: 'b', priority: 4, action: 'new', lane: 'x' }]);
+  const t = topics.load(f).topics;
+  assert.equal(t.find((x) => x.id === 'a').lane, 'B');
+  assert.equal(t.find((x) => x.id === 'b').lane, undefined);
+});

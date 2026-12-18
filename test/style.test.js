@@ -63,3 +63,20 @@ test('stamps use the dictionary of the article language', () => {
   const de = fromBlocks({ title: 't', lead: '', blocks: [{ t: 'p', text: 'In der heutigen schnelllebigen Welt ist es wichtig zu beachten, dass Reisen stressig ist.' }] });
   assert.ok(style.checks.find((c) => c.id === 'stamps').run(de, { locale: 'de' }).length >= 1);
 });
+
+const styleChecks = require('../core/checks/style').checks;
+const runStyle = (id, text, ctx = {}) => styleChecks.find((c) => c.id === id).run(require('../core/article').fromBlocks({ title: 't', lead: '', blocks: [{ t: 'p', text }] }), ctx);
+
+test('not-x-but-y: one warns, three block', () => {
+  assert.equal(runStyle('not-x-but-y', 'Рынок не исчезает, а переезжает на другие площадки.')[0].severity, 'warn');
+  const three = 'Рынок не исчезает, а переезжает. Бюджет не тратится, а копится. Блогер не молчит, а ищет площадку.';
+  assert.equal(runStyle('not-x-but-y', three)[0].severity, 'block');
+  assert.deepEqual(runStyle('not-x-but-y', 'Рынок переезжает на другие площадки, и это видно по ценам.'), []);
+});
+
+test('dash-punchline: a short punchline after a dash is flagged, a regular dash is not', () => {
+  assert.equal(runStyle('dash-punchline', 'Мы проверили все каналы в нише по охвату и цене — без исключений.')[0].severity, 'warn');
+  assert.deepEqual(runStyle('dash-punchline', 'CPM — цена тысячи просмотров.'), []);
+  assert.deepEqual(runStyle('dash-punchline', 'Медиана в базе у каналов на 100–500 тыс. подписчиков — 19 018.'), []);
+  assert.deepEqual(runStyle('dash-punchline', 'Цена зависит от охвата — чем больше просмотров у последних роликов, тем дороже интеграция.'), []);
+});

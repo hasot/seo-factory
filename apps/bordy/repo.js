@@ -29,7 +29,10 @@ function placeFiles(file, imgDir) {
   let out = file;
   if (fs.existsSync(contentPath)) {
     const old = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
-    out = { ...old, updated: file.updated, related: [...new Set([...(old.related || []), ...(file.related || [])])], locales: { ...old.locales, ...file.locales } };
+    // Новый язык — дата изменения страницы прежняя (она уходит в dateModified и lastmod всех версий);
+    // переписанная существующая версия — дата сегодняшняя.
+    const rewritten = Object.keys(file.locales || {}).some((l) => old.locales && old.locales[l]);
+    out = { ...old, updated: rewritten || !old.updated ? file.updated : old.updated, related: [...new Set([...(old.related || []), ...(file.related || [])])], locales: { ...old.locales, ...file.locales } };
   }
   fs.writeFileSync(contentPath, `${JSON.stringify(out, null, 2)}\n`);
   const assets = path.join(dir(), 'assets', 'articles', file.id);

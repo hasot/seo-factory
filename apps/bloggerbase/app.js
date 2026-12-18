@@ -207,6 +207,16 @@ module.exports = {
   },
   allowedTools: (role) => TOOLS[role],
   disallowedTools,
+  // Сравнение сервисов — с раскрытием, что BloggerBase наш (core/checks/geo.js, publisher-named).
+  disclosure: {
+    label: 'BloggerBase',
+    product: /bloggerbase/i,
+    competitors: /telega\.?in|epicstars|perfluence|getblogger|labelup|adblogger|blogger\.ru|socialjet|trendhero|livedune|popsters|blogerator|easyprbot/i,
+    disclosed: /(мы|я)\s+(делаем|сделали|разрабатываем)\s+bloggerbase|bloggerbase\s+(делаем|сделали|разрабатываем)\s+мы|наш\s+(сервис|продукт|каталог)|(это|—)\s+наш(\s+сервис)?\b/i,
+    example: 'BloggerBase делаем мы — держите это в уме',
+  },
+  // Цены тарифов BloggerBase — только из llms.txt. Контекст нужен: рядом с «BloggerBase» бывают цены каналов из базы.
+  productFacts: { name: /bloggerbase|блогер\s*бейз/i, label: 'BloggerBase', context: /тариф|подписк|доступ|в месяц|за месяц|в год|за год|в неделю|за неделю|\/\s*мес|\/\s*7 дней|\/\s*30 дней/i },
   factsFrom,
   prepare,
   toArticle,

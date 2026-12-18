@@ -117,3 +117,38 @@ test('mergeLocales adds a new language version to an existing page', () => {
   assert.deepEqual(Object.keys(merged.locales).sort(), ['de', 'en']);
   assert.equal(merged.published, p.published, 'first publication date stays');
 });
+
+test('mergeLocales: a new language keeps the page\'s modified date', () => {
+  const app = require('../app');
+  const existing = { id: 'x', published: '2026-11-01', updated: '2026-11-05', related: [], locales: { en: { slug: 'x' } } };
+  const merged = app.mergeLocales(existing, { id: 'x', published: '2026-12-18', updated: '2026-12-18', related: [], locales: { de: { slug: 'x-de' } } });
+  assert.equal(merged.updated, '2026-11-05');
+});
+
+test('bordy-lane-b: a lane B page with Bordy in many paragraphs blocks, lane A does not', () => {
+  const c = require('../checks').find((x) => x.id === 'bordy-lane-b');
+  const { fromBlocks } = require('../../../core/article');
+  const a = fromBlocks({ title: 't', lead: 'Bordy.', blocks: [{ t: 'p', text: 'Bordy раз.' }, { t: 'p', text: 'Bordy два.' }] });
+  assert.equal(c.run(a, { topic: { lane: 'B' } })[0].severity, 'block');
+  assert.deepEqual(c.run(a, { topic: { lane: 'A' } }), []);
+  assert.deepEqual(c.run(a, { topic: {} }), []);
+});
+
+test('placeFiles: a new language keeps `updated`, a rewritten language moves it', () => {
+  const prev = process.env.CF_STATE;
+  process.env.CF_STATE = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-bordy-repo-'));
+  try {
+    const repo = require('../repo');
+    const f = path.join(process.env.CF_STATE, 'bordy', 'repo', 'content', 'guide', 'x.json');
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, JSON.stringify({ id: 'x', kind: 'guide', published: '2026-11-01', updated: '2026-11-05', locales: { en: { slug: 'x' } } }));
+    const img = path.join(process.env.CF_STATE, 'none');
+    repo.placeFiles({ id: 'x', kind: 'guide', updated: '2026-12-18', locales: { de: { slug: 'x-de' } } }, img);
+    assert.equal(JSON.parse(fs.readFileSync(f, 'utf8')).updated, '2026-11-05');
+    repo.placeFiles({ id: 'x', kind: 'guide', updated: '2026-12-19', locales: { en: { slug: 'x' } } }, img);
+    assert.equal(JSON.parse(fs.readFileSync(f, 'utf8')).updated, '2026-12-19');
+  } finally {
+    if (prev === undefined) delete process.env.CF_STATE;
+    else process.env.CF_STATE = prev;
+  }
+});

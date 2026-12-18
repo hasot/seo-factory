@@ -5,7 +5,7 @@ const STAMPS = { ru: require('../../data/ru-stamps.json').phrases };
 for (const l of ['en', 'es', 'de', 'fr']) STAMPS[l] = require(`../../data/stamps-${l}.json`).phrases;
 const stampsFor = (ctx) => STAMPS[(ctx && ctx.locale) || 'ru'] || STAMPS.ru;
 
-const DEFAULTS = { stampsBlockPer1000: 1, rhythmCv: 0.25, rhythmRun: 4, dashesPer1000: 20 };
+const DEFAULTS = { stampsBlockPer1000: 1, rhythmCv: 0.25, rhythmRun: 4, dashesPer1000: 12 };
 const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[’']/g, "'");
 const th = (ctx) => ({ ...DEFAULTS, ...(ctx && ctx.thresholds) });
 const paragraphs = (a) => [a.lead, ...a.sections.flatMap((s) => s.paragraphs)].filter(Boolean);
@@ -100,4 +100,42 @@ const boilerplate = {
   },
 };
 
-module.exports = { checks: [stamps, sameStarts, rhythm, dashes, invisible, boilerplate] };
+// Риторика, которую вторая модель находит каждый раз (seo-machine: вычистить до ревью): «не X, а Y» и тире перед
+// хлёсткой концовкой. Одна на статью — замечание, три и больше — обязательная правка.
+const NOT_BUT = {
+  ru: /(^|[\s(«])не\s+[^,.;:!?«»]{1,50},\s+а\s+/gi,
+  en: /\b(?:is|are|was|were|it's|isn't|aren't|not)\s+(?:just\s+|only\s+)?(?:about\s+)?[^,.;:!?]{1,40}[,—–-]\s+(?:but|it's|they're)\s+/gi,
+  es: /\bno\s+(?:es|son)\s+[^,.;:!?]{1,40},\s+sino\s+/gi,
+  de: /\bnicht\s+[^,.;:!?]{1,40},\s+sondern\s+/gi,
+  fr: /\bce\s+n'est\s+pas\s+[^,.;:!?]{1,40},\s+(?:c'est|mais)\s+/gi,
+};
+const notBut = {
+  id: 'not-x-but-y',
+  group: 'style',
+  run(a, ctx) {
+    const re = NOT_BUT[(ctx && ctx.locale) || 'ru'] || NOT_BUT.ru;
+    const hits = [...a.fullText.matchAll(re)].map((m) => a.fullText.slice(m.index, m.index + m[0].length + 25).trim());
+    if (!hits.length) return [];
+    const severity = hits.length >= 3 ? 'block' : 'warn';
+    return [{ severity, where: 'текст', message: `оборот «не X, а Y» ×${hits.length} — сказать прямо, что есть: ${hits.slice(0, 3).map((h) => `«${h}…»`).join('; ')}` }];
+  },
+};
+
+// «Мы проверили все каналы по охвату и цене — без исключений.» Тире ближе к концу длинного предложения,
+// после него 1–3 слова без цифр. Определения («CPM — цена тысячи просмотров») и значения («— 19 018») не в счёт.
+// Только замечание: тире бывает и законным, решает редактор.
+const PUNCH = /\s—\s+([^\s—,;:\d]+(?:\s+[^\s—,;:\d]+){0,2})[.!…]?$/u;
+const dashPunch = {
+  id: 'dash-punchline',
+  group: 'style',
+  run(a) {
+    const hits = sentences(a.fullText).map((x) => x.trim()).filter((x) => {
+      const m = x.match(PUNCH);
+      return m && x.indexOf(' — ') >= 40 && x.indexOf(' — ') === x.lastIndexOf(' — ') && !/^(к|в|у|на|с|для|по|от|до|о|об)$/i.test(m[1].split(/\s+/)[0]);
+    });
+    if (!hits.length) return [];
+    return [{ severity: 'warn', where: 'текст', message: `${hits.length} предложений с хлёсткой концовкой через тире — оставить мысль без эффекта: ${hits.slice(0, 3).map((h) => `«…${h.slice(-60)}»`).join('; ')}` }];
+  },
+};
+
+module.exports = { checks: [stamps, sameStarts, rhythm, dashes, invisible, boilerplate, notBut, dashPunch] };

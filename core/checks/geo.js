@@ -34,4 +34,20 @@ const comparison = {
   },
 };
 
-module.exports = { checks: [directAnswer, faq, comparison] };
+// Издатель назван (seo-machine): страница, где наш продукт стоит рядом с конкурентами, прямо говорит, что продукт наш.
+// Без этого сравнение выглядит нейтральным обзором, а это не так.
+const publisherNamed = {
+  id: 'publisher-named',
+  group: 'geo',
+  run(a, ctx) {
+    const d = ctx.app && ctx.app.disclosure;
+    if (!d) return [];
+    const text = a.fullText;
+    if (!d.product.test(text) || !d.competitors.test(text)) return [];
+    return d.disclosed.test(text)
+      ? []
+      : [{ severity: 'block', where: 'сравнение', message: `${d.label} сравнивается с другими, но нигде не сказано, что ${d.label} делаем мы — одной фразой там, где ${d.label} впервые рядом с конкурентами («${d.example}»)` }];
+  },
+};
+
+module.exports = { checks: [directAnswer, faq, comparison, publisherNamed] };

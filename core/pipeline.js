@@ -116,7 +116,9 @@ async function codeReport(app, workDir, base, serp, d) {
   const brief = readJson(workDir, 'brief.json', {});
   const ledger = readJson(workDir, 'ledger.json', []);
   const sources = await verifyLedger(ledger, d.fetchText);
-  const ctx = { ...base, app, brief, ledger, sources, serp, ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
+  const llmsFile = path.join(workDir, 'llms.txt');
+  const llms = fs.existsSync(llmsFile) ? fs.readFileSync(llmsFile, 'utf8') : '';
+  const ctx = { ...base, app, brief, ledger, sources, serp, llms, topic: readJson(workDir, 'topic.json', {}), ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
   const broken = parseError(workDir, 'page.json');
   let article = null;
   try {

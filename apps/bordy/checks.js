@@ -55,4 +55,15 @@ const oneLocale = {
   },
 };
 
-module.exports = [proLabeled, cta, oneLocale];
+// Линия B (seo-machine): страница зарабатывает доверие, продажа Bordy там читается как приманка.
+const laneB = {
+  id: 'bordy-lane-b',
+  group: 'app',
+  run(a, ctx) {
+    if (!ctx.topic || ctx.topic.lane !== 'B') return [];
+    const paras = [a.lead, ...a.sections.flatMap((s) => s.paragraphs), ...a.faq.map((f) => f.a)].filter((p) => /bordy/i.test(p || ''));
+    return paras.length > 2 ? [{ severity: 'block', where: 'линия B', message: `тема без пути в приложение, а Bordy упомянут в ${paras.length} абзацах — оставить одно упоминание к месту` }] : [];
+  },
+};
+
+module.exports = [proLabeled, cta, oneLocale, laneB];
