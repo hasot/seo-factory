@@ -301,6 +301,8 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
       base.project = project;
       base.existingUrls = new Set([...(base.existingUrls || []), ...project.allPaths]);
     }
+    // Карта болей читателя (если построена): слова читателей и цифры, которых на странице быть не должно.
+    base.painMap = require('./painmap').attach(app.name, base.locale || 'ru', workDir);
     const serp = resume && fs.existsSync(path.join(workDir, 'serp.json'))
       ? { ...readJson(workDir, 'serp.json', {}), texts: fs.existsSync(path.join(workDir, 'top')) ? fs.readdirSync(path.join(workDir, 'top')).map((f) => fs.readFileSync(path.join(workDir, 'top', f), 'utf8').split('Текст:\n')[1] || '') : [] }
       : await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });

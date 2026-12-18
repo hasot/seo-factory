@@ -24,6 +24,8 @@ Main query: «{{MAIN_QUERY}}». Page kind: `{{KIND}}` (`list` — a comparison o
 
 - `{{WORK}}/serp-analysis.json` — intent, audience, what the top covers well/weak; `{{WORK}}/competition.json` — difficulty and the bar; `{{WORK}}/gaps.json` — the gaps; `{{WORK}}/info-gain.json` — what only we can give. Your job now: turn them into `brief.json` and confirm every fact the page will need in `ledger.json` (sources and numbers are yours alone). If you disagree with an analyst, say so in `brief.json` → `notes`.
 
+> **Reader pain map** — `{{WORK}}/pain-map.md` (when present): what readers try to do, where they get stuck, their own words with URLs, numbers that hold up (with their level), and **numbers that do not hold — they must not appear on the page** (code blocks them). Use the readers' wording and the verified numbers; take the page format from the map's formats table when the topic fits one.
+
 ## Also read
 
 1. `{{WORK}}/competitors.md` — **competitor analysis**: what the pages on the first places of Yandex write. A table (site, headline, words, tables, FAQ, last update) and every competitor's H2/H3 outline; plus Google's top titles and «Похожие вопросы». `{{WORK}}/competitors.json` — the same as data.

@@ -20,6 +20,8 @@ for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))');
   if node -e 'const a=require("./core/app").loadApp(process.argv[1]); process.exit((a.schedule||[]).includes(process.argv[2])?0:1)' "$app" "$DAY"; then
     echo "--- $app"
     node bin/factory.js release "$app"
+    # Карта болей читателя — раз в 90 дней (на язык дня); не построилась — статья пишется без неё.
+    node bin/factory.js painmap "$app" --if-stale
     node bin/factory.js article "$app"
   fi
 done

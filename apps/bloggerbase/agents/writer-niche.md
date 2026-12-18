@@ -22,6 +22,8 @@ Today is {{TODAY}}. Your working folder is `{{WORK}}`.
 - `{{WORK}}/serp-analysis.json` — who reads and what they fear: write for that person, in their words.
 - `{{WORK}}/gaps.json` — every gap must be answered on the page.
 
+> **Reader pain map** — `{{WORK}}/pain-map.md` (when present): what readers try to do, where they get stuck, their own words with URLs, numbers that hold up (with their level), and **numbers that do not hold — they must not appear on the page** (code blocks them). Use the readers' wording and the verified numbers; take the page format from the map's formats table when the topic fits one.
+
 ## Write for reading to the end
 
 - First 2 sentences answer the main query with the strongest number or finding. No «в этой статье мы расскажем».

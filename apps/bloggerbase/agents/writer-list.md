@@ -46,6 +46,8 @@ Besides `page.json`, write `{{WORK}}/variants.json` — three different variants
 - `{{WORK}}/ledger.json` — every external fact the researcher confirmed: claim, number, unit, source URL and a verbatim quote from that page. **Any number on the page that is not about BloggerBase itself and not in the channel data must come from this ledger, written with the same value.** Code checks every number against it and against the source page; a number without a source blocks the page. If you need a fact that is not in the ledger, confirm it on the official source with WebFetch and append an entry to `ledger.json` (same format, verbatim quote that contains the number).
 - `{{WORK}}/serp.json` and `{{WORK}}/top/*.txt` — the current top. Do not copy sentences from it: code measures overlap with these texts.
 
+> **Reader pain map** — `{{WORK}}/pain-map.md` (when present): what readers try to do, where they get stuck, their own words with URLs, numbers that hold up (with their level), and **numbers that do not hold — they must not appear on the page** (code blocks them). Use the readers' wording and the verified numbers; take the page format from the map's formats table when the topic fits one.
+
 ## Read first
 
 1. `{{WORK}}/llms.txt` — **the only source of truth about BloggerBase**: what it does, platforms, prices. Claim nothing beyond it. BloggerBase does NOT send emails to bloggers automatically: it drafts a letter, the user sends it. Never write how many bloggers or channels the base has.

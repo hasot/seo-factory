@@ -162,3 +162,14 @@ test('applyStrategy keeps the strategist lane A/B on the topic', () => {
   assert.equal(t.find((x) => x.id === 'a').lane, 'B');
   assert.equal(t.find((x) => x.id === 'b').lane, undefined);
 });
+
+test('applyStrategy keeps the format from the pain map', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const topics = require('../core/topics');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cf-fmt-')), 'topics.json');
+  fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'a', status: 'proposed' }] }));
+  topics.applyStrategy(f, [{ id: 'a', priority: 5, action: 'new', format: 'Калькулятор цены' }]);
+  assert.equal(topics.load(f).topics[0].format, 'Калькулятор цены');
+});

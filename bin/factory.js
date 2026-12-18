@@ -8,6 +8,7 @@ const USAGE = `usage: factory <command> [args]
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
+  painmap <app> [--locale xx] [--if-stale]  карта болей читателя (раз в 90 дней): боли, цитаты, цифры, форматы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
   article <app> [--topic <id>] [--dry] [--resume <папка>]  статья по следующей теме → черновик (--resume: продолжить прогон)
@@ -97,6 +98,27 @@ const commands = {
     console.log(`Карта: ${require('path').join(require('../core/project').dir(name), 'project-map.md')}`);
   },
 
+  async painmap([name, ...rest]) {
+    const app = lazy.app().loadApp(name);
+    const pm = require('../core/painmap');
+    const locale = flag(rest, '--locale') || (app.locales && app.locales.length > 1 ? require('../core/pace').localeFor(app) : 'ru');
+    if (rest.includes('--if-stale') && !pm.stale(name, locale)) {
+      console.log(`${name} (${locale}): карта болей свежая`);
+      return 0;
+    }
+    const L = (app.LANG && app.LANG[locale]) || null;
+    const vars = L ? { LANG: L.name, MARKET: L.market } : { LANG: 'русский', MARKET: 'Россия' };
+    const r = await pm.build(app, { locale, vars });
+    if (r.ok) {
+      console.log(`${name} (${locale}): карта болей готова — ${require('path').join(r.dir, 'pain-map.md')}`);
+      return 0;
+    }
+    const msg = `${name} (${locale}): карта болей не прошла проверку — ${r.problems.slice(0, 5).join('; ')}`;
+    console.error(`${msg}\nЧерновик: ${r.dir}`);
+    await require('../core/notify').tg(`🗺 ${msg}`);
+    return 1;
+  },
+
   async performance([name]) {
     const app = lazy.app().loadApp(name);
     const { rows, file } = await require('../core/performance').collect(app);
@@ -169,6 +191,7 @@ const commands = {
       } catch {
         /* без llms.txt */
       }
+      require('../core/painmap').attach(name, locale || 'ru', work);
       const r = await runAppAgent(app, 'strategist', work, langVars);
       const f = path.join(work, 'strategy.json');
       if (r.ok && require('fs').existsSync(f)) lazy.topics().applyStrategy(topicsFile(name), JSON.parse(require('fs').readFileSync(f, 'utf8')));
@@ -282,8 +305,10 @@ const commands = {
     console.log(`Отклонено: ${await lazy.drafts().reject(app, id, why.join(' '))}`);
   },
 
-  async check([target, name = 'bloggerbase']) {
+  async check([target, appName]) {
     const dir = target.endsWith('.json') ? path.dirname(path.resolve(target)) : path.resolve(target);
+    // Приложение — из аргумента или из пути папки статьи (…/work/bordy/…): редактор Bordy зовёт check без имени.
+    const name = appName || (dir.split(path.sep).includes('bordy') ? 'bordy' : 'bloggerbase');
     const app = lazy.app().loadApp(name);
     const read = (n, fb) => (fs.existsSync(path.join(dir, n)) ? JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')) : fb);
     const { runChecks, formatReport } = require('../core/checks');
@@ -294,16 +319,22 @@ const commands = {
     const existing = read('existing.json', []);
     const ledger = read('ledger.json', []);
     const niche = page.kind === 'niche';
+    const topic = read('topic.json', {});
+    const bordy = name === 'bordy';
+    const locale = topic.locale || 'ru';
     const ctx = {
-      app, page, input, ledger, existing,
+      app, page, input, ledger, existing, llms, topic, locale,
+      painMap: read('pain-map.json', null),
       brief: read('brief.json', {}),
       serp: read('serp.json', {}),
       sources: await verifyLedger(ledger),
-      facts: app.factsFrom ? app.factsFrom(llms, input) : { numbers: [], forbidden: [] },
-      existingUrls: new Set(existing.map((p) => `/blog/${p.slug}`)),
-      allowedPaths: [/^\/(reklama-u-blogerov|tseny-na-reklamu-u-blogerov|skolko-stoit-bloger|blogers|offer|blog)(\/[a-z0-9-]*)?$/, /^\/blogger\//],
+      facts: app.factsFrom ? app.factsFrom(llms, bordy ? locale : input) : { numbers: [], forbidden: [] },
+      existingUrls: new Set(existing.flatMap((p) => (p.url ? [p.url, p.url.replace(/\/$/, '')] : [`/blog/${p.slug}`]))),
+      allowedPaths: bordy
+        ? [/^\/((ru|es|de|fr)\/)?[a-z0-9-]*\/?$/]
+        : [/^\/(reklama-u-blogerov|tseny-na-reklamu-u-blogerov|skolko-stoit-bloger|blogers|offer|blog)(\/[a-z0-9-]*)?$/, /^\/blogger\//],
       flat: niche,
-      limits: { ...app.limits, minWords: niche ? 450 : app.limits.minWords },
+      limits: niche ? { ...app.limits, minWords: 450, maxWords: 2000, maxWordsFloor: 1200 } : app.limits,
       slug: page.slug,
     };
     const report = runChecks(app.toArticle(dir), ctx, [...require('../core/checks/all'), ...(app.checks || [])]);

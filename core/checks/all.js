@@ -10,4 +10,5 @@ module.exports = [
   ...require('./typo').checks,
   ...require('./readability').checks,
   require('../project').rulesCheck,
+  require('../painmap').bannedNumbers,
 ];

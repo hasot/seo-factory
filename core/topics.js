@@ -64,6 +64,8 @@ function applyStrategy(file, strategy) {
     t.priority = Number(s.priority) || null;
     // Линия (seo-machine): A — продукт честный следующий шаг читателя, B — страница зарабатывает доверие без продажи.
     if (/^[AB]$/i.test(String(s.lane || '').trim())) t.lane = String(s.lane).trim().toUpperCase();
+    // Формат из карты болей: какой тип страницы отвечает на боль читателя (калькулятор, чек-лист, сравнение…).
+    if (s.format) t.format = String(s.format);
     t.strategy = { action: s.action || null, value: s.value || '', difficulty: s.difficulty ?? null, why: s.why || '' };
   }
   save(file, data);
