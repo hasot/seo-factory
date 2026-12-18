@@ -153,3 +153,17 @@ test('publisher-named: comparing our product with rivals needs «we make it»', 
   assert.deepEqual(run('publisher-named', page({ lead: 'Bordy и Flighty показывают гейт. Мы делаем Bordy, учитывайте это.' }), ctx({ app })), []);
   assert.deepEqual(run('publisher-named', page({ lead: 'Flighty показывает гейт.' }), ctx({ app })), []);
 });
+
+test('length-vs-top: above the word cap blocks; cap = 1.5× top median within the site floor and ceiling', () => {
+  const { wordCap } = require('../core/checks/seo');
+  const L = { minWords: 1, maxWords: 3000, maxWordsFloor: 1500 };
+  assert.equal(wordCap(L, 2804), 3000);
+  assert.equal(wordCap(L, 1200), 1800);
+  assert.equal(wordCap(L, 400), 1500);
+  assert.equal(wordCap(L, 0), 3000);
+  assert.equal(wordCap({ minWords: 1 }, 1000), null);
+  const long = page({ blocks: [...base.blocks, { t: 'p', text: filler(200) }] });
+  const f = run('length-vs-top', long, ctx({ serp: { medianWords: 0, texts: [] }, limits: { minWords: 1, maxWords: 100 } }));
+  assert.equal(f[0].severity, 'block');
+  assert.match(f[0].message, /потолок 100/);
+});

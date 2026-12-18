@@ -36,6 +36,7 @@ Today is {{TODAY}}. Your working folder is `{{WORK}}` (it is also the current di
 - **Gap / group not covered**: add a short, concrete paragraph or an FAQ answer that closes it, using only confirmed facts.
 - **Query placement, title, description, FAQ, table, links**: fix within the limits named in the report.
 - **Water**: remove sentences that say nothing — an intro that restates the title, a conclusion that restates the page.
+- **Length cap: {{MAX_WORDS}} words** (code blocks more). When a reviewer asks to add something, make room by cutting repeats and water elsewhere: the page must not grow past the cap.
 - Keep: Russian typography («ёлочки», —), plain text with only `**bold**` and `[label](url)`, no emoji, no HTML.
 
 To re-run the checks yourself: `{{FACTORY}} check {{WORK}}` (prints the report).

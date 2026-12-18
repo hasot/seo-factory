@@ -5,6 +5,14 @@ const { stemSet, coverage, hasQuery, countQuery } = require('./util');
 
 const main = (ctx) => (ctx.brief && ctx.brief.mainQuery) || '';
 
+// Потолок объёма: полторы медианы топа, но не меньше пола (короткий топ не душит тему) и не больше жёсткого
+// потолка сайта. Правки «добавить раздел» раздували статьи до 4–5 тыс. слов — длиннее не значит полезнее.
+function wordCap(limits, medianWords) {
+  if (!limits || !limits.maxWords) return null;
+  const floor = limits.maxWordsFloor || limits.maxWords;
+  return medianWords ? Math.min(limits.maxWords, Math.max(floor, Math.round(1.5 * medianWords))) : limits.maxWords;
+}
+
 const placement = {
   id: 'main-query-placement',
   group: 'query',
@@ -96,6 +104,8 @@ const length = {
     // полезнее (seo-machine: длина — никогда не правка), а раздувает текст.
     const floor = (ctx.limits || ctx.app.limits).minWords;
     if (wc < floor) return [{ severity: 'block', where: 'объём', message: `${wc} слов, минимум сайта ${floor}` }];
+    const cap = wordCap(ctx.limits || ctx.app.limits, med);
+    if (cap && wc > cap) return [{ severity: 'block', where: 'объём', message: `${wc} слов, потолок ${cap}${med ? ` (полторы медианы топа ${med}, в пределах сайта)` : ''} — сократить на ${wc - cap}: убрать повторы, слить похожие разделы, вырезать воду; факты и ответы на вопросы читателя оставить` }];
     if (med && wc < 0.6 * med) return [{ severity: 'warn', where: 'объём', message: `${wc} слов при медиане топа ${med} — проверить, все ли вопросы читателя закрыты (не добивать водой)` }];
     if (med && wc > 2 * med) return [{ severity: 'warn', where: 'объём', message: `${wc} слов — вдвое больше топа (${med}): нет ли воды?` }];
     return [];
@@ -136,4 +146,4 @@ const imagesAlt = {
   },
 };
 
-module.exports = { checks: [placement, groups, gaps, stuffing, titleDesc, headings, length, uniqueness, imagesAlt] };
+module.exports = { wordCap, checks: [placement, groups, gaps, stuffing, titleDesc, headings, length, uniqueness, imagesAlt] };

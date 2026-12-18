@@ -80,7 +80,7 @@ The topic was chosen because people search for it. Write for those searches:
 - For a blogger-audience topic (`audience: blogger`): BloggerBase does not buy or sell ads for bloggers. Its honest role is that advertisers find channels in its catalogue and write to them directly — present it that way and do not imply payouts.
 - Around the list: a short «Коротко» `ul` right after the lead, `h2` sections with practical advice (how to choose, what to check, mistakes), a comparison `table` (3–5 columns, one row per service), 3–5 `faq` entries answering real search questions.
 - Voice: an editor of a publication about advertising with bloggers. Plain, direct, short paragraphs (2–4 sentences), a bit of dry humour. No «в современном мире», no keyword stuffing, no filler.
-- At least 900 words of prose (lead, paragraphs, lists, tool texts, FAQ). The server rejects less than 700.
+- 900 to {{MAX_WORDS}} words of prose (lead, paragraphs, lists, tool texts, FAQ). The server rejects less than 700; the factory blocks more than {{MAX_WORDS}}. Longer is not better: cut repeats before adding anything.
 - Text markup: plain text, only `**bold**` and `[label](url)` with `https://` or `/path`. No HTML, no emoji. Russian typography («ёлочки», — тире).
 - `title` 40–80 characters with the main query near the start (year only if time-sensitive). `seoTitle` 30–60 characters (the search snippet cuts the rest; put the main wording first), a different wording from `title`. `seoDescription` 100–160 characters, concrete. `section` = the topic's `section`.
 

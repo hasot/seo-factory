@@ -304,7 +304,8 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
     const serp = resume && fs.existsSync(path.join(workDir, 'serp.json'))
       ? { ...readJson(workDir, 'serp.json', {}), texts: fs.existsSync(path.join(workDir, 'top')) ? fs.readdirSync(path.join(workDir, 'top')).map((f) => fs.readFileSync(path.join(workDir, 'top', f), 'utf8').split('Текст:\n')[1] || '') : [] }
       : await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
-    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
+    const cap = require('./checks/seo').wordCap(base.limits || app.limits, serp.medianWords);
+    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', MAX_WORDS: cap ? String(cap) : 'без потолка', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
 
     let report;
     let rounds = 0;

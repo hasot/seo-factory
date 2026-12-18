@@ -137,7 +137,7 @@ async function prepare(topic, workDir) {
     locale,
     today: state.today(),
     flat: false,
-    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450 },
+    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450, maxWords: 2000, maxWordsFloor: 1200 },
     vars: { ID: id, HUB: topic.hub || 'guides', APP_STORE: APP_STORE[locale] || APP_STORE.en, REPO: dir, LOCALE: locale, LANG: L.name, MARKET: L.market },
   };
 }
@@ -241,7 +241,8 @@ module.exports = {
   // Неделя: en ×2, ru ×2, es/de/fr ×1 — одна статья в день на сайт.
   localeWeights: { en: 2, ru: 2, es: 1, de: 1, fr: 1 },
   // Сниппет (seo-machine): title 30–60, описание до 160; сайт пускает до 75/180, но поиск это обрезает.
-  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450 },
+  // Объём: не больше полутора медиан топа, в пределах 1 200–2 000 слов.
+  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450, maxWords: 2000, maxWordsFloor: 1200 },
   mode: 'draft',
   // Одна статья в день; автопилот — как у BloggerBase, неделю.
   schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],

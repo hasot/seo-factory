@@ -73,7 +73,7 @@ async function prepare(topic, workDir, { api = apiDefault() } = {}) {
     slug: topic.kind === 'niche' ? (input && input.slug) : (topic.slug || topic.id),
     today: state.today(),
     flat: topic.kind === 'niche',
-    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: topic.kind === 'niche' ? 450 : 900 },
+    limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: topic.kind === 'niche' ? 450 : 900, maxWords: topic.kind === 'niche' ? 2000 : 3000, maxWordsFloor: topic.kind === 'niche' ? 1200 : 1500 },
     vars: {
       SLUG: topic.kind === 'niche' ? (input && input.slug) || '' : topic.slug || topic.id,
       CATEGORY: (input && input.category) || topic.category || '',
@@ -184,7 +184,8 @@ module.exports = {
   site: SITE,
   locales: ['ru'],
   // Сниппет (seo-machine): title 30–60 символов, описание 70–160 (у нас строже — от 100).
-  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 900 },
+  // Объём: не больше полутора медиан топа, в пределах 1 500–3 000 слов (core/checks/seo.js, wordCap).
+  limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 900, maxWords: 3000, maxWordsFloor: 1500 },
   mode: 'draft',
   // Одна статья в день — пишем и публикуем, чтобы не попасть под фильтры за поток страниц.
   schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
