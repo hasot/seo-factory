@@ -25,6 +25,16 @@ function topicsFileOf(app) {
 async function approve(app, id) {
   const d = dirOf(app.name, id);
   if (!fs.existsSync(path.join(d, 'page.json'))) throw new Error(`нет черновика ${id}`);
+  const report = readJson(path.join(d, 'report.json'), null);
+  const panel = readJson(path.join(d, 'panel.json'), null);
+  if (!report || report.ok !== true || (report.blocks || []).length || !panel || panel.gate?.pass !== true) {
+    throw new Error('Публикация заблокирована: черновик не прошёл проверки кода и панель');
+  }
+  if (!panel.contentHash || panel.contentHash !== require('./readiness').contentHash(d)) {
+    throw new Error('Публикация заблокирована: после проверки текст изменился или проверка устарела; повторите ревью');
+  }
+  const validation = await app.validate(d);
+  if (!validation.ok) throw new Error(`Публикация заблокирована: ${validation.errors.join('; ')}`);
   const url = await app.publish(d);
   const topic = readJson(path.join(d, 'topic.json'), null);
   if (topic && topic.id) {

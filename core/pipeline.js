@@ -232,7 +232,7 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
       const merged = panelLib.merge(all);
       const md = [formatReport(report), '', panelLib.formatPanel(all, responses, merged.conflicts), '', gate.pass ? '**Ворота: пройдено.**' : `**Ворота не пройдены:**\n${gate.reasons.map((r) => `- ${r}`).join('\n')}`, notes.length ? `\nЗаметки оркестратора:\n${notes.map((n) => `- ${n}`).join('\n')}` : ''].join('\n');
       fs.writeFileSync(path.join(workDir, 'report.md'), md);
-      fs.writeFileSync(path.join(workDir, 'panel.json'), JSON.stringify({ round, gate, reviews: all, conflicts: merged.conflicts, variant }, null, 2));
+      fs.writeFileSync(path.join(workDir, 'panel.json'), JSON.stringify({ round, gate, contentHash: require('./readiness').contentHash(workDir), reviews: all, conflicts: merged.conflicts, variant }, null, 2));
       if (gate.pass) break;
       // Не прошла ворота за maxRounds правок — черновик человеку, не отбраковка. Кругов мало намеренно (seo-machine:
       // «две правки, потом стоп»): бесконечные правки раздувают текст, а слабую статью не спасают.

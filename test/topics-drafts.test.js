@@ -50,11 +50,12 @@ test('drafts: list, approve publishes and marks topic, reject moves to rejected'
     fs.mkdirSync(d, { recursive: true });
     fs.writeFileSync(path.join(d, 'page.json'), JSON.stringify({ title: `T ${id}` }));
     fs.writeFileSync(path.join(d, 'topic.json'), JSON.stringify({ id: id.slice(11) }));
-    fs.writeFileSync(path.join(d, 'report.json'), JSON.stringify({ passed: 30, total: 31, warns: [] }));
+    fs.writeFileSync(path.join(d, 'report.json'), JSON.stringify({ ok: true, blocks: [], passed: 30, total: 30, warns: [] }));
   }
+  for (const draft of drafts.list('fake')) fs.writeFileSync(path.join(draft.dir, 'panel.json'), JSON.stringify({ gate: { pass: true }, contentHash: require('../core/readiness').contentHash(draft.dir) }));
   assert.equal(drafts.list('fake').length, 2);
   const published = [];
-  const app = { name: 'fake', publish: async (dir) => (published.push(dir), 'https://x/blog/t1'), topicsFile: f };
+  const app = { name: 'fake', validate: async () => ({ ok: true }), publish: async (dir) => (published.push(dir), 'https://x/blog/t1'), topicsFile: f };
   const url = await drafts.approve(app, '2026-12-17-t1');
   assert.equal(url, 'https://x/blog/t1');
   assert.equal(topics.load(f).topics[0].status, 'published');

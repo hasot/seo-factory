@@ -5,6 +5,7 @@ const path = require('path');
 
 const USAGE = `usage: factory <command> [args]
 
+  init <app> <https://site>             создать завод для нового проекта
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
@@ -84,6 +85,10 @@ async function publishAndAnnounce(app, id, announceNow) {
 }
 
 const commands = {
+  async init([name, site]) {
+    console.log(require('../core/scaffold').create(name, site));
+    return 0;
+  },
   async wordstat([phrase]) {
     console.log(JSON.stringify(await require('../core/wordstat').top(phrase), null, 2));
   },
@@ -269,7 +274,7 @@ const commands = {
       pace.markWritten(app, lazy.state().today(), topic.id);
     }
     // Автопилот: статья прошла все ворота → публикация без одобрения (одна в день, сверх — очередь).
-    if (r.status === 'draft' && pace.autopilot(app)) {
+    if (r.status === 'draft' && !rest.includes('--draft-only') && pace.autopilot(app)) {
       const p = await pace.approve(app, r.draftId, { publishNow: (x) => publishAndAnnounce(app, x, false) });
       if (p.status === 'queued') await require('../core/notify').tg(`🕐 ${name}: автопилот — статья выйдет ${p.date} (одна в день)`);
     }
