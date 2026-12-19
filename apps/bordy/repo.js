@@ -117,7 +117,9 @@ async function publish(file, topic, imgDir) {
   placeFiles(file, imgDir);
   const rel = [`content/${file.kind}/${file.id}.json`, `assets/articles/${file.id}`];
   git('add', ...rel);
-  git('commit', '-q', '-m', `content: ${file.id} (${Object.keys(file.locales).join(', ')}) — контент-завод`, '--', ...rel);
+  if (git('diff', '--cached', '--name-only', '--', ...rel).trim()) {
+    git('commit', '-q', '-m', `content: ${file.id} (${Object.keys(file.locales).join(', ')}) — контент-завод`, '--', ...rel);
+  }
   git('fetch', '-q', REMOTE, 'HEAD');
   try {
     git('rebase', '-q', 'FETCH_HEAD');
@@ -130,9 +132,9 @@ async function publish(file, topic, imgDir) {
     throw new Error(`${file.id} не встаёт поверх сервера — нужна ручная сверка`);
   }
   const bundle = path.join(state.dir('bordy'), 'landing.bundle');
-  git('bundle', 'create', bundle, 'main');
+  git('bundle', 'create', bundle, 'HEAD');
   execFileSync('scp', ['-q', bundle, `${SERVER}:/root/landing.bundle`]);
-  execFileSync('ssh', [SERVER, 'cd /root/bordy-landing && git pull -q /root/landing.bundle main && docker compose up -d --build 2>&1 | tail -2'], { encoding: 'utf8' });
+  execFileSync('ssh', [SERVER, 'cd /root/bordy-landing && git pull -q /root/landing.bundle HEAD && docker compose up -d --build'], { encoding: 'utf8' });
   const locale = Object.keys(file.locales)[0];
   const url = `${ORIGIN}${locale === 'en' ? '' : `/${locale}`}/${file.locales[locale].slug}/`;
   if (!(await check200(url))) throw new Error(`${url} не отвечает 200 после выкатки`);
