@@ -93,4 +93,16 @@ const priceTool = {
   },
 };
 
-module.exports = [notFirst, honestCons, priceSourced, channelsAlive, priceTool];
+// Те же ограничения CMS проверяются до отправки и доступны редактору через factory check.
+const cmsLengths = {
+  id: 'bb-cms-lengths', group: 'app',
+  run(a, ctx) {
+    const out = [];
+    for (const [i, block] of (ctx.page?.blocks || []).entries()) {
+      if (typeof block.caption === 'string' && block.caption.length > 200) out.push({ severity: 'block', where: `blocks[${i}].caption`, message: `подпись длиннее 200 символов (${block.caption.length})` });
+      if (block.t === 'tool' && String(block.text || '').length < 80) out.push({ severity: 'block', where: `blocks[${i}].text`, message: 'описание сервиса короче 80 символов' });
+    }
+    return out;
+  },
+};
+module.exports = [notFirst, honestCons, priceSourced, channelsAlive, priceTool, cmsLengths];
