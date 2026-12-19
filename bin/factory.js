@@ -343,7 +343,9 @@ const commands = {
     const locale = topic.locale || 'ru';
     const ctx = {
       app, page, input, ledger, existing, llms, topic, locale,
-      painMap: read('pain-map.json', null),
+      painMap: read('pain-map.json', null) || require('../core/painmap').read(name, locale),
+      ledgerAtResearch: read('ledger.research.json', []),
+      project: read('project-map.json', null),
       brief: read('brief.json', {}),
       serp: read('serp.json', {}),
       sources: await verifyLedger(ledger),

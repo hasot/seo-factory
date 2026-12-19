@@ -53,10 +53,12 @@ function gate(reviews, report, thresholds = { reader: 8 }, rubric = null) {
   const byAgent = (id) => reviews.find((r) => r.agent === id);
   for (const [id, min] of Object.entries(thresholds)) {
     const r = byAgent(id);
+    if (!r || !Number.isFinite(r.score)) reasons.push(`${id}: нет оценки обязательного оценщика`);
     if (r && r.score != null && r.score < min) reasons.push(`${id}: оценка ${r.score}/10, нужно ≥ ${min}`);
   }
   // Рубрика полезности (seo-machine): сумма ≥ min и ни одной оси с нулём — нулевую ось не перекрыть высокими остальными.
   const ra = rubric && byAgent(rubric.agent);
+  if (rubric && !ra) reasons.push(`${rubric.agent}: нет обязательной рубрики полезности`);
   if (ra && ra.verdict !== 'error') {
     if (!ra.rubric) reasons.push(`${rubric.agent}: нет рубрики полезности`);
     else {

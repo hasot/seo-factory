@@ -79,3 +79,8 @@ test('gate: auditor rubric needs ≥ 6 of 8 and no zero axis', () => {
   // Оценка аудитора 7/10 больше не закрывает ворота — решает рубрика.
   assert.equal(panel.gate([rev('auditor', { score: 7 }), rev('reader')], okReport, { reader: 8 }, R).pass, true);
 });
+
+ test('gate refuses missing required reader or auditor', () => {
+  assert.equal(panel.gate([], okReport, { reader: 8 }, { agent: 'auditor', min: 6 }).pass, false);
+  assert.equal(panel.gate([rev('reader', { score: null })], okReport, { reader: 8 }).pass, false);
+});
