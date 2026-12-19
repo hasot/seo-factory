@@ -213,3 +213,16 @@ test('bb-price-tool-link (higher): elsewhere the link must sit at the first pric
   assert.deepEqual(run('bb-price-tool-link', app.toArticle(workWith(page(2))), c(page(2))), []);
   assert.equal(run('bb-price-tool-link', app.toArticle(workWith(page(4))), c(page(4)))[0].severity, 'block');
 });
+
+test('prepare excludes only its own saved draft, never a published duplicate', async () => {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'bb-resume-'));
+  const state = require('../../../core/state');
+  const own = path.join(state.dir('drafts', 'bloggerbase'), 'resume-test');
+  fs.mkdirSync(own, { recursive: true });
+  fs.writeFileSync(path.join(own, 'topic.json'), JSON.stringify({ id: 'resume-topic' }));
+  fs.writeFileSync(path.join(own, 'site.json'), JSON.stringify({ id: 'server-id', slug: 'resume-topic' }));
+  for (const status of ['draft', 'published']) {
+    const ctx = await app.prepare({ id: 'resume-topic', kind: 'list' }, work, { api: { text: async () => '', get: async () => [{ slug: 'resume-topic', status }] } });
+    assert.equal(ctx.existing.length, status === 'draft' ? 0 : 1);
+  }
+});

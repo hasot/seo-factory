@@ -52,7 +52,15 @@ async function prepare(topic, workDir, { api = apiDefault() } = {}) {
   fs.copyFileSync(path.join(__dirname, 'services.md'), path.join(workDir, 'services.md'));
   const llms = await api.text(`${SITE}/llms.txt`);
   fs.writeFileSync(path.join(workDir, 'llms.txt'), llms);
-  const existing = await api.get('/admin/blog/existing');
+  const allExisting = await api.get('/admin/blog/existing');
+  // Возобновление собственного серверного черновика не создаёт вторую страницу.
+  const draftRoot = state.dir('drafts', 'bloggerbase');
+  const ownDraft = fs.readdirSync(draftRoot).some(id => {
+    const savedTopic = readJson(path.join(draftRoot, id), 'topic.json', {});
+    const site = readJson(path.join(draftRoot, id), 'site.json', {});
+    return savedTopic.id === topic.id && site.id && site.slug === (topic.slug || topic.id);
+  });
+  const existing = allExisting.filter(p => !(ownDraft && p.status === 'draft' && p.slug === (topic.slug || topic.id)));
   fs.writeFileSync(path.join(workDir, 'existing.json'), JSON.stringify(existing, null, 2));
   let input = null;
   if (topic.kind === 'niche') {
