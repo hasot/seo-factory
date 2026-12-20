@@ -204,6 +204,7 @@ module.exports = {
   gscSite: 'sc-domain:blogger-base.ru',
   // Анализ проекта: карта сайта → какая страница какую задачу закрывает (core/project.js, агент project-analyst).
   project: {
+    customerStrategy: true,
     sitemap: `${SITE}/sitemap.xml`,
     llms: true,
     skip: [/^\/blogger\//, /^\/(privacy|terms|refunds|contacts|redaktsiya)$/],
@@ -223,6 +224,8 @@ module.exports = {
   // Отдел агентов: прогоняется для каждой статьи (см. docs/design.md, «Отдел агентов»).
   agentsDir: path.join(__dirname, 'agents'),
   pipeline: {
+    competitorAnalysis: false,
+    topicDecision: true,
     pre: ['serp-analyst', 'competition-analyst', 'gap-analyst', 'info-gain', 'researcher', 'architect'],
     writer: 'writer',
     judge: 'headline-judge',

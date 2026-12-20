@@ -180,12 +180,26 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
   try {
     // Продолжение прогона: агент, чей вывод уже есть, не запускается заново.
     const done = (id) => resume && get(id).output && fs.existsSync(path.join(workDir, get(id).output));
-    for (const id of P.pre) {
-      if (done(id)) continue;
+    const analyzeCompetitors = P.competitorAnalysis !== false;
+    const pre = analyzeCompetitors ? P.pre : P.pre.filter(id => !['serp-analyst', 'competition-analyst', 'gap-analyst'].includes(id));
+    if (analyzeCompetitors && P.topicDecision && !P.pre.includes('competition-analyst')) return reject('нет этапа решения по конкурентам');
+    for (const id of pre) {
+      if (done(id)) {
+        if (P.topicDecision && id === 'competition-analyst') {
+          const decision = require('./topic-planning').writingDecision(workDir);
+          if (!decision.ok) return reject(decision.reason);
+        }
+        continue;
+      }
       const [r] = await run([id]);
       if (!r.ok) {
         if (get(id).required) return reject(`${id}: ${r.reason}`);
         notes.push(`${id} не справился: ${r.reason}`);
+      }
+      if (P.topicDecision && id === 'competition-analyst') {
+        if (!r.ok) return reject(`анализ конкурентов: ${r.reason}`);
+        const decision = require('./topic-planning').writingDecision(workDir);
+        if (!decision.ok) return reject(decision.reason);
       }
     }
     if (fs.existsSync(path.join(workDir, 'ledger.json'))) fs.copyFileSync(path.join(workDir, 'ledger.json'), path.join(workDir, 'ledger.research.json'));
@@ -303,7 +317,13 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
     }
     // Карта болей читателя (если построена): слова читателей и цифры, которых на странице быть не должно.
     base.painMap = require('./painmap').attach(app.name, base.locale || 'ru', workDir);
-    const serp = resume && fs.existsSync(path.join(workDir, 'serp.json'))
+    const customerPlan = require('./customer-strategy');
+    const customerProblems = customerPlan.planProblems(topic, project);
+    if (customerProblems.length) return finish('needs-human', { reason: `путь клиента: ${customerProblems.join('; ')}` });
+    customerPlan.attach(topic, project, workDir);
+    const serp = app.pipeline?.competitorAnalysis === false
+      ? require('./topic-planning').skipCompetitors(workDir, query)
+      : resume && fs.existsSync(path.join(workDir, 'serp.json'))
       ? { ...readJson(workDir, 'serp.json', {}), texts: fs.existsSync(path.join(workDir, 'top')) ? fs.readdirSync(path.join(workDir, 'top')).map((f) => fs.readFileSync(path.join(workDir, 'top', f), 'utf8').split('Текст:\n')[1] || '') : [] }
       : await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
     const cap = require('./checks/seo').wordCap(base.limits || app.limits, serp.medianWords);

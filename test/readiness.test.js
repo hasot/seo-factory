@@ -29,3 +29,12 @@ test('init creates independent project and refuses overwrite and path traversal'
   assert.throws(() => create('example', 'https://example.com', root), /существует/);
   assert.throws(() => create('../escape', 'https://example.com', root));
 });
+
+test('changing the customer, offer or article plan invalidates the review stamp', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-customer-stamp-'));
+  for (const name of ['topic.json', 'project-map.json', 'customer-brief.json']) {
+    const before = contentHash(dir);
+    fs.writeFileSync(path.join(dir, name), JSON.stringify({ changed: name }));
+    assert.notEqual(contentHash(dir), before, name);
+  }
+});

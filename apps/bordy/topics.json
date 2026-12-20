@@ -670,7 +670,7 @@
       "quickWinPosition": null,
       "impressions": 0,
       "gscPage": null,
-      "status": "drafted",
+      "status": "published",
       "addedAt": "2026-12-17",
       "trend": {
         "lastAvg": 66,
@@ -2258,7 +2258,7 @@
       "quickWinPosition": null,
       "impressions": 0,
       "gscPage": null,
-      "status": "proposed",
+      "status": "approved",
       "addedAt": "2026-12-17",
       "priority": 10,
       "strategy": {
@@ -2266,7 +2266,8 @@
         "value": "очень высокая — коммерческий интент «приложение для отслеживания рейсов», прямой вход в установку",
         "difficulty": 7,
         "why": "Подборка приложений (Bordy, Flighty, Flightradar24, FlightAware, приложения Iberia/Avianca) с честным «что бесплатно» — у нас нет такой es-страницы, а versus-страницы лишь сравнивают попарно."
-      }
+      },
+      "approvedBy": "autopilot"
     },
     {
       "id": "es-vuelo-cancelado-que-hacer",

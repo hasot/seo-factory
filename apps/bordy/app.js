@@ -252,6 +252,8 @@ module.exports = {
   seeds: (locale = 'ru') => require('./seeds.json').seeds[locale] || [],
   agentsDir: path.join(__dirname, 'agents'),
   pipeline: {
+    competitorAnalysis: false,
+    topicDecision: true,
     pre: ['serp-analyst', 'competition-analyst', 'gap-analyst', 'info-gain', 'researcher', 'architect'],
     writer: 'writer',
     judge: 'headline-judge',
@@ -269,6 +271,7 @@ module.exports = {
     maxSessions: 40,
   },
   project: {
+    customerStrategy: true,
     sitemap: `${SITE}/sitemap.xml`,
     llms: true,
     skip: [/^\/(privacy|terms|support)(\.html)?$/],

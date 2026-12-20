@@ -188,3 +188,49 @@ test('non-Russian articles take competitors from DuckDuckGo of their market and 
   assert.equal(s.yandex.results[0].url, 'https://example.de/a');
   assert.deepEqual(s.google.questions, ['Wann gibt es Entschädigung?']);
 });
+
+test('competition verdict stops research, writing and draft saving; resume cannot bypass it', async () => {
+  const log = [];
+  const app = fakeApp(log);
+  app.agentsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-decision-dept-'));
+  fs.cpSync(DEPT, app.agentsDir, { recursive: true });
+  fs.writeFileSync(path.join(app.agentsDir, 'competition-analyst.md'), '---\nid: competition-analyst\nstage: pre\noutput: competition.json\ntools: Read, Write\n---\nAnalyze\n');
+  app.pipeline.pre.unshift('competition-analyst');
+  app.pipeline.topicDecision = true;
+  const d = deps(log);
+  const run = d.runRole;
+  d.runRole = async opts => {
+    if (opts.role === 'competition-analyst') {
+      log.push(opts.role);
+      fs.writeFileSync(path.join(opts.workDir, 'competition.json'), JSON.stringify({ decision: { action: 'defer', reason: 'Нет полезного отличия для клиента' } }));
+      return { ok: true };
+    }
+    return run(opts);
+  };
+  const topic = { ...TOPIC, id: 'decision-stop' };
+  const result = await runArticle(app, topic, { deps: d });
+  assert.equal(result.status, 'rejected');
+  assert.match(result.reason, /defer/);
+  assert.ok(!log.includes('researcher') && !log.includes('writer') && !log.includes('draft'));
+  const resumed = await runArticle(app, topic, { deps: d, resume: result.dir });
+  assert.equal(resumed.status, 'rejected');
+  assert.equal(log.filter(x => x === 'competition-analyst').length, 1);
+  assert.ok(!log.includes('writer'));
+});
+
+test('competitor analysis can be disabled: no SERP requests or competitor agents, article still completes', async () => {
+  const log = [];
+  const app = fakeApp(log);
+  app.pipeline.competitorAnalysis = false;
+  app.pipeline.topicDecision = true;
+  app.pipeline.pre = ['serp-analyst', 'competition-analyst', 'gap-analyst', 'researcher'];
+  const d = deps(log, { serpThrows: new Error('SERP must not be called') });
+  const result = await runArticle(app, { ...TOPIC, id: 'without-competitors' }, { dry: true, deps: d });
+  assert.equal(result.status, 'dry');
+  assert.ok(log.includes('researcher') && log.includes('writer'));
+  assert.ok(!log.some(x => ['serp-analyst', 'competition-analyst', 'gap-analyst'].includes(x)));
+  const serp = JSON.parse(fs.readFileSync(path.join(result.dir, 'serp.json')));
+  assert.ok(serp.skipped);
+  assert.deepEqual(serp.texts, []);
+  assert.ok(!log.includes('draft'));
+});

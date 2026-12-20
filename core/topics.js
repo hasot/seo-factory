@@ -66,6 +66,7 @@ function applyStrategy(file, strategy) {
     if (/^[AB]$/i.test(String(s.lane || '').trim())) t.lane = String(s.lane).trim().toUpperCase();
     // Формат из карты болей: какой тип страницы отвечает на боль читателя (калькулятор, чек-лист, сравнение…).
     if (s.format) t.format = String(s.format);
+    if (s.conversion && typeof s.conversion === 'object' && !Array.isArray(s.conversion)) t.conversion = JSON.parse(JSON.stringify(s.conversion));
     t.strategy = { action: s.action || null, value: s.value || '', difficulty: s.difficulty ?? null, why: s.why || '' };
   }
   save(file, data);
@@ -75,9 +76,9 @@ function applyStrategy(file, strategy) {
 // Автопилот: нет утверждённых тем — берём лучшую предложенную. Стратег отклонил или советует обновить
 // существующую страницу — пропускаем. Порядок: приоритет стратега, быстрая победа, показы сайта.
 // heldFormats — форматы на паузе (core/indexing.js: первая страница формата 28 дней не в индексе).
-function autoPick(file, { locale, heldFormats = new Set() } = {}) {
+function autoPick(file, { locale, heldFormats = new Set(), project = null } = {}) {
   const data = load(file);
-  const ok = (t) => t.status === 'proposed' && inLocale(t, locale) && !(t.strategy && /^(reject|update)/.test(String(t.strategy.action || ''))) && !(t.format && heldFormats.has(t.format));
+  const ok = (t) => !require('./customer-strategy').planProblems(t, project).length && t.status === 'proposed' && inLocale(t, locale) && !(t.strategy && /^(reject|update)/.test(String(t.strategy.action || ''))) && !(t.format && heldFormats.has(t.format));
   const score = (t) => [t.priority || 0, t.quickWin ? 1 : 0, t.impressions || 0, t.wordstat || 0];
   const best = data.topics.filter(ok).sort((a, b) => {
     const x = score(a);

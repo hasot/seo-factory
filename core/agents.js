@@ -44,7 +44,8 @@ function promptFile(agent, workDir) {
   const dir = path.join(workDir || os.tmpdir(), '.prompts');
   fs.mkdirSync(dir, { recursive: true });
   const f = path.join(dir, `${agent.id}.md`);
-  fs.writeFileSync(f, agent.body);
+  const guidance = require('./customer-guidance').forAgent(agent.id);
+  fs.writeFileSync(f, agent.body + guidance);
   return f;
 }
 

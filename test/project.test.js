@@ -79,3 +79,39 @@ test('project-rules check warns when a required rule from the map is not linked'
   const ok = fromBlocks({ title: 't', lead: '', blocks: [{ t: 'p', text: 'Цена рекламы — [оценка](/skolko-stoit-bloger).' }] });
   assert.deepEqual(check.run(ok, ctx), []);
 });
+
+test('customer-enabled projects require analysis and refresh only when customer evidence changes', async () => {
+  const app = fakeApp({ name: 'customer-cache' });
+  app.project.customerStrategy = true;
+  const calls = [];
+  const d = deps(calls);
+  await assert.rejects(project.analyze(app, { deps: d }), /не создал customerStrategy/);
+  assert.equal(project.readMap(app), null);
+  const source = path.join(process.env.CF_STATE, app.name, 'customer-evidence.json');
+  const record = { id: 'support-1', kind: 'support', observation: 'Не понимаю цену', source: 'Обезличенная заметка' };
+  fs.writeFileSync(source, JSON.stringify({ records: [record] }));
+  d.runAnalyst = async ({ workDir }) => {
+    calls.push('customer-analyst');
+    const evidence = JSON.parse(fs.readFileSync(path.join(workDir, 'customer-evidence.json')));
+    assert.deepEqual(evidence.records, [record]);
+    fs.writeFileSync(path.join(workDir, 'project-map.json'), JSON.stringify({ customerStrategy: {
+      version: 1,
+      searchSeeds: { ru: [{ segmentId: 'buyer', query: 'как оценить рекламу' }] },
+      segments: [{ id: 'buyer', job: 'Купить рекламу', trigger: 'Запуск', desiredOutcome: 'Продажи', objections: ['Цена'], confidence: 'observed', evidenceIds: ['support-1'] }],
+      offers: [{ id: 'price', path: '/skolko-stoit-bloger', value: 'Оценка цены', nextStep: 'Рассчитать' }],
+    } }));
+    return { ok: true };
+  };
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cf-customer-work-'));
+  await project.ensure(app, work, { deps: d });
+  const count = calls.length;
+  await project.ensure(app, work, { deps: d });
+  assert.equal(calls.length, count, 'unchanged evidence uses cached analysis');
+  record.observation = 'Нужна цена перед запуском';
+  fs.writeFileSync(source, JSON.stringify({ records: [record] }));
+  await project.ensure(app, work, { deps: d });
+  assert.equal(calls.filter(x => x === 'customer-analyst').length, 2);
+  const copied = JSON.parse(fs.readFileSync(path.join(work, 'project-map.json')));
+  assert.deepEqual(copied.customerEvidence, [record]);
+  assert.ok(copied.allPaths.includes('/skolko-stoit-bloger'));
+});

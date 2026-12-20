@@ -8,9 +8,9 @@ const app = {
   ...cfg, locales: [cfg.locale], perDay: 1,
   agentsDir: path.join(__dirname, 'agents'),
   seeds: () => cfg.seeds,
-  project: { sitemap: `${cfg.site}/sitemap.xml`, llms: true, groups: [], maxAgeDays: 14 },
+  project: { customerStrategy: true, sitemap: `${cfg.site}/sitemap.xml`, llms: true, groups: [], maxAgeDays: 14 },
   projectFiles: { 'services.md': path.join(__dirname, 'services.md') },
-  pipeline: { pre: ['researcher', 'architect'], writer: 'writer', panel: ['reader', 'auditor', 'critic'], editor: 'editor', thresholds: { reader: 8 }, rubric: { agent: 'auditor', min: 6 }, maxRounds: 2, maxSessions: 24 },
+  pipeline: { competitorAnalysis: false, topicDecision: true, pre: ['competition-analyst', 'researcher', 'architect'], writer: 'writer', panel: ['reader', 'auditor', 'critic'], editor: 'editor', thresholds: { reader: 8 }, rubric: { agent: 'auditor', min: 6 }, maxRounds: 2, maxSessions: 24 },
   existing: async () => {
     const map = require('../../core/project').readMap(app);
     return (map?.pages || []).map(p => ({ ...p, slug: p.path, url: p.path }));

@@ -165,13 +165,19 @@ const commands = {
     const locale = flag(rest, '--locale') || (app.locales && app.locales.length > 1 ? 'ru' : null);
     const L = (app.LANG && locale && app.LANG[locale]) || null;
     const langVars = L ? { LOCALE: locale, LANG: L.name, MARKET: L.market } : {};
+    // Understand customers before spending requests on keyword discovery.
+    const work = lazy.state().dir(name, 'strategy', `${lazy.state().today()}${locale ? `-${locale}` : ''}`);
+    const projectMap = await require('../core/project').ensure(app, work);
+    const seeds = app.project?.customerStrategy
+      ? require('../core/topic-planning').audienceSeeds(projectMap, locale || 'ru')
+      : app.seeds(locale || undefined);
     const { collect } = require('../core/keywords/collect');
     const wordstat = require('../core/wordstat');
     const gsc = require('../core/keywords/gsc');
     const imported = require('../core/keywords/imports').load(name);
     let clusters;
     try {
-      clusters = await collect(app, app.seeds(locale || undefined), {
+      clusters = await collect(app, seeds, {
         imported: locale && locale !== 'ru' ? [] : imported,
         locale: locale || undefined,
         wordstat: !locale || locale === 'ru' ? (p) => wordstat.top(p) : null,
@@ -182,7 +188,7 @@ const commands = {
       console.error(`Вордстат: ${e.message} — собираю без частоты`);
       const why = e.reason === 'captcha' ? 'Вордстат показал капчу — пройди её в Chrome завода' : 'Вордстат требует вход в Яндекс в Chrome завода';
       await require('../core/notify').tg(`✋ ${name}: ${why}. Темы собраны без частоты (подсказки, импорт, Search Console).`);
-      clusters = await collect(app, app.seeds(locale || undefined), { imported: locale && locale !== 'ru' ? [] : imported, locale: locale || undefined, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
+      clusters = await collect(app, seeds, { imported: locale && locale !== 'ru' ? [] : imported, locale: locale || undefined, wordstat: null, gsc: app.gscSite ? () => gsc.queries({ site: app.gscSite }) : null });
     }
     const existingPages = await app.existing(locale || undefined);
     const added = lazy.topics().addProposed(topicsFile(name), clusters.slice(0, 40), existingPages, { locale });
@@ -202,8 +208,7 @@ const commands = {
     require('fs').writeFileSync(topicsFile(name), `${JSON.stringify(data, null, 2)}\n`);
     // Стратег расставляет приоритеты по ценности для бизнеса; решение остаётся за Дмитрием.
     if (app.agentsDir && proposed.length) {
-      const work = lazy.state().dir(name, 'strategy', `${lazy.state().today()}${locale ? `-${locale}` : ''}`);
-      require('fs').writeFileSync(path.join(work, 'candidates.json'), JSON.stringify(proposed, null, 2));
+      require('fs').writeFileSync(path.join(work, 'candidates.json'), JSON.stringify(data.topics.filter(t => t.status === 'proposed' && (!locale || (t.locale || 'ru') === locale)), null, 2));
       require('fs').writeFileSync(path.join(work, 'existing.json'), JSON.stringify(existingPages, null, 2));
       try {
         require('fs').writeFileSync(path.join(work, 'llms.txt'), await (await fetch(`${app.site}/llms.txt`)).text());
@@ -247,10 +252,10 @@ const commands = {
     let topic = id ? lazy.topics().load(file).topics.find((t) => t.id === id) : lazy.topics().nextApproved(file, { locale });
     // Автопилот: нет утверждённых — завод сам берёт лучшую предложенную тему; нет и предложенных — сначала собирает темы рынка.
     if (!topic && !id && pace.autopilot(app)) {
-      topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app) });
+      topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app), project: require('../core/project').readMap(app) });
       if (!topic && locale) {
         await commands.topics([name, '--locale', locale]);
-        topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app) });
+        topic = lazy.topics().autoPick(file, { locale, heldFormats: require('../core/indexing').heldFormats(app), project: require('../core/project').readMap(app) });
       }
       if (topic) await require('../core/notify').tg(`🤖 ${name}: автопилот взял тему «${topic.mainQuery}»${topic.strategy ? ` — ${topic.strategy.why}` : ''}`);
     }

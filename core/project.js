@@ -50,7 +50,7 @@ function readMap(app) {
   if (!fs.existsSync(f)) return null;
   const map = JSON.parse(fs.readFileSync(f, 'utf8'));
   const pages = JSON.parse(fs.readFileSync(path.join(dir(app.name), 'pages.json'), 'utf8'));
-  return { ...map, allPaths: pages.allPaths, ageDays: (Date.now() - fs.statSync(f).mtimeMs) / 864e5 };
+  return { ...map, customerEvidence: require('./customer-strategy').evidence(app).records, allPaths: pages.allPaths, ageDays: (Date.now() - fs.statSync(f).mtimeMs) / 864e5 };
 }
 
 async function analyze(app, { deps = {} } = {}) {
@@ -69,19 +69,44 @@ async function analyze(app, { deps = {} } = {}) {
     const src = app.projectFiles && app.projectFiles[f];
     if (src && fs.existsSync(src)) fs.copyFileSync(src, path.join(workDir, f));
   }
+  fs.writeFileSync(path.join(workDir, 'audience-locales.json'), JSON.stringify(app.locales || ['ru']));
+  const customers = require('./customer-strategy').evidence(app);
+  fs.writeFileSync(path.join(workDir, 'customer-evidence.json'), JSON.stringify(customers, null, 2));
   const r = await d.runAnalyst({ workDir, app });
   if (!r.ok) throw new Error(`анализ проекта не удался: ${r.reason}`);
-  return readMap(app);
+  const map = readMap(app);
+  if (!map) throw new Error('аналитик не создал project-map.json');
+  const problems = require('./customer-strategy').mapProblems(map, customers.records);
+  if (app.project.customerStrategy && !map.customerStrategy) problems.push('аналитик не создал customerStrategy');
+  if (app.project.customerStrategy) {
+    for (const locale of app.locales || ['ru']) {
+      try { require('./topic-planning').audienceSeeds(map, locale); } catch (e) { problems.push(e.message); }
+    }
+  }
+  if (problems.length) {
+    fs.renameSync(path.join(workDir, 'project-map.json'), path.join(workDir, 'project-map.invalid.json'));
+    throw new Error(`анализ клиентов: ${problems.join('; ')}`);
+  }
+  return map;
 }
 
 // Карта проекта для статьи: свежая — из кэша, устаревшая или нет — анализ заново. Копия в папку статьи.
 async function ensure(app, workDir, { deps = {}, force = false } = {}) {
   if (!app.project) return null;
   let map = readMap(app);
-  if (force || !map || map.ageDays > (app.project.maxAgeDays || 14)) map = await analyze(app, { deps });
+  const evidenceFile = path.join(dir(app.name), 'customer-evidence.json');
+  const currentEvidence = require('./customer-strategy').evidence(app);
+  const evidenceChanged = !fs.existsSync(evidenceFile) || JSON.stringify(JSON.parse(fs.readFileSync(evidenceFile, 'utf8'))) !== JSON.stringify(currentEvidence);
+  const missingSeeds = app.project.customerStrategy && (app.locales || ['ru']).some(locale => {
+    try { require('./topic-planning').audienceSeeds(map, locale); return false; } catch { return true; }
+  });
+  if (force || missingSeeds || !map || (app.project.customerStrategy && (!map.customerStrategy || evidenceChanged)) || require('./customer-strategy').mapProblems(map, map.customerEvidence).length || map.ageDays > (app.project.maxAgeDays || 14)) map = await analyze(app, { deps });
   for (const f of ['project-map.md', 'project-map.json']) {
     const src = path.join(dir(app.name), f);
-    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(workDir, f));
+    if (fs.existsSync(src)) {
+      if (f === 'project-map.json') fs.writeFileSync(path.join(workDir, f), JSON.stringify(map, null, 2));
+      else fs.copyFileSync(src, path.join(workDir, f));
+    }
   }
   return map;
 }
