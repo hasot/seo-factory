@@ -71,7 +71,11 @@ function localeFor(app, today = state.today()) {
   const max = Math.max(...ls.map((l) => w[l] || 1));
   for (let round = 0; round < max; round += 1) for (const l of ls) if ((w[l] || 1) > round) cycle.push(l);
   const day = Math.floor(Date.parse(`${today}T12:00:00Z`) / 864e5);
-  return cycle[day % cycle.length];
+  // Пишем не каждый день — шаг круга считаем по дням расписания, иначе раз в неделю выпадал бы всегда один язык.
+  const sched = app.schedule || [];
+  const name = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date(`${today}T12:00:00Z`).getUTCDay()];
+  const step = sched.length && sched.length < 7 ? Math.floor(day / 7) * sched.length + Math.max(0, sched.indexOf(name)) : day;
+  return cycle[step % cycle.length];
 }
 
 module.exports = { approve, releaseQueued, wroteToday, markWritten, queue, autopilot, localeFor };

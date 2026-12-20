@@ -57,3 +57,14 @@ test('autoPick skips topics of a held format', withState(async () => {
   fs.writeFileSync(f, JSON.stringify({ topics: [{ id: 'a', status: 'proposed', priority: 9, format: 'Калькулятор' }, { id: 'b', status: 'proposed', priority: 5, format: 'Сравнение' }] }));
   assert.equal(topics.autoPick(f, { heldFormats: new Set(['Калькулятор']) }).id, 'b');
 }));
+
+test('run marks pages found in Yandex search and keeps checking the rest', withState(async () => {
+  const ix = require('../core/indexing');
+  writePace([{ id: 'a', date: '2026-12-01', url: 'https://x.ru/a', inspection: { indexed: true } }, { id: 'b', date: '2026-12-17', url: 'https://x.ru/b/' }]);
+  const res = await ix.run(app, { today: '2026-12-18', inspect: async () => ({ indexed: false }), inSearch: async () => new Set(['x.ru/b']) });
+  const byId = Object.fromEntries(res.map((p) => [p.id, p]));
+  assert.equal(byId.a.yandex.indexed, false);
+  assert.equal(byId.b.yandex.indexed, true, 'trailing slash and scheme do not matter');
+  const none = await ix.run(app, { today: '2026-12-19', inspect: async () => ({ indexed: false }), inSearch: async () => null });
+  assert.ok(none.every((p) => !p.yandex || p.yandex.at === '2026-12-18'), 'no Yandex token — nothing is overwritten');
+}));

@@ -47,15 +47,17 @@ test('paceOk: perWeek and perMonth windows per platform', () => {
   assert.equal(dist.paceOk([e('2026-12-12', 'telegram')], { id: 'telegram', perWeek: 1 }, '2026-12-20'), true);
 });
 
-test('dueArticles waits for the index and waitDays', () => {
+test('dueArticles waits for waitDays and the index (Google or Yandex), at most maxWaitDays', () => {
   const app = { name: 'due-app', gscSite: 'sc-domain:x', distribution: { enabled: true, waitDays: 7, platforms: {} } };
   fs.writeFileSync(path.join(state.dir(app.name), 'pace.json'), JSON.stringify({ published: [
-    { id: 'old-indexed', date: '2026-12-01', url: 'https://x.ru/blog/a', inspection: { indexed: true } },
-    { id: 'old-not-indexed', date: '2026-12-01', url: 'https://x.ru/blog/b', inspection: { indexed: false } },
+    { id: 'old-indexed', date: '2026-12-10', url: 'https://x.ru/blog/a', inspection: { indexed: true } },
+    { id: 'old-not-indexed', date: '2026-12-10', url: 'https://x.ru/blog/b', inspection: { indexed: false } },
+    { id: 'yandex-only', date: '2026-12-10', url: 'https://x.ru/blog/y', inspection: { indexed: false }, yandex: { indexed: true } },
+    { id: 'stale', date: '2026-12-01', url: 'https://x.ru/blog/s', inspection: { indexed: false } },
     { id: 'fresh', date: '2026-12-18', url: 'https://x.ru/blog/c', inspection: { indexed: true } },
   ] }));
-  assert.deepEqual(dist.dueArticles(app, '2026-12-20').map((x) => x.id), ['old-indexed']);
-  assert.deepEqual(dist.dueArticles({ ...app, gscSite: null }, '2026-12-20').map((x) => x.id), ['old-indexed', 'old-not-indexed']);
+  assert.deepEqual(dist.dueArticles(app, '2026-12-20').map((x) => x.id), ['old-indexed', 'yandex-only', 'stale']);
+  assert.deepEqual(dist.dueArticles({ ...app, gscSite: null }, '2026-12-20').map((x) => x.id), ['old-indexed', 'old-not-indexed', 'yandex-only', 'stale']);
 });
 
 test('registry: every platform has id, format and method; research ones are skipped', () => {

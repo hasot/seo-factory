@@ -10,6 +10,7 @@ const USAGE = `usage: factory <command> [args]
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
   inspect <app>                         индексация вышедших статей (Search Console), гейт по формату
+  crawl <app> <url>...                  позвать поисковики на страницы: переобход Яндекса + карта сайта в Search Console
   covers <app>                          отпечатки обложек сайта — новая обложка не должна на них походить
   painmap <app> [--locale xx] [--if-stale]  карта болей читателя (раз в 90 дней): боли, цитаты, цифры, форматы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
@@ -60,7 +61,10 @@ async function runAppAgent(app, agentId, workDir, vars = {}) {
 async function publishAndAnnounce(app, id, announceNow) {
   const url = await lazy.drafts().approve(app, id);
   console.log(`Опубликовано: ${url}`);
-  await require('../core/notify').tg(`✅ ${app.name}: вышла статья ${url}`);
+  // Сразу позвать поисковики: очередь переобхода Яндекса и карта сайта в Search Console (IndexNow — в publish приложения).
+  const crawl = await require('../core/crawl').request(app, url).catch((e) => [`обход: ${e.message}`]);
+  for (const line of crawl) console.log(line);
+  await require('../core/notify').tg(`✅ ${app.name}: вышла статья ${url}${crawl.length ? `\n${crawl.join('\n')}` : ''}`);
   if (!app.social) return url;
   const social = require('../core/social');
   const done = path.join(lazy.state().dir('published', app.name), id);
@@ -128,11 +132,19 @@ const commands = {
     return 1;
   },
 
+  async crawl([name, ...urls]) {
+    const app = lazy.app().loadApp(name);
+    for (const url of urls) for (const line of await require('../core/crawl').request(app, url)) console.log(`${url}: ${line}`);
+    return 0;
+  },
+
   async inspect([name]) {
     const app = lazy.app().loadApp(name);
     if (!app.gscSite) return 0;
     const res = await require('../core/indexing').run(app);
-    for (const p of res) console.log(`${p.url}: ${p.inspection.error ? `ошибка — ${p.inspection.error}` : p.inspection.indexed ? 'в индексе' : `отправлено, ещё не в индексе (${p.inspection.coverage || p.inspection.verdict || '—'})`}`);
+    const google = (i) => (!i ? '—' : i.error ? `ошибка — ${i.error}` : i.indexed ? 'в индексе' : `ещё не в индексе (${i.coverage || i.verdict || '—'})`);
+    const yandex = (y) => (!y ? '—' : y.error ? `ошибка — ${y.error}` : y.indexed ? 'в поиске' : 'ещё не в поиске');
+    for (const p of res) console.log(`${p.url}: Google ${google(p.inspection)}; Яндекс ${yandex(p.yandex)}`);
     const held = [...require('../core/indexing').heldFormats(app)];
     if (held.length) {
       console.log(`Форматы на паузе (первая страница 28+ дней не в индексе): ${held.join(', ')}`);

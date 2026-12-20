@@ -1,5 +1,5 @@
 'use strict';
-// Search Console через сервисный аккаунт (JWT RS256, только чтение).
+// Search Console через сервисный аккаунт (JWT RS256; по умолчанию только чтение, отправка карты сайта — полный scope).
 const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
@@ -7,12 +7,12 @@ const path = require('path');
 
 const KEY = process.env.GSC_KEY_FILE || path.join(os.homedir(), '.bloggerbase-autopublish', 'gsc-key.json');
 
-async function token() {
+async function token(scope = 'https://www.googleapis.com/auth/webmasters.readonly') {
   if (!fs.existsSync(KEY)) throw new Error(`нет ключа GSC: ${KEY}`);
   const k = JSON.parse(fs.readFileSync(KEY, 'utf8'));
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const now = Math.floor(Date.now() / 1000);
-  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: k.client_email, scope: 'https://www.googleapis.com/auth/webmasters.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: k.client_email, scope, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
   const sig = crypto.sign('RSA-SHA256', Buffer.from(unsigned), k.private_key).toString('base64url');
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',

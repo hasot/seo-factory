@@ -244,11 +244,13 @@ module.exports = {
   // Объём: не больше полутора медиан топа, в пределах 1 200–2 000 слов.
   limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 450, maxWords: 2000, maxWordsFloor: 1200 },
   mode: 'draft',
-  // Одна статья в день; автопилот — как у BloggerBase, неделю.
-  schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+  // Одна статья в неделю (решение Дмитрия 2026-12-20); язык — по кругу от недели к неделе. Автопилот — как у BloggerBase.
+  schedule: ['thu'],
   perDay: 1,
   autopilot: { until: '2026-12-24' },
   gscSite: 'sc-domain:bordy.space',
+  // После публикации — переобход в Яндекс.Вебмастере (YANDEX_WEBMASTER_TOKEN) и карта сайта в Search Console.
+  crawl: { site: SITE, sitemap: `${SITE}/sitemap.xml`, envFile: path.join(require('os').homedir(), '.content-factory', 'bordy', 'crawl.env') },
   seeds: (locale = 'ru') => require('./seeds.json').seeds[locale] || [],
   agentsDir: path.join(__dirname, 'agents'),
   pipeline: {

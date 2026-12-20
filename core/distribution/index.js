@@ -25,7 +25,7 @@ const days = (from, to) => Math.floor((Date.parse(`${to}T12:00:00Z`) - Date.pars
 
 function config(app) {
   const c = app.distribution || {};
-  return { enabled: !!c.enabled, waitDays: c.waitDays ?? 7, maxPerRun: c.maxPerRun ?? 3, approveFirst: c.approveFirst ?? 3, author: c.author || 'редакция проекта', notes: c.notes || '', platforms: c.platforms || {} };
+  return { enabled: !!c.enabled, waitDays: c.waitDays ?? 7, maxWaitDays: c.maxWaitDays ?? 14, maxPerRun: c.maxPerRun ?? 3, approveFirst: c.approveFirst ?? 3, author: c.author || 'редакция проекта', notes: c.notes || '', platforms: c.platforms || {} };
 }
 
 // Площадки приложения: запись реестра + настройки проекта (account, auto, свои лимиты).
@@ -39,11 +39,15 @@ const load = (app) => (fs.existsSync(file(app)) ? JSON.parse(fs.readFileSync(fil
 const save = (app, d) => fs.writeFileSync(file(app), JSON.stringify(d, null, 2));
 const paceFile = (app) => path.join(state.dir(app.name), 'pace.json');
 
-// Вышедшие статьи, которые можно раздавать: старше waitDays и (если есть Search Console) уже в индексе.
+// Вышедшие статьи, которые можно раздавать: старше waitDays и оригинал уже в индексе — Яндекса или Google
+// (проверяет `factory inspect`). Не подтвердилось ни там, ни там за maxWaitDays — раздаём всё равно: IndexNow
+// и переобход ушли в день публикации, а ждать Google, который не индексирует блог, можно вечно.
 function dueArticles(app, today = state.today()) {
   const cfg = config(app);
   const pace = fs.existsSync(paceFile(app)) ? JSON.parse(fs.readFileSync(paceFile(app), 'utf8')) : { published: [] };
-  return pace.published.filter((p) => p.url && days(p.date, today) >= cfg.waitDays && (!app.gscSite || (p.inspection && p.inspection.indexed))).map((p) => ({ id: p.id, url: p.url }));
+  const checked = !!app.gscSite || !!(app.crawl && app.crawl.site);
+  const indexed = (p) => !!((p.inspection && p.inspection.indexed) || (p.yandex && p.yandex.indexed));
+  return pace.published.filter((p) => p.url && days(p.date, today) >= cfg.waitDays && (!checked || indexed(p) || days(p.date, today) >= cfg.maxWaitDays)).map((p) => ({ id: p.id, url: p.url }));
 }
 
 // Темп площадки: perWeek за 7 дней, perMonth за 30 (считаются и неопубликованные пакеты — они уже в работе).

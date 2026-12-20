@@ -94,3 +94,10 @@ test('topics: nextApproved and autoPick respect the locale', () => {
   assert.equal(topics.autoPick(f, { locale: 'en' }).id, 'en1');
   assert.equal(topics.autoPick(f, { locale: 'fr' }), null);
 });
+
+test('localeFor with a weekly schedule rotates languages week by week', () => {
+  const pace = require('../core/pace');
+  const app = { locales: ['en', 'ru', 'es', 'de', 'fr'], localeWeights: { en: 2, ru: 2 }, schedule: ['thu'] };
+  const thursdays = ['2026-12-03', '2026-12-10', '2026-12-17', '2026-12-24', '2026-12-31', '2027-01-07', '2027-01-14'].map((d) => pace.localeFor(app, d));
+  assert.deepEqual([...thursdays].sort(), ['de', 'en', 'en', 'es', 'fr', 'ru', 'ru']);
+});

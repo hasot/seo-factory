@@ -1,5 +1,5 @@
 'use strict';
-// Индексация вышедших статей (методика seo-machine): «отправлено» — ещё не «в индексе».
+// Индексация вышедших статей (методика seo-machine): «отправлено» — ещё не «в индексе». Google и Яндекс.
 // URL Inspection Search Console проверяет каждую вышедшую страницу; гейт по формату: первая страница формата
 // 28 дней не в индексе — следующие темы этого формата ждут (Google не индексирует такой тип страниц —
 // плодить их дальше бессмысленно). Другие форматы идут как шли.
@@ -37,8 +37,16 @@ async function inspectUrl(site, url) {
   return { verdict: s.verdict || null, coverage: s.coverageState || null, indexed: s.verdict === 'PASS' };
 }
 
-// Проверить вышедшие страницы (старше 3 дней, ещё не в индексе), не больше limit за раз.
-async function run(app, { today = state.today(), inspect = (url) => inspectUrl(app.gscSite, url), limit = 20 } = {}) {
+// Страницы сайта в поиске Яндекса (Вебмастер) — null, если токена нет: тогда Яндекс не проверяем.
+async function yandexInSearch(app) {
+  const crawl = require('./crawl');
+  const c = crawl.config(app);
+  return c.yandexToken && c.site ? crawl.yandexInSearch(c.yandexToken, c.site) : null;
+}
+
+// Проверить вышедшие страницы (старше 3 дней, ещё не в индексе), не больше limit за раз:
+// Google — URL Inspection (inspection), Яндекс — «страницы в поиске» Вебмастера (yandex).
+async function run(app, { today = state.today(), inspect = (url) => inspectUrl(app.gscSite, url), inSearch = () => yandexInSearch(app), limit = 20 } = {}) {
   const d = load(app);
   const due = d.published.filter((p) => p.url && days(p.date, today) >= MIN_AGE_DAYS && !(p.inspection && p.inspection.indexed)).slice(0, limit);
   const out = [];
@@ -50,6 +58,22 @@ async function run(app, { today = state.today(), inspect = (url) => inspectUrl(a
     }
     if (!p.format) p.format = formatOf(app, p.id);
     out.push(p);
+  }
+  const yaDue = d.published.filter((p) => p.url && !(p.yandex && p.yandex.indexed));
+  if (yaDue.length) {
+    let urls = null;
+    let error = null;
+    try {
+      urls = await inSearch();
+    } catch (e) {
+      error = e.message;
+    }
+    const { norm } = require('./crawl');
+    for (const p of yaDue) {
+      if (urls) p.yandex = { at: today, indexed: urls.has(norm(p.url)) };
+      else if (error) p.yandex = { at: today, indexed: false, error };
+      if (p.yandex && !out.includes(p)) out.push(p);
+    }
   }
   fs.writeFileSync(file(app), JSON.stringify(d, null, 2));
   return out;

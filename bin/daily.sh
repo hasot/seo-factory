@@ -1,6 +1,6 @@
 #!/bin/bash
-# Ежедневный запуск завода (launchd: com.dmitry.content-factory). Для каждого приложения,
-# у которого сегодня день по расписанию (app.schedule), — одна статья в черновик.
+# Ежедневный запуск завода (launchd: com.dmitry.content-factory): каждый день — выпуск очереди, индексация и раздача;
+# статья — только у приложения, у которого сегодня день по расписанию (app.schedule, сейчас раз в неделю).
 set -uo pipefail
 if [ -f "$HOME/.zshrc" ]; then set +u; source "$HOME/.zshrc" >/dev/null 2>&1; set -u; fi
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
@@ -17,13 +17,14 @@ if [ "$DAY" = mon ]; then
   done
 fi
 for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))'); do
+  echo "--- $app"
+  # Каждый день: выпуск очереди, индексация, раздача. Статья — только в день по расписанию (app.schedule).
+  node bin/factory.js release "$app"
+  # Индексация вышедших статей (Google и Яндекс): отправлено ≠ в индексе; формат, чья первая страница 28 дней не в индексе, — на паузу.
+  node bin/factory.js inspect "$app"
+  # Раздача вышедших статей на внешние площадки: через неделю и после индекса оригинала, по темпу каждой площадки.
+  node bin/factory.js distribute "$app"
   if node -e 'const a=require("./core/app").loadApp(process.argv[1]); process.exit((a.schedule||[]).includes(process.argv[2])?0:1)' "$app" "$DAY"; then
-    echo "--- $app"
-    node bin/factory.js release "$app"
-    # Индексация вышедших статей: отправлено ≠ в индексе; формат, чья первая страница 28 дней не в индексе, — на паузу.
-    node bin/factory.js inspect "$app"
-    # Раздача вышедших статей на внешние площадки: после индекса оригинала, по темпу каждой площадки.
-    node bin/factory.js distribute "$app"
     # Карта болей читателя — раз в 90 дней (на язык дня); не построилась — статья пишется без неё.
     node bin/factory.js painmap "$app" --if-stale
     node bin/factory.js article "$app"

@@ -195,13 +195,16 @@ module.exports = {
   // Объём: не больше полутора медиан топа, в пределах 1 500–3 000 слов (core/checks/seo.js, wordCap).
   limits: { seoTitleMin: 30, seoTitle: 60, descMin: 100, descMax: 160, minWords: 900, maxWords: 3000, maxWordsFloor: 1500 },
   mode: 'draft',
-  // Одна статья в день — пишем и публикуем, чтобы не попасть под фильтры за поток страниц.
-  schedule: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+  // Одна статья в неделю (решение Дмитрия 2026-12-20: каждый день — перебор). Неделя статья живёт на нашем сайте,
+  // дальше её версии уходят на площадки (distribution); индекс, выпуск очереди и раздача проверяются ежедневно.
+  schedule: ['tue'],
   perDay: 1,
   // Автопилот (решение Дмитрия 2026-12-17): неделю публикуем прошедшие ворота статьи без одобрения, по одной в день.
   // После даты — снова черновики и /approve.
   autopilot: { until: '2026-12-24' },
   gscSite: 'sc-domain:blogger-base.ru',
+  // После публикации — переобход в Яндекс.Вебмастере (YANDEX_WEBMASTER_TOKEN в envFile) и карта сайта в Search Console.
+  crawl: { site: SITE, sitemap: `${SITE}/sitemap.xml`, envFile: path.join(require('os').homedir(), '.bloggerbase-autopublish', 'distribution.env') },
   // Анализ проекта: карта сайта → какая страница какую задачу закрывает (core/project.js, агент project-analyst).
   project: {
     customerStrategy: true,
