@@ -118,7 +118,7 @@ async function codeReport(app, workDir, base, serp, d) {
   const sources = await verifyLedger(ledger, d.fetchText);
   const llmsFile = path.join(workDir, 'llms.txt');
   const llms = fs.existsSync(llmsFile) ? fs.readFileSync(llmsFile, 'utf8') : '';
-  const ctx = { ...base, app, brief, ledger, sources, serp, llms, topic: readJson(workDir, 'topic.json', {}), ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
+  const ctx = { ...base, app, workDir, brief, ledger, sources, serp, llms, topic: readJson(workDir, 'topic.json', {}), ledgerAtResearch: readJson(workDir, 'ledger.research.json', []), input: readJson(workDir, 'input.json', null), page: readJson(workDir, 'page.json', {}) };
   const broken = parseError(workDir, 'page.json');
   let article = null;
   try {
@@ -317,6 +317,10 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
     }
     // Карта болей читателя (если построена): слова читателей и цифры, которых на странице быть не должно.
     base.painMap = require('./painmap').attach(app.name, base.locale || 'ru', workDir);
+    // Арт-директор: своё направление обложки и картинок у каждой статьи (на продолжении — то же, что было).
+    const artFile = path.join(workDir, 'art-brief.json');
+    const art = resume && fs.existsSync(artFile) ? readJson(workDir, 'art-brief.json', null) : require('./artdirection').pick(app, topic, { record: !dry });
+    fs.writeFileSync(artFile, JSON.stringify(art, null, 2));
     const customerPlan = require('./customer-strategy');
     const customerProblems = customerPlan.planProblems(topic, project);
     if (customerProblems.length) return finish('needs-human', { reason: `путь клиента: ${customerProblems.join('; ')}` });
@@ -327,7 +331,7 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
       ? { ...readJson(workDir, 'serp.json', {}), texts: fs.existsSync(path.join(workDir, 'top')) ? fs.readdirSync(path.join(workDir, 'top')).map((f) => fs.readFileSync(path.join(workDir, 'top', f), 'utf8').split('Текст:\n')[1] || '') : [] }
       : await gatherSerp(query, workDir, d, { locale: base.locale || 'ru' });
     const cap = require('./checks/seo').wordCap(base.limits || app.limits, serp.medianWords);
-    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', MAX_WORDS: cap ? String(cap) : 'без потолка', FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
+    const vars = { TODAY: state.today(), WORK: workDir, TOPIC: JSON.stringify(topic, null, 2), MAIN_QUERY: query, KIND: topic.kind || '', MAX_WORDS: cap ? String(cap) : 'без потолка', ART_BRIEF: require('./artdirection').format(art), FACTORY: `node ${path.join(__dirname, '..', 'bin', 'factory.js')}`, ...(base.vars || {}) };
 
     let report;
     let rounds = 0;
@@ -346,6 +350,8 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
       if (!dry) {
         try {
           draftId = await app.saveDraft(workDir, res.report, topic, { needsHuman: true });
+          const cf = path.join(workDir, 'img', 'cover.webp');
+          if (fs.existsSync(cf)) require('./artdirection').recordCover(app, topic.id, cf);
         } catch (err) {
           // Сервер не принял даже черновик — оставляем черновик в заводе (rejected/ с отчётом).
           console.error(`черновик на сайт не лёг: ${err.message}`);
@@ -362,6 +368,9 @@ async function runArticle(app, topic, { dry = false, deps = {}, resume = null } 
 
     if (dry) return finish('dry', { report, rounds });
     const draftId = await app.saveDraft(workDir, report, topic);
+    // Отпечаток принятой обложки — в историю: следующие статьи не повторят её.
+    const coverFile = ['cover.webp', 'cover.png', 'cover.jpg'].map((n) => path.join(workDir, 'img', n)).find((f) => fs.existsSync(f));
+    if (coverFile) require('./artdirection').recordCover(app, topic.id, coverFile);
     const page = readJson(workDir, 'page.json', {});
     await d.notify(`📝 ${app.name}: черновик готов — «${page.title || query}»\nЗапрос: ${query}\nПроверки: ${report.passed}/${report.total}, кругов правки: ${rounds}, замечаний: ${report.warns.length}${panelSummary}\nПосмотреть: /review, опубликовать: /approve ${draftId}`);
     return finish('draft', { report, rounds, draftId });

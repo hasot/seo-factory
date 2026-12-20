@@ -12,4 +12,5 @@ module.exports = [
   require('../project').rulesCheck,
   require('../customer-strategy').check,
   require('../painmap').bannedNumbers,
+  require('../artdirection').coverVariety,
 ];

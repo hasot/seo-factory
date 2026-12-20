@@ -91,7 +91,10 @@ The topic was chosen because people search for it. Write for those searches:
 A cover and 2–3 photos in the text, each placed right after the paragraph it illustrates.
 
 1. Generate them with `mcp__higgsfield__generate_image_batch`, model `gpt_image_2_5`, `aspect_ratio` `16:9`, all in one batch; then `mcp__higgsfield__jobs_wait` until every job is completed.
-2. Prompts: documentary photograph, candid, authentic 35mm look, natural colour — a concrete scene (a marketer comparing offers at a laptop in a small office, a blogger filming in a kitchen…). Always end with "no readable text, no logos, no user interface on screens". No real or famous people, no brand names.
+2. Prompts follow the art director's brief below — every article gets its own style, palette, framing and hero, so covers across the site do not look alike (code compares the cover with past covers and blocks a look-alike). You invent the concrete scene from the topic and our reader (a seller packing orders, a coffee-shop owner, a teacher of an online school…), never a generic «person at a laptop». Always end with "no readable text, no logos, no user interface on screens". No real or famous people, no brand names.
+
+{{ART_BRIEF}}
+
 3. Download each `result_url` and convert: `curl -s -o /tmp/bb-<name>.png '<url>'`, then `cwebp -quiet -q 78 -resize 1600 0 /tmp/bb-<name>.png -o {{WORK}}/img/<name>.webp`. Short English file names.
 4. Look at each picture (Read the png) before using it. Replace any with garbled text, extra fingers or a logo.
 5. In the JSON: `"cover": "cover.webp"`, `"coverAlt"`, and blocks `{"t": "img", "src": "<name>.webp", "alt": "...", "caption": "..."}`. A caption adds a useful tip, not a description of the photo.

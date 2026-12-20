@@ -293,6 +293,23 @@ module.exports = {
   },
   // Факты о продукте: цена рядом с «Bordy» должна быть в llms.txt (core/checks/facts.js, product-prices).
   productFacts: { name: /\bbordy\b/i, label: 'Bordy' },
+  // Арт-директор (core/artdirection.js): места и ситуации пассажира для сцен обложек.
+  // Обложки вышедших статей (для cover-variety): assets/articles/<id>/cover.* в копии репозитория сайта.
+  async pastCovers() {
+    const dir = path.join(await repo.sync(), 'assets', 'articles');
+    return fs.readdirSync(dir).flatMap((id) => {
+      const f = ['cover.webp', 'cover.jpg', 'cover.png'].map((n) => path.join(dir, id, n)).find((x) => fs.existsSync(x));
+      return f ? [{ id, file: f }] : [];
+    });
+  },
+  artDirection: {
+    settings: [
+      'табло вылетов в пустом терминале ночью', 'выход на посадку с очередью и рюкзаками', 'вид из иллюминатора на крыло на рассвете',
+      'лента выдачи багажа с одним чемоданом', 'такси в аэропорт под дождём', 'пересадка: бег по длинному коридору терминала',
+      'стол с паспортом, посадочным и кофе перед вылетом', 'самолёт на рулёжке в тумане', 'карта мира с отмеченными перелётами на стене',
+      'семья с детьми в зале ожидания', 'стойка регистрации ранним утром',
+    ],
+  },
   factsFrom,
   prepare,
   toArticle,

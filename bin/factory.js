@@ -10,6 +10,7 @@ const USAGE = `usage: factory <command> [args]
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
   inspect <app>                         индексация вышедших статей (Search Console), гейт по формату
+  covers <app>                          отпечатки обложек сайта — новая обложка не должна на них походить
   painmap <app> [--locale xx] [--if-stale]  карта болей читателя (раз в 90 дней): боли, цитаты, цифры, форматы
   import <app> <файлы...>               загрузить выгрузки запросов: Вебмастер (.csv/.csv.gz) и Search Console (.zip)
   topic <app> approve|reject <id>...    утвердить / отклонить темы
@@ -137,6 +138,37 @@ const commands = {
       console.log(`Форматы на паузе (первая страница 28+ дней не в индексе): ${held.join(', ')}`);
       await require('../core/notify').tg(`⏸ ${name}: форматы на паузе — первая страница 28+ дней не в индексе Google: ${held.join(', ')}`);
     }
+    return 0;
+  },
+
+  async covers([name]) {
+    const app = lazy.app().loadApp(name);
+    if (!app.pastCovers) throw new Error(`${name}: приложение не умеет перечислять обложки (app.pastCovers)`);
+    const art = require('../core/artdirection');
+    const os = require('os');
+    const out = [];
+    for (const c of await app.pastCovers()) {
+      let file = c.file;
+      try {
+        if (!file) {
+          const r = await fetch(c.url, { signal: AbortSignal.timeout(30000) });
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          file = path.join(os.tmpdir(), `cf-cover-${process.pid}-${out.length}${path.extname(new URL(c.url).pathname) || '.jpg'}`);
+          fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+        }
+        const hash = art.dhash(file);
+        if (hash) out.push({ id: c.id, hash });
+      } catch (e) {
+        console.error(`${c.id}: ${e.message}`);
+      } finally {
+        if (!c.file && file) fs.rmSync(file, { force: true });
+      }
+    }
+    fs.writeFileSync(path.join(lazy.state().dir(name), 'cover-hashes.json'), JSON.stringify(out, null, 2));
+    // Сколько обложек сайта уже похожи друг на друга — показатель однотипности.
+    let pairs = 0;
+    for (let i = 0; i < out.length; i += 1) for (let j = i + 1; j < out.length; j += 1) if (art.distance(out[i].hash, out[j].hash) <= art.SIMILAR) pairs += 1;
+    console.log(`${name}: отпечатков обложек ${out.length}, пар почти одинаковых ${pairs}`);
     return 0;
   },
 
@@ -384,7 +416,7 @@ const commands = {
     const bordy = name === 'bordy';
     const locale = topic.locale || 'ru';
     const ctx = {
-      app, page, input, ledger, existing, llms, topic, locale,
+      app, workDir: dir, page, input, ledger, existing, llms, topic, locale,
       painMap: read('pain-map.json', null) || require('../core/painmap').read(name, locale),
       ledgerAtResearch: read('ledger.research.json', []),
       project: read('project-map.json', null),

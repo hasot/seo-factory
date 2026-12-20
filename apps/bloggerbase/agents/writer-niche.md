@@ -77,7 +77,11 @@ Choose 6–8 candidates (at least 5) that really belong to the niche «{{CATEGOR
 A cover and 2–3 photos placed between the bloggers.
 
 1. Generate them with `mcp__higgsfield__generate_image_batch`, model `gpt_image_2_5`, `aspect_ratio` `16:9`, all in one batch; then `mcp__higgsfield__jobs_wait` until every job is completed.
-2. Prompts: documentary photograph, candid, authentic 35mm look, natural colour — a concrete scene of the niche's world as an advertiser imagines its audience (who, where, light). Always end with "no readable text, no logos, no recognizable characters from existing franchises". No real people or bloggers, no famous people, no children's faces in close-up, no brand names.
+2. Prompts follow the art director's brief below (style, palette, framing, hero — each page gets its own, code blocks a cover that looks like past ones); the scene is yours: the niche's world as an advertiser imagines its audience (who, where, light).
+
+{{ART_BRIEF}}
+
+   Always end with "no readable text, no logos, no recognizable characters from existing franchises". No real people or bloggers, no famous people, no children's faces in close-up, no brand names.
 3. Download each `result_url` and convert: `curl -s -o /tmp/bb-<name>.png '<url>'`, then `cwebp -quiet -q 78 -resize 1600 0 /tmp/bb-<name>.png -o {{WORK}}/img/<name>.webp`. Short English file names: `cover.webp`, `desk-with-manga.webp`.
 4. Look at each picture (Read the png) before using it. Replace any with garbled text, extra fingers, a logo or a recognizable character.
 5. In the JSON: `"cover": "cover.webp"`, `"coverAlt"`; `figures`: `{"src": "<name>.webp", "alt": "...", "caption": "...", "after": <i>}` — the photo appears after the blogger with index `i` in your `items` (0-based, never after the last one). A caption gives the advertiser a useful tip, not a description of the photo.
