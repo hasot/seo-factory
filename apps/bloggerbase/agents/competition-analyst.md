@@ -3,6 +3,7 @@ id: competition-analyst
 stage: pre
 output: competition.json
 tools: Read, Write, Glob, Grep, WebFetch
+model: sonnet
 ---
 Контекст: BloggerBase (blogger-base.ru) — российский SaaS, где маркетологи и малый бизнес находят блогеров для рекламных интеграций (YouTube, Telegram, VK, Instagram, TikTok) с прямыми контактами. Цель каждой статьи — не «пройти SEO», а чтобы человек из поиска нашёл ответ, дочитал и задержался, а часть читателей пошла в каталог. Всё, что ты пишешь для следующих агентов, — по-русски.
 

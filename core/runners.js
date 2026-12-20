@@ -17,6 +17,28 @@ function modelFor(runner, model, models = {}) {
   return models[model] || null;
 }
 
+// Лёгкий запуск Claude Code (CF_LEAN=0 — выключить): по умолчанию каждая сессия тащит описания всех
+// MCP-серверов пользователя, навыки и настройки — ~32 тыс. токенов на КАЖДЫЙ ход агента, а Higgsfield,
+// если он подключён, ещё ~180 тыс. Агенту завода нужны только его инструменты: встроенные — через --tools,
+// MCP — только те серверы, чьи инструменты есть в его списке (--strict-mcp-config + --mcp-config).
+const BUILTIN = /^(Read|Write|Edit|MultiEdit|Glob|Grep|WebFetch|WebSearch|Bash|NotebookEdit|TodoWrite)\b/;
+const MCP_SERVERS = { higgsfield: { type: 'http', url: 'https://mcp.higgsfield.ai/mcp' } };
+function mcpServers() {
+  try {
+    return { ...MCP_SERVERS, ...JSON.parse(process.env.CF_MCP_SERVERS || '{}') };
+  } catch {
+    return MCP_SERVERS;
+  }
+}
+function leanArgs(allowedTools) {
+  const builtins = [...new Set(allowedTools.map((t) => (t.match(BUILTIN) || [])[1]).filter(Boolean))];
+  const known = mcpServers();
+  const servers = [...new Set(allowedTools.map((t) => (t.match(/^mcp__(.+?)__/) || [])[1]).filter(Boolean))].filter((s) => known[s]);
+  const args = ['--tools', builtins.join(','), '--strict-mcp-config', '--setting-sources', 'project', '--disable-slash-commands'];
+  if (servers.length) args.push('--mcp-config', JSON.stringify({ mcpServers: Object.fromEntries(servers.map((s) => [s, known[s]])) }));
+  return args;
+}
+
 const RUNNERS = {
   claude: {
     bin: 'claude',
@@ -24,6 +46,7 @@ const RUNNERS = {
       const args = ['-p', prompt, '--allowedTools', allowedTools.join(','), '--output-format', 'text'];
       if (disallowedTools.length) args.push('--disallowedTools', disallowedTools.join(','));
       if (model) args.push('--model', model);
+      if (process.env.CF_LEAN !== '0') args.push(...leanArgs(allowedTools));
       return args;
     },
   },
@@ -95,4 +118,4 @@ function applyApp(app) {
 
 const readLast = (file) => (file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
 
-module.exports = { RUNNERS, command, detect, applyApp, modelFor, current, readLast };
+module.exports = { leanArgs, RUNNERS, command, detect, applyApp, modelFor, current, readLast };

@@ -26,7 +26,8 @@ const base = { prompt: 'P', allowedTools: ['Read', 'Write'], disallowedTools: ['
 
 test('claude runner keeps tool lists and model aliases', () => {
   const c = withRunner('claude', null, () => runners.command({ ...base, model: 'sonnet' }));
-  assert.deepEqual(c.args, ['-p', 'P', '--allowedTools', 'Read,Write', '--output-format', 'text', '--disallowedTools', 'Read(//secret/**)', '--model', 'sonnet']);
+  assert.deepEqual(c.args.slice(0, 10), ['-p', 'P', '--allowedTools', 'Read,Write', '--output-format', 'text', '--disallowedTools', 'Read(//secret/**)', '--model', 'sonnet']);
+  assert.deepEqual(c.args.slice(10), ['--tools', 'Read,Write', '--strict-mcp-config', '--setting-sources', 'project', '--disable-slash-commands']);
   assert.equal(c.lastFile, null);
 });
 
@@ -80,4 +81,20 @@ test('applyApp moves app.runner into the environment unless CF_RUNNER is set', (
   if (prev === undefined) delete process.env.CF_RUNNER;
   else process.env.CF_RUNNER = prev;
   delete process.env.CF_RUNNER_MODELS;
+});
+
+test('lean claude args: only the role\'s builtins, only MCP servers it uses, CF_LEAN=0 turns it off', () => {
+  const a = runners.leanArgs(['Read', 'Write', 'Bash(curl -s:*)', 'WebFetch', 'mcp__higgsfield__generate_image_batch', 'mcp__unknown__x']);
+  assert.deepEqual(a.slice(0, 2), ['--tools', 'Read,Write,Bash,WebFetch']);
+  const cfg = JSON.parse(a[a.indexOf('--mcp-config') + 1]);
+  assert.deepEqual(Object.keys(cfg.mcpServers), ['higgsfield']);
+  assert.ok(!runners.leanArgs(['Read']).includes('--mcp-config'));
+  const prev = process.env.CF_LEAN;
+  process.env.CF_LEAN = '0';
+  try {
+    const c = withRunner('claude', null, () => runners.command({ ...base }));
+    assert.ok(!c.args.includes('--strict-mcp-config'));
+  } finally {
+    if (prev === undefined) delete process.env.CF_LEAN; else process.env.CF_LEAN = prev;
+  }
 });

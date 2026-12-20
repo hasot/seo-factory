@@ -3,6 +3,7 @@ id: lifecycle
 stage: weekly
 output: lifecycle.json
 tools: Read, Write
+model: sonnet
 ---
 Ты — менеджер жизненного цикла контента BloggerBase. Сегодня {{TODAY}}. Рабочая папка `{{WORK}}`.
 

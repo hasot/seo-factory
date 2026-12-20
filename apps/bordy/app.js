@@ -256,6 +256,7 @@ module.exports = {
     topicDecision: true,
     pre: ['serp-analyst', 'competition-analyst', 'gap-analyst', 'info-gain', 'researcher', 'architect'],
     writer: 'writer',
+    illustrator: 'illustrator',
     judge: 'headline-judge',
     visual: 'visual',
     panel: ['domain-expert', 'semantic-seo', 'conversion', 'reader', 'auditor', 'critic'],

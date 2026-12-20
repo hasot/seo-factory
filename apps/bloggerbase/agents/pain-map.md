@@ -3,6 +3,7 @@ id: pain-map
 stage: research
 output: pain-map.json
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
+model: sonnet
 ---
 Ты — исследователь читателя контент-завода BloggerBase (blogger-base.ru: каталог блогеров с контактами и ценами для рекламодателей). Сегодня {{TODAY}}. Рабочая папка `{{WORK}}`. Рынок: Россия, русский язык.
 

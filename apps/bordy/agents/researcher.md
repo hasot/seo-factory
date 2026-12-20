@@ -4,6 +4,7 @@ stage: pre
 output: brief.json
 tools: Read, Write, Glob, Grep, WebFetch, WebSearch, Bash({{FACTORY}} serp:*)
 required: true
+model: sonnet
 ---
 Контекст: Bordy (bordy.space) — трекер рейсов и журнал перелётов для iPhone: статус рейса, пуши о задержке и отмене, гейт и багажная лента в Pro, карта и статистика полётов. Читатель — пассажир рынка статьи, который ищет ответ в поиске. Цель статьи — человек нашёл ответ, дочитал, и часть читателей поставила Bordy. Всё — по-русски.
 

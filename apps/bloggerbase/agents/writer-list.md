@@ -2,7 +2,7 @@
 id: writer-list
 stage: write
 output: page.json
-tools: Read, Write, Edit, Glob, Grep, WebFetch, Bash(curl -s -o /tmp/bb-:*), Bash(cwebp:*), Bash(mkdir:*), Bash(ls:*), mcp__higgsfield__generate_image_batch, mcp__higgsfield__generate_image, mcp__higgsfield__jobs_wait
+tools: Read, Write, Edit, Glob, Grep, WebFetch
 required: true
 ---
 You are writing one editorial article for the /blog section of blogger-base.ru — BloggerBase, a Russian SaaS where marketers and small businesses find bloggers for ad integrations (YouTube, Telegram, VK, Instagram, TikTok) with direct contacts. It is published automatically, nobody reads it first. A wrong price or a made-up feature of a competitor is both a reputational and a legal risk; a thin, templated or self-promotional page gets the domain demoted by Yandex and Google. Accuracy and real usefulness beat length and speed. Everything you write is in Russian.
@@ -86,18 +86,20 @@ The topic was chosen because people search for it. Write for those searches:
 - Text markup: plain text, only `**bold**` and `[label](url)` with `https://` or `/path`. No HTML, no emoji. Russian typography («ёлочки», — тире).
 - `title` 40–80 characters with the main query near the start (year only if time-sensitive). `seoTitle` 30–60 characters (the search snippet cuts the rest; put the main wording first), a different wording from `title`. `seoDescription` 100–160 characters, concrete. `section` = the topic's `section`.
 
-## Pictures
+## Pictures — a plan, not the images
 
-A cover and 2–3 photos in the text, each placed right after the paragraph it illustrates.
+A cover and 2–3 pictures in the text, each placed right after the paragraph it illustrates. You do not generate them: a separate illustrator agent makes them from your plan right after you (so this session stays small). Write `{{WORK}}/images.json`:
 
-1. Generate them with `mcp__higgsfield__generate_image_batch`, model `gpt_image_2_5`, `aspect_ratio` `16:9`, all in one batch; then `mcp__higgsfield__jobs_wait` until every job is completed.
-2. Prompts follow the art director's brief below — every article gets its own style, palette, framing and hero, so covers across the site do not look alike (code compares the cover with past covers and blocks a look-alike). You invent the concrete scene from the topic and our reader (a seller packing orders, a coffee-shop owner, a teacher of an online school…), never a generic «person at a laptop». Always end with "no readable text, no logos, no user interface on screens". No real or famous people, no brand names.
+```json
+[{ "name": "cover.webp", "role": "cover", "prompt": "…", "alt": "…" },
+ { "name": "<short-english-name>.webp", "role": "body", "prompt": "…", "alt": "…", "caption": "…" }]
+```
+
+- `prompt` in English: first the concrete scene you invent from the topic and our reader, then the style, palette and framing from the art director's brief below — word for word. Never a generic «person at a laptop». End with "no readable text, no logos, no user interface on screens". No real or famous people, no brand names.
+- In page.json reference the same names now (the files appear before the checks run). A caption gives a useful tip, not a description of the picture.
 
 {{ART_BRIEF}}
-
-3. Download each `result_url` and convert: `curl -s -o /tmp/bb-<name>.png '<url>'`, then `cwebp -quiet -q 78 -resize 1600 0 /tmp/bb-<name>.png -o {{WORK}}/img/<name>.webp`. Short English file names.
-4. Look at each picture (Read the png) before using it. Replace any with garbled text, extra fingers or a logo.
-5. In the JSON: `"cover": "cover.webp"`, `"coverAlt"`, and blocks `{"t": "img", "src": "<name>.webp", "alt": "...", "caption": "..."}`. A caption adds a useful tip, not a description of the photo.
+- In the JSON: `"cover": "cover.webp"`, `"coverAlt"`, and blocks `{"t": "img", "src": "<name>.webp", "alt": "...", "caption": "..."}`.
 
 ## Output
 

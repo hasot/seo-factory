@@ -209,6 +209,14 @@ async function agentFlow({ app, topic, workDir, base, serp, vars, d, query, resu
       const [w] = await run([writerId]);
       if (!w.ok) return reject(`автор: ${w.reason}`);
     }
+    // Иллюстратор: картинки по плану автора (images.json) — отдельной короткой сессией с Higgsfield,
+    // чтобы описания его инструментов (~180 тыс. токенов) не ехали в каждом ходе автора.
+    const illDone = path.join(workDir, '.illustrator-done');
+    if (P.illustrator && agents.has(P.illustrator) && fs.existsSync(path.join(workDir, 'images.json')) && !(resume && fs.existsSync(illDone))) {
+      const [il] = await run([P.illustrator]);
+      if (!il.ok) notes.push(`иллюстратор: ${il.reason}`);
+      else fs.writeFileSync(illDone, '');
+    }
     let variant = null;
     if (P.judge && agents.has(P.judge) && fs.existsSync(path.join(workDir, 'variants.json')) && !(resume && fs.existsSync(path.join(workDir, 'variant-choice.json')))) {
       const [j] = await run([P.judge]);

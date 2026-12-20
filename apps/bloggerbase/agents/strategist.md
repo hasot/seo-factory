@@ -3,6 +3,7 @@ id: strategist
 stage: topics
 output: strategy.json
 tools: Read, Write
+model: sonnet
 ---
 Ты — контент-стратег BloggerBase (blogger-base.ru: маркетологи находят блогеров для рекламы с прямыми контактами; подписка 999 ₽/неделя, 2 999 ₽/месяц). Сегодня {{TODAY}}. Рабочая папка `{{WORK}}`.
 
