@@ -9,16 +9,16 @@
 ```markdown
 ---
 id: critic
-stage: panel            # project · research · topics · pre · write · panel · edit · weekly · social
+stage: panel            # project · research · topics · pre · write · panel · edit · weekly · social · distribution
 output: reviews         # что агент обязан записать
 tools: Read, Write, Glob, Grep, WebFetch
-model: sonnet           # необязательно; без поля — модель по умолчанию (CF_MODEL или настройка claude)
+model: sonnet           # необязательно; без поля — модель по умолчанию (CF_MODEL или настройка CLI); для codex/gemini — через runner.models
 required: true          # необязательно; агент «до письма» с required, упавший, отклоняет тему
 ---
 Промпт. Переменные {{WORK}}, {{TODAY}}, {{MAIN_QUERY}}, {{LOCALE}}, {{MAX_WORDS}}… подставляет код.
 ```
 
-- Запуск — `core/roles.js` → `runRole`: отдельная сессия `claude -p` в рабочей папке статьи, только перечисленные инструменты и запрет на секреты и запросы с телом (`disallowedTools` приложения).
+- Запуск — `core/roles.js` → `runRole`: отдельная сессия CLI агентов (`claude -p`, `codex exec` или `gemini -p`, выбор — `core/runners.js`) в рабочей папке статьи, только перечисленные инструменты и запрет на секреты и запросы с телом (`disallowedTools` приложения).
 - Итог — последняя строка вывода: `RESULT: OK` или `RESULT: FAIL <причина>`. Если Claude упёрся в лимит, статья встаёт на паузу и продолжается через `article --resume`.
 - Бюджет — не больше `maxSessions` сессий на статью. Панель работает параллельно (`concurrency`, по умолчанию 3).
 
@@ -114,6 +114,7 @@ flowchart LR
 | `editor` | `page.json`, `responses.json` | режимы: `точечно` (1-я правка), `переписать разделы` (2-я — застрявшие разделы с нуля), `только проверки кода` (его правка сломала проверку). На каждое замечание — `fixed` или `declined` с причиной |
 | `lifecycle` | `lifecycle.json` | по Search Console за 28 дней против прошлых 28: `keep` / `refresh` / `rewrite` / `merge` / `wait`. Меньше 30 показов — всегда `wait` («рано судить»), позиции 8–20 — `refresh`, страница со 100+ показами — предложить соседние темы |
 | `social-writer` | пост в Obsidian `posts/` | анонс вышедшей статьи голосом автора, только черновик; публикуется после «да» человека |
+| `distribution-writer` | `version.md` в `~/.content-factory/<app>/distribution/work/<id>/` | версия вышедшей статьи под внешнюю площадку: выжимка (Haiku, до 1 000 символов) или переработка (Sonnet, 3 000–5 000); только факты и числа статьи, ссылка на оригинал. Общий — `core/distribution/writer.md`, проект может переопределить. Проверки — `core/distribution/checks.js`: длина, ссылка, UTM, совпадение с оригиналом, чужие числа |
 
 ## Ворота (`core/panel.js` → `gate`)
 
@@ -233,4 +234,8 @@ flowchart LR
 | `disclosure` | продукт, конкуренты и фразы раскрытия для `publisher-named` |
 | `schedule`, `perDay`, `autopilot.until` | дни запуска, темп, автопилот |
 | `gscSite` | Search Console для `inspect` и `performance` |
+| `runner` | CLI агентов: `{ cli: 'claude' \| 'codex' \| 'gemini', models: { sonnet: '…', haiku: '…' } }`; `CF_RUNNER` в окружении важнее |
+| `distribution` | раздача на внешние площадки: `enabled`, `envFile`, `waitDays`, `approveFirst`, `maxPerRun`, `author`, `notes`, `platforms` (см. README, «Раздача на внешние площадки») |
+| `pipeline.competitorAnalysis`, `pipeline.topicDecision` | анализ конкурентов (по умолчанию выключен) и решение write / update / defer / reject |
+| `project.customerStrategy` | темы от анализа клиентов: `searchSeeds` по языкам вместо фиксированных `seeds` |
 | `perfKey`, `perfPages` | как сопоставить адреса из Search Console со страницами (многоязычные сайты) |

@@ -2,7 +2,7 @@
 
 Завод SEO/GEO-статей под каждое приложение Дмитрия. Дизайн — `docs/design.md`, план среза — `docs/plan-bloggerbase.md`.
 
-- `core/` — механика: браузер (Wordstat, выдача), запросы, роли (`claude -p`), проверки, конвейер, Telegram.
+- `core/` — механика: браузер (Wordstat, выдача), запросы, роли (CLI агентов: `claude -p` / `codex exec` / `gemini -p`, `core/runners.js`), проверки, конвейер, Telegram, раздача (`core/distribution/`).
 - `apps/<app>/` — завод приложения: свои типы статей, промпты, проверки, публикация.
 - CLI: `node bin/factory.js <command>`; slash-команды в `.claude/commands/` только зовут CLI.
 - Состояние (кэши, черновики, логи, профиль Chrome) — `~/.content-factory/`, не в репо.
@@ -24,6 +24,12 @@
 
 ## Языки (Bordy)
 Bordy — en, ru, es, de, fr. Каждый день одна статья на языке дня (`pace.localeFor`: en ×2, ru ×2, es/de/fr ×1 в неделю), полным циклом отдела для своего рынка. ru — Вордстат (API) и Яндекс (Search API); остальные — подсказки Google своей страны, адреса топа из DuckDuckGo, «Похожие вопросы» Google. Нет тем на языке дня — автопилот сам собирает их (`factory topics bordy --locale xx`). Новая языковая версия существующей страницы добавляется в тот же файл content/ (hreflang). Пост-анонс — только для ru и en.
+
+## Раздача на внешние площадки
+`factory distribute <app>` (в daily.sh после inspect): вышедшая статья в индексе + 7 дней → своя версия под каждую площадку (`core/distribution/platforms.json`: Telegram, Дзен через @zen_sync_bot, ВКонтакте — выжимки до 1 000 символов; Teletype, Sostav — переработки 3 000–5 000; Т-Бизнес, Timeweb — авторские до 10 000, пишутся отдельно; каталоги — разово). Полные копии не ставим: Яндекс не учитывает canonical на чужой домен. Первые 3 публикации на API-площадке — после «да» Дмитрия (`factory distribution <app> approve <id>`), ручные — пакет, Дмитрий публикует и отдаёт адрес (`done`). Ключи — `~/.bloggerbase-autopublish/distribution.env` (TG_CHANNEL_TOKEN, TG_CHANNEL, VK_TOKEN, VK_GROUP_ID); ручная площадка включается `account: true` в `apps/bloggerbase/app.js`. vc.ru, Хабр, Пикабу, ЖЖ, Medium — не используем.
+
+## CLI агентов
+Агенты запускаются через Claude Code, Codex или Gemini CLI (`CF_RUNNER` → `runner.cli` в project.json → claude). `factory init` находит установленные. BloggerBase и Bordy — только Claude (решение Дмитрия: других вендоров не подключаем).
 
 ## Выдача
 Яндекс — Search API Yandex Cloud (тот же ключ, что у Вордстата, `YC_*` в `~/.bloggerbase-autopublish/env`), запасные — Chrome завода и DuckDuckGo. Капчу не обходим: при капче берём другой источник и пишем об этом в отчёте.
