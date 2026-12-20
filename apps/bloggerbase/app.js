@@ -220,6 +220,18 @@ module.exports = {
     postsDir: path.join(require('os').homedir(), 'Library', 'Mobile Documents', 'iCloud~md~obsidian', 'Documents', 'posts'),
     langs: ['ru'],
   },
+  // Раздача вышедших статей на внешние площадки (core/distribution). Площадки и правила — core/distribution/platforms.json.
+  // API-площадки включаются ключами в envFile (TG_CHANNEL_TOKEN, TG_CHANNEL, VK_TOKEN, VK_GROUP_ID), ручные — account: true,
+  // когда аккаунт заведён. Первые approveFirst публикаций на площадке — после «да» Дмитрия, дальше — сами.
+  distribution: {
+    enabled: true,
+    envFile: path.join(require('os').homedir(), '.bloggerbase-autopublish', 'distribution.env'),
+    waitDays: 7,
+    approveFirst: 3,
+    author: 'BloggerBase (от чьего имени — уточнить у Дмитрия)',
+    notes: 'Аудитория — рекламодатели и маркетологи рунета. Если речь о цене рекламы у блогера, упомяни бесплатную оценку цены: https://blogger-base.ru/skolko-stoit-bloger',
+    platforms: { telegram: {}, dzen: {}, vk: {}, teletype: { account: false }, sostav: { account: false }, spark: {}, tenchat: {}, 'tbank-secrets': {}, timeweb: {}, catalogs: {} },
+  },
   seeds: () => require('./seeds.json').seeds,
   // Отдел агентов: прогоняется для каждой статьи (см. docs/design.md, «Отдел агентов»).
   agentsDir: path.join(__dirname, 'agents'),

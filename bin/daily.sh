@@ -22,6 +22,8 @@ for app in $(node -e 'console.log(require("./core/app").listApps().join(" "))');
     node bin/factory.js release "$app"
     # Индексация вышедших статей: отправлено ≠ в индексе; формат, чья первая страница 28 дней не в индексе, — на паузу.
     node bin/factory.js inspect "$app"
+    # Раздача вышедших статей на внешние площадки: после индекса оригинала, по темпу каждой площадки.
+    node bin/factory.js distribute "$app"
     # Карта болей читателя — раз в 90 дней (на язык дня); не построилась — статья пишется без неё.
     node bin/factory.js painmap "$app" --if-stale
     node bin/factory.js article "$app"

@@ -1,9 +1,10 @@
 'use strict';
-// Роль = отдельная сессия `claude -p` с узким промптом и узким набором инструментов.
+// Роль = отдельная сессия CLI агента (claude -p, codex exec, gemini -p — core/runners.js) с узким промптом и узким набором инструментов.
 // Итог роли — последняя строка вывода: «RESULT: OK» или «RESULT: FAIL <почему>».
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const runners = require('./runners');
 
 function fill(template, vars) {
   const out = template.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
@@ -26,11 +27,10 @@ function verdict(output) {
 async function runRole({ role, promptPath, vars, workDir, allowedTools, disallowedTools = [], timeoutMin = 40, model = process.env.CF_MODEL, echoArgs = false }) {
   const prompt = fill(fs.readFileSync(promptPath, 'utf8'), vars);
   const transcriptPath = path.join(workDir, `${role}.log`);
-  const args = ['-p', prompt, '--allowedTools', allowedTools.join(','), '--output-format', 'text'];
-  if (disallowedTools.length) args.push('--disallowedTools', disallowedTools.join(','));
-  if (model) args.push('--model', model);
+  // CLI агента — Claude Code, Codex или Gemini (core/runners.js); у всех итог в последней строке RESULT.
+  const { bin, args, lastFile } = runners.command({ prompt, allowedTools, disallowedTools, model, workDir, role });
   return new Promise((resolve) => {
-    const child = spawn(process.env.CLAUDE_BIN || 'claude', args, {
+    const child = spawn(bin, args, {
       cwd: workDir,
       env: { ...process.env, CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1' },
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -48,7 +48,8 @@ async function runRole({ role, promptPath, vars, workDir, allowedTools, disallow
     child.on('close', () => {
       clearTimeout(timer);
       fs.writeFileSync(transcriptPath, err ? `${out}\n--- stderr ---\n${err}` : out);
-      resolve({ ...(timedOut ? { ok: false, reason: 'timeout' } : verdict(out)), transcriptPath, ...(echoArgs ? { args } : {}) });
+      const final = lastFile ? runners.readLast(lastFile) || out : out;
+      resolve({ ...(timedOut ? { ok: false, reason: 'timeout' } : verdict(final)), transcriptPath, ...(echoArgs ? { args } : {}) });
     });
   });
 }

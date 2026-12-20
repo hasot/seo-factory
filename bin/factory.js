@@ -5,7 +5,7 @@ const path = require('path');
 
 const USAGE = `usage: factory <command> [args]
 
-  init <app> <https://site>             создать завод для нового проекта
+  init <app> <https://site> [--runner claude|codex|gemini]  создать завод для нового проекта (CLI агентов находит сам)
   topics <app>                          собрать запросы и предложить темы (Вордстат, подсказки, GSC, импорт)
   performance <app>                     неделя: позиции и CTR статей → что обновить, объединить, переписать
   analyze <app>                         разобрать сайт: какие страницы что закрывают, с чем связывать темы
@@ -17,6 +17,8 @@ const USAGE = `usage: factory <command> [args]
   drafts [app]                          черновики с итогами проверок; открыть превью
   approve <draftId> [--announce] [--force]  опубликовать черновик (одна статья в день, лишние — в очередь) + пост-анонс
   release <app>                         выпустить одну одобренную статью из очереди (ежедневно)
+  distribute <app> [--dry] [--url <адрес>]...  раздать вышедшие статьи на внешние площадки (ежедневно; --url — любая статья сайта)
+  distribution <app> [approve <id> | done <id> <url> | reject <id> <почему>]  площадки и журнал раздачи; одобрить, отметить ручную публикацию
   announce <файл поста>                 одобрить и опубликовать пост-анонс (status → ready → poster.py)
   reject <draftId> <почему>             отклонить черновик (тема остаётся утверждённой)
   check <папка|page.json> [app]         прогнать проверки по странице и напечатать отчёт
@@ -85,8 +87,8 @@ async function publishAndAnnounce(app, id, announceNow) {
 }
 
 const commands = {
-  async init([name, site]) {
-    console.log(require('../core/scaffold').create(name, site));
+  async init([name, site, ...rest]) {
+    console.log(require('../core/scaffold').create(name, site, undefined, { runner: flag(rest, '--runner') }));
     return 0;
   },
   async wordstat([phrase]) {
@@ -314,6 +316,41 @@ const commands = {
   },
 
   // Ежедневно: выпустить одну одобренную статью из очереди, если сегодня ещё ничего не выходило.
+  // Раздача вышедших статей на внешние площадки (core/distribution, реестр platforms.json).
+  async distribute([name, ...rest]) {
+    const app = lazy.app().loadApp(name);
+    const urls = [];
+    rest.forEach((a, i) => a === '--url' && rest[i + 1] && urls.push(rest[i + 1]));
+    const { report } = await require('../core/distribution').run(app, { dry: rest.includes('--dry'), urls });
+    console.log(report.length ? report.join('\n') : `${name}: раздавать нечего (статьи ждут индекса и ${require('../core/distribution').config(app).waitDays} дней, или темп площадок исчерпан)`);
+    return 0;
+  },
+
+  async distribution([name, action, id, ...rest]) {
+    const app = lazy.app().loadApp(name);
+    const dist = require('../core/distribution');
+    if (!action) {
+      console.log(dist.summary(app).join('\n'));
+      return 0;
+    }
+    if (action === 'approve') {
+      const url = await dist.approve(app, id);
+      console.log(`Опубликовано: ${url || id}`);
+      return 0;
+    }
+    if (action === 'done') {
+      const v = await dist.done(app, id, rest[0]);
+      console.log(v.ok ? `Записано, страница в порядке: ${rest[0]}` : `Записано, но: ${v.errors.join('; ')}`);
+      return v.ok ? 0 : 1;
+    }
+    if (action === 'reject') {
+      dist.reject(app, id, rest.join(' '));
+      console.log(`Отклонено: ${id}`);
+      return 0;
+    }
+    throw new Error('factory distribution <app> [approve <id> | done <id> <url> | reject <id> <почему>]');
+  },
+
   async release([name]) {
     const app = lazy.app().loadApp(name);
     const r = await require('../core/pace').releaseQueued(app, { publishNow: (x) => publishAndAnnounce(app, x, false) });

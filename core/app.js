@@ -11,7 +11,10 @@ function listApps() {
 
 function loadApp(name) {
   if (!listApps().includes(name)) throw new Error(`unknown app "${name}" (есть: ${listApps().join(', ')})`);
-  return require(path.join(APPS, name, 'app.js'));
+  const app = require(path.join(APPS, name, 'app.js'));
+  // CLI агентов проекта (claude, codex, gemini) — из app.runner, если CF_RUNNER не задан явно.
+  require('./runners').applyApp(app);
+  return app;
 }
 
 module.exports = { loadApp, listApps };
